@@ -1,0 +1,36 @@
+@AGENTS.md
+
+# Humble Property Integrity Group: PWA prototype
+
+## 0. Status and decisions (living; update this first)
+
+- **2026-12-15** First build from humblepropertyintegritygroup.com (Wix). All checks pass: typecheck, lint, build, check:routes, check:offline, check:a11y, check:seo, check:screens. Lighthouse mobile: Performance 99–100, Accessibility 100 (SEO is 69 only because the prototype is noindex).
+- **2026-12-15** The centre tab is the free consultation (`/consult`). The business earns from consulting contracts and the free consult is their only conversion today.
+- **2026-12-15** Fonts are the client's own: Wix Madefor Display and Wix Madefor Text (Google Fonts). The Wix uploaded headline font was identified from its name table.
+- **2026-12-15** `--sage-deep #4F6B1F` was added because sage `#D0E39A` fails contrast on light backgrounds. Exact sage stays for text and fills on navy.
+- **2026-12-15** The AI-generated team composite from their contact page is not used (misspelled names). Team headshots are used as-is pending April's decision on real photos.
+- **2026-12-15** Team-to-service pairing in data/services.ts is inferred from role titles. Confirm with April.
+- **2026-12-15** Assets were saved through a browser session because the cloud sandbox can't reach `static.wixstatic.com`. Originals are in docs/recovered/.
+
+### Open questions for the client
+See content/AUDIT.md, "Decisions we need from you": pricing, response time and hours, address, where leads go, photos, what each service includes, letters of recommendation, Adobe Stock licence, Hailey/Halley spelling.
+
+### Not done yet
+- Vercel project and `humble-property.revvit.io` (DNS change needs Matthew's go-ahead; `scripts/cloudflare-dns.mjs` is dry-run by default).
+- `PIPELINE_WEBHOOK_URL` not set, so leads are accepted and kept on the device but not forwarded.
+- Privacy and accessibility text must be carried over from the Wix pages.
+
+## 1. Brief
+
+Prototype of the client's new live site, built with the Revvit `/revvit-pwa` workflow: their brand, tone and real content as an installable Next.js 16 PWA. Shell copied from `Revvitapps/knothis-storefront`.
+
+Rules: never invent copy, prices, reviews, stats or photos (use `PLACEHOLDER(...)` from data/business.ts, which renders a visible yellow tag). Self-host assets. Stay noindex until launch (`SITE_INDEXING=on`). No DNS change, cutover or client message without Matthew's go-ahead. No secrets in git.
+
+## 2. Where things are
+
+- `data/business.ts`, `data/services.ts`, `data/team.ts`: every fact, behind `getServices()` / `getTeamMember()`.
+- `lib/pipeline.ts` + `app/api/pipeline/route.ts`: the single lead pipeline (`upsertContact`).
+- `components/ask-helper.tsx`: scripted Ask helper; price and own-situation questions route to a person.
+- `components/need-picker.tsx`: home screen's one question.
+- `content/AUDIT.md`: client audit, rendered at `/audit` (copy in docs/AUDIT.md; keep both in sync).
+- `public/sw.js`: cache prefix `hpig-`, bump `VERSION` when the shell changes.
