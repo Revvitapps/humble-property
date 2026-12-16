@@ -51,8 +51,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${text.variable}`}>
+    <html lang="en" className={`${display.variable} ${text.variable}`} suppressHydrationWarning>
       <body>
+        {/* Marks that scripts run, so a held section (.rv-hold) can start hidden without a flash. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.dataset.js='1'" }} />
         <a href="#main" className="skip-link">Skip to content</a>
         <Header />
         <Pwa />

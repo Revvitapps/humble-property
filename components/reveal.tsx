@@ -7,6 +7,11 @@ import { usePathname } from "next/navigation";
  * the viewport, and the cards inside it follow in a short stagger. Sections
  * already on screen are left alone, nothing is hidden without JavaScript, and
  * it is skipped entirely under prefers-reduced-motion.
+ *
+ * Nothing moves when the page comes in (Matthew, preview comment 2026-12-16):
+ * the reveal waits for the visitor's first movement (mouse, wheel, touch or
+ * key), so a section sitting at the fold stays still until then. A section
+ * marked `rv-hold` is revealed this way even when it is in view on arrival.
  */
 export function Reveal() {
   const pathname = usePathname();
@@ -18,11 +23,20 @@ export function Reveal() {
     }, { rootMargin: "0px 0px -12% 0px", threshold: 0.05 });
     for (const el of blocks) {
       if (el.classList.contains("rv")) continue;
-      if (el.getBoundingClientRect().top < window.innerHeight * 0.9) continue; // already in view
+      // Already in view: leave it alone, unless it is a held section (.rv-hold), which starts hidden.
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.9 && !el.classList.contains("rv-hold")) continue;
       el.classList.add("rv");
-      io.observe(el);
     }
-    return () => io.disconnect();
+    const inputs = ["pointermove", "pointerdown", "wheel", "touchstart", "keydown"] as const;
+    const start = () => {
+      for (const t of inputs) window.removeEventListener(t, start);
+      for (const el of blocks) if (el.classList.contains("rv") && !el.classList.contains("rv-in")) io.observe(el);
+    };
+    for (const t of inputs) window.addEventListener(t, start, { passive: true });
+    return () => {
+      for (const t of inputs) window.removeEventListener(t, start);
+      io.disconnect();
+    };
   }, [pathname]);
   return null;
 }

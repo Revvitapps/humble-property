@@ -429,6 +429,9 @@ p { margin: 0; }
 
 /* Scroll reveal (components/reveal.tsx): sections glide up, their cards follow. */
 @media (prefers-reduced-motion: no-preference) {
+  /* Held section: hidden from first paint even when it sits in view, until the first movement. */
+  html[data-js] .rv-hold:not(.rv-in) { opacity: 0; transform: translateY(56px); }
+  .rv-hold { transition: opacity 700ms cubic-bezier(.2, .8, .2, 1), transform 900ms cubic-bezier(.2, .8, .2, 1); }
   .rv { overflow-x: clip; opacity: 0; transform: translateY(56px); transition: opacity 700ms cubic-bezier(.2, .8, .2, 1), transform 900ms cubic-bezier(.2, .8, .2, 1); will-change: opacity, transform; }
   .rv.rv-in { opacity: 1; transform: none; }
   .rv :is(.modules, .service-list, .pressures-list, .funnel-steps, .ledger, .footer-grid) > * { opacity: 0; transform: translateY(28px); transition: opacity 600ms cubic-bezier(.2, .8, .2, 1), transform 700ms cubic-bezier(.2, .8, .2, 1); }

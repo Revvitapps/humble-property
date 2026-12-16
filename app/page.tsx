@@ -16,7 +16,7 @@ export default function Home() {
     <>
       <PropertyCheck services={services} lead={april} />
 
-      <section className="on-dark wrap section pressures" aria-labelledby="pressures-h">
+      <section className="on-dark wrap section pressures rv-hold" aria-labelledby="pressures-h">
         <div className="pressures-head">
           <h2 id="pressures-h">{marketNotes.heading}</h2>
           {!marketNotes.confirmedByClient && (
