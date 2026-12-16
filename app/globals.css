@@ -381,3 +381,29 @@ p { margin: 0; }
 .modules h3, .funnel-steps h3 { font-size: clamp(20px, 2.2vw, 26px); margin: 10px 0 8px; }
 .funnel-confirm { list-style: none; padding: 0; margin-top: 20px; display: grid; gap: 8px; }
 @media (min-width: 900px) { .funnel-h.center-desk { margin-inline: auto; } }
+
+/* Service area map (components/service-map.tsx) */
+.smap { max-width: 1040px; margin-inline: auto; }
+.smap svg { display: block; width: 100%; height: auto; overflow: hidden; border-radius: var(--radius); }
+.smap-context path { fill: rgba(184, 198, 205, 0.05); stroke: rgba(184, 198, 205, 0.22); stroke-width: 1; }
+.smap-gulf { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; letter-spacing: 0.34em; text-transform: uppercase; fill: var(--mist, #B8C6CD); opacity: 0.6; }
+.smap-counties path { fill: rgba(208, 227, 154, 0.14); stroke: var(--sage); stroke-width: 2.4; stroke-linejoin: round; cursor: pointer; stroke-dasharray: 1; stroke-dashoffset: 0; transition: fill 240ms cubic-bezier(.2, .8, .2, 1), filter 240ms cubic-bezier(.2, .8, .2, 1), opacity 240ms; }
+.smap-counties path[data-on="true"] { fill: var(--sage); filter: drop-shadow(0 0 18px rgba(233, 255, 174, 0.55)); }
+.smap[data-active="true"] .smap-counties path[data-on="false"] { opacity: 0.55; }
+.smap-labels text { font-family: var(--font-display-face), sans-serif; font-size: 24px; font-weight: 600; fill: var(--white); text-anchor: middle; dominant-baseline: middle; pointer-events: none; paint-order: stroke; stroke: var(--navy-ink, #0C2735); stroke-width: 5px; transition: fill 240ms; }
+.smap-labels text[data-on="true"] { fill: var(--navy); stroke: transparent; stroke-width: 0; }
+@media (max-width: 699px) { .smap-labels { display: none; } .smap-gulf { font-size: 22px; } }
+.smap-chips { list-style: none; padding: 0; margin-top: 20px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.smap-chips button { min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 1.5px solid rgba(208, 227, 154, 0.5); background: transparent; color: var(--white); font: inherit; font-weight: 600; cursor: pointer; transition: background 240ms cubic-bezier(.2, .8, .2, 1), color 240ms, transform 120ms; }
+.smap-chips button span { font-weight: 400; opacity: 0.8; }
+.smap-chips button[aria-pressed="true"] { background: var(--sage); color: var(--navy); border-color: var(--sage); }
+.smap-chips button:active { transform: scale(0.97); }
+@media (prefers-reduced-motion: no-preference) {
+  .smap[data-seen="false"] .smap-counties path { stroke-dashoffset: 1; fill: transparent; }
+  .smap[data-seen="false"] .smap-labels text, .smap[data-seen="false"] .smap-context, .smap[data-seen="false"] .smap-gulf { opacity: 0; }
+  .smap[data-seen="true"] .smap-counties path { animation: smap-draw 1100ms cubic-bezier(.2, .8, .2, 1) calc(var(--i) * 160ms) backwards; }
+  .smap[data-seen="true"] .smap-labels text { animation: smap-fade 600ms ease calc(700ms + var(--i) * 160ms) backwards; }
+  .smap[data-seen="true"] .smap-context, .smap[data-seen="true"] .smap-gulf { animation: smap-fade 900ms ease backwards; }
+}
+@keyframes smap-draw { from { stroke-dashoffset: 1; fill: transparent; } 60% { fill: transparent; } to { stroke-dashoffset: 0; } }
+@keyframes smap-fade { from { opacity: 0; } }

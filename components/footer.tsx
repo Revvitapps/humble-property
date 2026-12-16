@@ -28,7 +28,7 @@ export function Footer() {
           <h2>Service area</h2>
           <ul>
             {business.counties.map((c) => (
-              <li key={c} style={{ minHeight: 32 }}>{c} County</li>
+              <li key={c}><Link href="/service-area">{c} County</Link></li>
             ))}
           </ul>
           <h2 style={{ marginTop: 24 }}>More</h2>
