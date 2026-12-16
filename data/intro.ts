@@ -1,6 +1,6 @@
 /**
  * The home intro: the questions a rental property keeps asking its owner or
- * board, popping up one after another until the screen is full (Matthew,
+ * board, popping up one after another until they heap up, then clearing away to the hero on scroll (Matthew,
  * preview comment 2026-12-16: "a growing list maybe even like 25 total really
  * hitting home the fact a rental home is a lot of work").
  *
@@ -8,12 +8,9 @@
  * numbers, no promise of earnings or of less work (see CLAUDE.md, section 0).
  */
 export const intro = {
-  eyebrow: "For owners and boards in Northwest Florida",
-  title: "Is your property working as hard as you are?",
   countLabel: "things a rental asks of you",
   close: "That is a lot for one owner or one board. You do not have to carry it alone.",
-  cta: "Request a free consultation",
-  cue: "Scroll to find your gaps",
+  cue: "Scroll to continue",
   questions: [
     "Who answers the guest at 11 at night?",
     "Who checks the unit between stays?",

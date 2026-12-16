@@ -1,34 +1,66 @@
-import type { CSSProperties } from "react";
-import Link from "next/link";
-import { ArrowDown, ArrowRight } from "lucide-react";
+"use client";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { ArrowDown } from "lucide-react";
 import { intro } from "@/data/intro";
 
+const SEEN = "hpig-intro";
+const LEAD = 500; // ms before the first question, as in globals.css (--lead)
+const STEP = 130; // ms between questions (--step)
+
 /**
- * The home intro. It fills the first screen on its own: the questions pop in
- * one on top of another into a growing pile while the count climbs, then the
- * closing line and the call to action arrive. The rest of the page is only
- * revealed by scrolling (components/reveal.tsx). All of it is CSS, so it reads
- * in full without JavaScript and sits still under reduced motion.
+ * The home intro: a layer over the hero. The questions heap up one on top of
+ * another while the count climbs, hold there, and on the first scroll (wheel,
+ * swipe, key or the button) they all clear away to the property check
+ * underneath (Matthew, 2026-12-16). It plays once per session. The layer only
+ * exists when scripts run and motion is allowed (see globals.css), so without
+ * either the page simply opens on the hero.
  */
 export function HomeIntro() {
   const total = intro.questions.length;
+  const root = useRef<HTMLElement>(null);
+  const born = useRef(0);
+  const [out, setOut] = useState(false);
+  const [gone, setGone] = useState(false);
+  const [shown, setShown] = useState(total);
+
+  const clear = useCallback(() => {
+    setShown(Math.max(0, Math.floor((performance.now() - born.current - LEAD) / STEP) + 1));
+    setOut(true);
+    try { sessionStorage.setItem(SEEN, "1"); } catch { /* private mode */ }
+    document.documentElement.dataset.intro = "out";
+    window.setTimeout(() => { document.documentElement.dataset.intro = "seen"; setGone(true); }, 1200);
+  }, []);
+
+  useEffect(() => {
+    born.current = performance.now();
+    const el = root.current;
+    if (!el || getComputedStyle(el).display === "none") return; // no layer: reduced motion or already seen
+    const keys = new Set(["ArrowDown", "PageDown", " ", "Enter", "Escape", "End"]);
+    const onKey = (e: KeyboardEvent) => { if (keys.has(e.key)) clear(); };
+    window.addEventListener("wheel", clear, { passive: true, once: true });
+    window.addEventListener("touchmove", clear, { passive: true, once: true });
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("wheel", clear);
+      window.removeEventListener("touchmove", clear);
+      window.removeEventListener("keydown", onKey);
+      document.documentElement.dataset.intro = "seen"; // leaving the page never leaves scrolling locked
+    };
+  }, [clear]);
+
+  if (gone) return null;
   return (
-    <section className="intro on-dark wrap" style={{ "--total": total } as CSSProperties}>
+    <section ref={root} className={`intro on-dark wrap${out ? " intro-out" : ""}`} aria-label="What a rental asks of you" style={{ "--total": total } as CSSProperties}>
       <div className="intro-copy">
-        <p className="eyebrow">{intro.eyebrow}</p>
-        <h1>{intro.title}</h1>
-        <p className="intro-count"><span className="intro-num" aria-hidden="true" /><span className="sr-only">{total}</span> <span className="intro-count-label">{intro.countLabel}</span></p>
+        <p className="intro-count"><span className="intro-num" aria-hidden="true" /><span className="sr-only">{total}</span><span>{intro.countLabel}</span></p>
         <div className="intro-close">
           <p>{intro.close}</p>
-          <div className="intro-actions">
-            <Link href="/consult" className="btn btn-sage">{intro.cta} <ArrowRight size={18} aria-hidden="true" /></Link>
-            <a href="#property-check" className="intro-cue">{intro.cue} <ArrowDown size={16} aria-hidden="true" /></a>
-          </div>
+          <button type="button" className="intro-cue" onClick={clear}>{intro.cue} <ArrowDown size={16} aria-hidden="true" /></button>
         </div>
       </div>
       <ul className="intro-pile">
         {intro.questions.map((q, i) => (
-          <li key={q} style={{ "--i": i } as CSSProperties}>{q}</li>
+          <li key={q} className={out && i >= shown ? "unborn" : undefined} style={{ "--i": i } as CSSProperties}>{q}</li>
         ))}
       </ul>
     </section>

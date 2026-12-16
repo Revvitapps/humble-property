@@ -447,48 +447,55 @@ p { margin: 0; }
   .rv.rv-in .founder > * { opacity: 1; transform: none; }
 }
 
-/* Home intro (components/home-intro.tsx): the questions pile up one on top of
-   another while the count climbs; it holds the first screen until you scroll. */
+/* Home intro (components/home-intro.tsx): a layer over the hero. The questions
+   heap up one on top of another while the count climbs, hold, and on the first
+   scroll they all clear away to the property check underneath. Without
+   JavaScript, under reduced motion, or once seen this session, there is no
+   layer and the page opens on the hero. */
 @property --n { syntax: "<integer>"; inherits: false; initial-value: 25; }
-.intro { --step: 130ms; --lead: 500ms; position: relative; display: grid; gap: 28px; align-content: center; min-height: calc(100svh - 56px - var(--tab-h)); padding-block: clamp(28px, 5vh, 72px); background: radial-gradient(120% 90% at 85% 10%, #1b4a63 0%, var(--navy) 45%, var(--navy-ink) 100%); color: var(--white); overflow: hidden; }
-@media (min-width: 900px) { .intro { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: clamp(40px, 5vw, 96px); align-items: center; min-height: calc(100svh - 56px - var(--tab-h-desk)); } }
+.intro { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-js]:not([data-intro="seen"]) .intro { --step: 130ms; --lead: 500ms; position: fixed; z-index: 39; inset: 0; display: grid; gap: 24px; align-content: center; padding-block: calc(72px + env(safe-area-inset-top)) calc(var(--tab-h) + env(safe-area-inset-bottom) + 20px); background: radial-gradient(120% 90% at 85% 10%, #1b4a63 0%, var(--navy) 45%, var(--navy-ink) 100%); color: var(--white); overflow: hidden; }
+  html[data-js]:not([data-intro="seen"]):not([data-intro="out"]) { overflow: hidden; }
+}
+@media (min-width: 900px) { html[data-js] .intro { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: clamp(40px, 5vw, 96px); align-items: center; padding-bottom: calc(var(--tab-h-desk) + 24px); } }
 .intro-copy { display: grid; gap: 18px; align-content: center; }
-.intro h1 { font-size: clamp(34px, 4.6vw, 84px); line-height: 1; letter-spacing: -0.03em; color: var(--white); }
-.intro-count { display: flex; align-items: baseline; gap: 14px; font-size: clamp(15px, 1.3vw, 19px); color: var(--mist); }
-.intro-num { --n: 25; counter-reset: n var(--n); font-family: var(--font-display-face), var(--font-text), sans-serif; font-size: clamp(56px, 7vw, 128px); line-height: 0.9; letter-spacing: -0.04em; color: var(--sage); font-variant-numeric: tabular-nums; min-width: 1.15em; }
+.intro-count { display: grid; gap: 6px; font-family: var(--font-display-face), var(--font-text), sans-serif; font-size: clamp(22px, 2.6vw, 48px); line-height: 1.05; letter-spacing: -0.02em; color: var(--white); }
+.intro-num { --n: 25; counter-reset: n var(--n); font-size: clamp(96px, 13vw, 260px); line-height: 0.85; letter-spacing: -0.05em; color: var(--sage); font-variant-numeric: tabular-nums; }
 .intro-num::after { content: counter(n); }
-.intro-close { display: grid; gap: 18px; }
-.intro-close p { font-size: clamp(17px, 1.5vw, 22px); line-height: 1.4; max-width: 34ch; color: var(--white); }
-.intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
-.intro-cue { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; font-weight: 700; color: var(--sage); text-decoration: none; }
+.intro-close { display: grid; gap: 14px; justify-items: start; }
+.intro-close p { font-size: clamp(17px, 1.5vw, 22px); line-height: 1.4; max-width: 34ch; color: var(--mist); }
+.intro-cue { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--sage); cursor: pointer; }
 .intro-cue:hover { color: var(--glow); }
-.intro-pile { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-content: center; gap: 0; }
-.intro-pile li { position: relative; z-index: calc(var(--i) + 1); margin: -3px -4px; padding: clamp(8px, 0.8vw, 14px) clamp(13px, 1.3vw, 24px); border-radius: 999px; border: 1px solid rgba(208, 227, 154, 0.35); background: var(--navy-ink); color: var(--white); font-weight: 600; font-size: clamp(13px, 1.12vw, 21px); line-height: 1.25; box-shadow: 0 10px 26px -14px rgba(0, 0, 0, 0.7); rotate: -1.4deg; }
-.intro-pile li:nth-child(3n) { rotate: 1.6deg; }
-.intro-pile li:nth-child(4n + 1) { rotate: 0.5deg; }
-.intro-pile li:nth-child(5n + 2) { background: var(--sage); border-color: var(--sage); color: var(--navy); }
-.intro-pile li:nth-child(7n + 4) { background: var(--paper); border-color: var(--paper); color: var(--navy); }
-.intro-pile li:last-child { background: var(--glow); border-color: var(--glow); color: var(--navy); }
-@keyframes intro-pop { 0% { opacity: 0; transform: translateY(26px) scale(0.6); } 60% { opacity: 1; transform: translateY(-4px) scale(1.06); } 100% { opacity: 1; transform: none; } }
+.intro-pile { list-style: none; margin: 0; padding: 0 12px; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; }
+.intro-pile li { position: relative; z-index: calc(var(--i) + 1); margin: -9px -16px; padding: clamp(9px, 0.8vw, 14px) clamp(14px, 1.3vw, 24px); border-radius: 999px; border: 1px solid rgba(208, 227, 154, 0.35); background: var(--navy-ink); color: var(--white); font-weight: 600; font-size: clamp(14px, 1.12vw, 21px); line-height: 1.25; box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.75); rotate: -3deg; --fx: -40vw; --fy: -70vh; --fr: -24deg; }
+.intro-pile li:nth-child(3n) { rotate: 3.5deg; --fx: 45vw; --fy: -60vh; --fr: 30deg; }
+.intro-pile li:nth-child(4n + 1) { rotate: 1.2deg; --fx: -55vw; --fy: 50vh; --fr: 18deg; }
+.intro-pile li:nth-child(5n + 2) { rotate: -5deg; background: var(--sage); border-color: var(--sage); color: var(--navy); --fx: 60vw; --fy: 40vh; --fr: -28deg; }
+.intro-pile li:nth-child(7n + 4) { rotate: 5deg; background: var(--paper); border-color: var(--paper); color: var(--navy); --fx: 8vw; --fy: -90vh; --fr: 14deg; }
+.intro-pile li:last-child { rotate: -1deg; background: var(--glow); border-color: var(--glow); color: var(--navy); --fx: 0vw; --fy: 90vh; --fr: 8deg; }
+@media (min-width: 1800px) { .intro-pile li { font-size: clamp(21px, 1.02vw, 27px); } }
+@keyframes intro-pop { 0% { opacity: 0; transform: translateY(30px) scale(0.55); } 60% { opacity: 1; transform: translateY(-5px) scale(1.07); } 100% { opacity: 1; transform: none; } }
 @keyframes intro-count { from { --n: 0; } to { --n: 25; } }
 @keyframes intro-cue { 0%, 100% { transform: none; } 50% { transform: translateY(5px); } }
-@media (prefers-reduced-motion: no-preference) {
-  .intro-pile li { animation: intro-pop 520ms cubic-bezier(.2, .9, .3, 1.2) both; animation-delay: calc(var(--lead) + var(--i) * var(--step)); }
-  .intro-num { animation: intro-count calc(var(--total) * var(--step)) steps(25, jump-none) var(--lead) both; }
-  .intro-close { animation: rise 700ms var(--ease) both; animation-delay: calc(var(--lead) + var(--total) * var(--step) + 250ms); }
-  .intro-cue svg { animation: intro-cue 1.6s ease-in-out infinite; animation-delay: 5s; }
-}
-#property-check { scroll-margin-top: 56px; }
-/* Phone: the copy and the pile share one column, and the pile becomes a deck:
-   each question lands on top of the last, so all 25 fit on the first screen. */
+@keyframes intro-fly { to { opacity: 0; transform: translate(var(--fx), var(--fy)) rotate(var(--fr)) scale(0.8); } }
+@keyframes intro-clear { to { opacity: 0; visibility: hidden; } }
+.intro-pile li { animation: intro-pop 520ms cubic-bezier(.2, .9, .3, 1.2) both; animation-delay: calc(var(--lead) + var(--i) * var(--step)); }
+.intro-num { animation: intro-count calc(var(--total) * var(--step)) steps(25, jump-none) var(--lead) both; }
+.intro-close { animation: rise 700ms var(--ease) both; animation-delay: calc(var(--lead) + var(--total) * var(--step) + 250ms); }
+.intro-cue svg { animation: intro-cue 1.6s ease-in-out infinite; }
+/* Clearing away: every question flies off its own way, then the layer lets go. */
+.intro.intro-out { animation: intro-clear 500ms ease 650ms both; pointer-events: none; }
+.intro.intro-out .intro-pile li { animation: intro-fly 800ms cubic-bezier(.5, 0, .9, .4) both; animation-delay: calc(var(--i) * 12ms); }
+.intro.intro-out .intro-pile li.unborn { display: none; }
+.intro.intro-out .intro-copy { animation: intro-clear 400ms ease both; }
+/* Phone: the copy sits above a tight deck of questions. */
 @media (max-width: 899px) {
-  .intro { gap: 14px; align-content: start; }
   .intro-copy { display: contents; }
-  .intro .eyebrow { order: 1; } .intro h1 { order: 2; } .intro-count { order: 3; } .intro-pile { order: 4; } .intro-close { order: 5; gap: 12px; }
-  .intro-pile { display: grid; padding-bottom: 6px; }
-  .intro-pile li { grid-area: 1 / 1; justify-self: start; align-self: start; margin: calc(var(--i) * 7px) 0 0; max-width: 100%; font-size: 14px; padding: 9px 14px; }
+  .intro-count { order: 1; } .intro-pile { order: 2; } .intro-close { order: 3; }
+  .intro-num { font-size: 96px; }
+  .intro-pile { display: grid; padding: 0 0 6px; }
+  .intro-pile li { grid-area: 1 / 1; justify-self: start; align-self: start; margin: calc(var(--i) * 9px) 0 0; max-width: 100%; font-size: 14px; padding: 9px 14px; }
   .intro-pile li:nth-child(3n + 2) { justify-self: center; }
   .intro-pile li:nth-child(3n) { justify-self: end; }
-  .intro-actions { gap: 4px 20px; }
 }
-@media (min-width: 1800px) { .intro-pile li { font-size: clamp(21px, 1.02vw, 27px); } }

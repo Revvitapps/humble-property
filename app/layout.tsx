@@ -53,8 +53,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${display.variable} ${text.variable}`} suppressHydrationWarning>
       <body>
-        {/* Marks that scripts run, so a held section (.rv-hold) can start hidden without a flash. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.dataset.js='1'" }} />
+        {/* Marks that scripts run, so a held section (.rv-hold) can start hidden and the home intro layer can show (once per session) without a flash. */}
+        <script dangerouslySetInnerHTML={{ __html: "var d=document.documentElement;d.dataset.js='1';try{if(sessionStorage.getItem('hpig-intro'))d.dataset.intro='seen'}catch(e){}" }} />
         <a href="#main" className="skip-link">Skip to content</a>
         <Header />
         <Pwa />

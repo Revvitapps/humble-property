@@ -34,3 +34,5 @@ Matthew's standing rules: everything stretches the full screen, and sections rev
 ## Home intro (2026-12-16)
 
 Matthew asked for the questions to become an intro that fills the hero. The first screen is now navy and holds only the headline, a count that climbs to 25 and the questions popping in one on top of another (130 ms apart, pills in navy-ink, sage and paper, the last one in glow). The closing line and the call to action arrive when the pile is complete. The property check sits below and is revealed by scrolling. On phones the pile is a deck, 7 px per card, so the whole intro fits one screen.
+
+Later the same day Matthew asked for the questions to stack more and then clear away to what is underneath. The intro is now a fixed layer over the hero: pills overlap by 9 to 16 px and tilt up to 5 degrees, and on the first scroll each one flies off its own way (800 ms, 12 ms apart) while the layer fades out to the property check. Once per session.

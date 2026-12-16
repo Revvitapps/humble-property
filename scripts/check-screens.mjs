@@ -31,6 +31,8 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH 
 const failures = [];
 for (const [name, viewport] of Object.entries(viewports)) {
   const context = await browser.newContext({ viewport, deviceScaleFactor: name === "phone" ? 2 : 1, isMobile: name === "phone", hasTouch: name === "phone" });
+  // The home intro layer plays once per session; these checks look at the pages under it.
+  await context.addInitScript(() => { try { sessionStorage.setItem("hpig-intro", "1"); } catch {} });
   const page = await context.newPage();
   for (const route of routes) {
     await page.goto(base + route, { waitUntil: "networkidle" });
