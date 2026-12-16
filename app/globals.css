@@ -159,7 +159,7 @@ p { margin: 0; }
 .founder { display: grid; gap: clamp(24px, 4vw, 64px); align-items: center; }
 @media (min-width: 900px) { .founder { grid-template-columns: 0.8fr 1.2fr; } }
 .founder-photo { position: relative; aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; background: var(--navy); }
-.founder-photo img { object-fit: cover; }
+.founder-photo img { object-fit: cover; object-position: 50% 0; }
 .creds { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 8px; }
 .creds li { display: flex; gap: 10px; align-items: flex-start; }
 .creds svg { flex: none; margin-top: 4px; color: var(--sage-deep); }
@@ -188,7 +188,7 @@ p { margin: 0; }
 .team-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
 .member { background: var(--white); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); display: flex; flex-direction: column; }
 .member-photo { position: relative; aspect-ratio: 5 / 6; background: var(--navy); }
-.member-photo img { object-fit: cover; }
+.member-photo img { object-fit: cover; object-position: 50% 0; }
 .member-body { padding: 18px 20px 22px; display: grid; gap: 6px; }
 .member-body h3 { font-size: 24px; }
 .member-role { color: var(--sage-deep); font-weight: 700; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; }
