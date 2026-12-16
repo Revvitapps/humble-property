@@ -4,6 +4,7 @@
 
 ## 0. Status and decisions (living; update this first)
 
+- **2026-12-16** Live at `humble-property.revvit.io` (Matthew: "go for it"). Cloudflare zone revvit.io has a CNAME `humble-property` to `cname.vercel-dns.com` (DNS only) and a `_vercel` TXT for verification; the domain is verified on the Vercel project and serves production from `main`. Still noindex.
 - **2026-12-16** Questionnaire taps move the form forward (Matthew: "questionnaire clicks should always move the progress forward"). In `components/consult-form.tsx` a tap on a single-choice answer (who you are; how soon, once a service is picked) goes to the next step after 240 ms. Multi-select steps keep Continue, and keyboard selection never jumps ahead.
 - **2026-12-16** The intro is a layer over the hero (Matthew: "they should stack a little more and then all clear away to what is currently underneath it"). The questions overlap into a heap, hold, and on the first wheel, swipe, key or the "Scroll to continue" button they fly off and the layer fades to the property check, which is the hero again with the h1. It plays once per session (`sessionStorage` key `hpig-intro`, read by the inline script in `app/layout.tsx`), locks page scroll only while it is up, and does not exist without JavaScript or under reduced motion. This supersedes the in-flow intro described in the next entry but one.
 - **2026-12-16** Intro clearing (Matthew): a click anywhere on the layer clears it too, and the page stays locked for 0.7 s after the layer has gone so the scroll that cleared it does not carry past the hero.
@@ -37,7 +38,6 @@
 See content/AUDIT.md, "Decisions we need from you": pricing, response time and hours, address, where leads go, photos, what each service includes, letters of recommendation, Adobe Stock licence, Hailey/Halley spelling.
 
 ### Not done yet
-- Vercel project and `humble-property.revvit.io` (DNS change needs Matthew's go-ahead; `scripts/cloudflare-dns.mjs` is dry-run by default).
 - `PIPELINE_WEBHOOK_URL` not set, so leads are accepted and kept on the device but not forwarded.
 - Privacy and accessibility text must be carried over from the Wix pages.
 - Real build (Matthew, preview comment on the Ask button, 2026-12-16): write FAQs for the Ask helper so questions get an automatic reply through Slack.
