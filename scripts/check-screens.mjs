@@ -16,7 +16,7 @@ try {
 
 const port = process.env.CHECK_PORT ?? "3997";
 const base = `http://127.0.0.1:${port}`;
-const routes = ["/", "/services", "/services/interim-management", "/consult", "/team", "/contact", "/service-area", "/audit", "/privacy"];
+const routes = ["/", "/services", "/services/interim-management", "/consult", "/software", "/team", "/contact", "/service-area", "/audit", "/privacy"];
 const viewports = { phone: { width: 390, height: 844 }, desktop: { width: 1440, height: 900 } };
 
 const server = spawn("node", ["node_modules/next/dist/bin/next", "start", "-p", port], { stdio: "ignore" });
@@ -31,6 +31,8 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH 
 const failures = [];
 for (const [name, viewport] of Object.entries(viewports)) {
   const context = await browser.newContext({ viewport, deviceScaleFactor: name === "phone" ? 2 : 1, isMobile: name === "phone", hasTouch: name === "phone" });
+  // The home intro layer plays once per session; these checks look at the pages under it.
+  await context.addInitScript(() => { try { sessionStorage.setItem("hpig-intro", "1"); } catch {} });
   const page = await context.newPage();
   for (const route of routes) {
     await page.goto(base + route, { waitUntil: "networkidle" });
@@ -46,11 +48,13 @@ for (const [name, viewport] of Object.entries(viewports)) {
     const file = `shots/${name}${route === "/" ? "-home" : route.replaceAll("/", "-")}.png`;
     await page.screenshot({ path: file, fullPage: route === "/" || route === "/audit" });
   }
-  // The one question: tap an answer, capture the raised service card.
+  // The property check: tick two gaps, capture the card that names the matching services.
   await page.goto(base + "/", { waitUntil: "networkidle" });
-  await page.getByRole("button", { name: /manager just left/i }).click();
+  await page.getByRole("button", { name: /out of town/i }).click();
+  await page.getByRole("button", { name: /wear out the pool/i }).click();
   await page.waitForTimeout(600);
-  await page.locator("#need-answer").screenshot({ path: `shots/${name}-home-answer.png` });
+  await page.screenshot({ path: `shots/${name}-home-checked.png` });
+  await page.locator(".check-card").screenshot({ path: `shots/${name}-home-answer.png` });
   // Ask helper.
   await page.getByRole("button", { name: /^Ask$/ }).click();
   await page.getByRole("button", { name: "What does it cost?" }).click();

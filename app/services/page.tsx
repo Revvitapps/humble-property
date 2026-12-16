@@ -28,7 +28,7 @@ export default function ServicesPage() {
             </li>
           ))}
         </ul>
-        <div className="hero-actions" style={{ marginTop: 32 }}>
+        <div className="hero-actions center-desk" style={{ marginTop: 32, justifyContent: "center" }}>
           <Link href="/consult" className="btn btn-navy">Not sure which? Book a free consultation <ArrowRight size={18} aria-hidden="true" /></Link>
         </div>
       </section>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { business } from "@/data/business";
+import { FooterMap } from "./footer-map";
 import { services } from "@/data/services";
 
 export function Footer() {
@@ -26,11 +27,7 @@ export function Footer() {
         </nav>
         <div>
           <h2>Service area</h2>
-          <ul>
-            {business.counties.map((c) => (
-              <li key={c} style={{ minHeight: 32 }}>{c} County</li>
-            ))}
-          </ul>
+          <FooterMap />
           <h2 style={{ marginTop: 24 }}>More</h2>
           <ul>
             <li><Link href="/team">Our team</Link></li>

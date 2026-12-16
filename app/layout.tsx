@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { Reveal } from "@/components/reveal";
 import { Pwa } from "@/components/pwa";
 import { TabBar } from "@/components/tab-bar";
 import { InstallPrompt } from "@/components/install-prompt";
@@ -50,13 +51,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${text.variable}`}>
+    <html lang="en" className={`${display.variable} ${text.variable}`} suppressHydrationWarning>
       <body>
+        {/* Marks that scripts run, so a held section (.rv-hold) can start hidden and the home intro layer can show (once per session) without a flash. */}
+        <script dangerouslySetInnerHTML={{ __html: "var d=document.documentElement;d.dataset.js='1';try{if(sessionStorage.getItem('hpig-intro'))d.dataset.intro='seen'}catch(e){}" }} />
         <a href="#main" className="skip-link">Skip to content</a>
         <Header />
         <Pwa />
         <main id="main">{children}</main>
         <Footer />
+        <Reveal />
         <AskHelper />
         <TabBar />
         <InstallPrompt />

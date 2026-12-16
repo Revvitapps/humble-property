@@ -22,7 +22,9 @@ export function ConsultForm() {
   const [step, setStep] = useState(0);
   const [orgType, setOrgType] = useState("");
   const [chosen, setChosen] = useState<string[] | null>(null);
-  const picked = chosen ?? (preset && services.some((s) => s.slug === preset) ? [preset] : []);
+  // The home property check sends several slugs, comma-separated.
+  const presets = (preset ?? "").split(",").filter((slug) => services.some((s) => s.slug === slug));
+  const picked = chosen ?? presets;
   const setPicked = (fn: (p: string[]) => string[]) => setChosen(fn(picked));
   const [urgency, setUrgency] = useState("");
   const [county, setCounty] = useState("");
@@ -51,6 +53,15 @@ export function ConsultForm() {
     if (step === 0 && !orgType) return setError("Pick the closest match.");
     if (step === 1 && picked.length === 0) return setError("Pick at least one, or call if you’re not sure.");
     setStep((s) => s + 1);
+  };
+
+  // A tap on a single-choice answer moves the form forward on its own (Matthew: "questionnaire
+  // clicks should always move the progress forward"). Only pointer taps do it (detail > 0), so
+  // arrowing through the choices with a keyboard does not jump ahead; Continue stays for that.
+  const advance = (e: React.MouseEvent, ok = true) => {
+    if (e.detail === 0 || !ok) return;
+    setError("");
+    window.setTimeout(() => setStep((s) => s + 1), 240); // long enough to see the tick land
   };
 
   const submit = async (form: FormData) => {
@@ -119,7 +130,7 @@ export function ConsultForm() {
           <div className="choice-grid">
             {orgTypes.map((t) => (
               <label key={t} className="choice">
-                <input type="radio" name="orgType" value={t} checked={orgType === t} onChange={() => setOrgType(t)} />
+                <input type="radio" name="orgType" value={t} checked={orgType === t} onChange={() => setOrgType(t)} onClick={(e) => advance(e)} />
                 <span className="tick">{orgType === t ? <Check size={14} aria-hidden="true" /> : null}</span>
                 {t}
               </label>
@@ -150,7 +161,7 @@ export function ConsultForm() {
             <div className="choice-grid">
               {urgencies.map((u) => (
                 <label key={u} className="choice">
-                  <input type="radio" name="urgency" value={u} checked={urgency === u} onChange={() => setUrgency(u)} />
+                  <input type="radio" name="urgency" value={u} checked={urgency === u} onChange={() => setUrgency(u)} onClick={(e) => advance(e, picked.length > 0)} />
                   <span className="tick">{urgency === u ? <Check size={14} aria-hidden="true" /> : null}</span>
                   {u}
                 </label>
