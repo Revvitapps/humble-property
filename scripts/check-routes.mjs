@@ -28,11 +28,13 @@ const redirect = async (from, to) => {
 };
 
 try {
-  const home = await page("/", ["Professional Association", "earn more while you do less", "Experience You Can Trust", "Concept prototype by"]);
+  const home = await page("/", ["Professional Association", "working as hard as you are", "Experience You Can Trust", "Concept prototype by"]);
   // Nav crawl: every internal link on the home page (tab bar, footer, cards) resolves.
   const links = [...new Set([...home.matchAll(/href="(\/[^"#?]*)/g)].map((m) => m[1]))].filter((l) => !l.startsWith("/_next") && !/\.(png|jpg|ico)$/.test(l));
   for (const l of [...links, "/service-area", "/audit", "/privacy", "/accessibility", "/contact"]) await page(l);
   await page("/consult", ["Who are you?"]);
+  await page("/software", ["One place to run the whole property.", "software-film.mp4", "Ask for a walkthrough", "TO CONFIRM"]);
+  assert.equal((await fetch(base + "/video/software-film.mp4")).headers.get("content-type"), "video/mp4", "film is served");
   await page("/team", ["April Knight", "Phillip Tracy", "Hailey McCullough"]);
   await page("/audit", ["Today vs. the new site", "Try it"]);
   for (const s of ["community-association-consulting", "remote-support", "interim-management", "business-operations", "pool-property", "technology-systems"]) {

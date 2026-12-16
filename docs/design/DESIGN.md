@@ -4,7 +4,7 @@ Canvas: https://claude.ai/artifact/XRLrrFPstnYU8nLqbCP3Xg (three directions, the
 
 ## Decision (Matthew, 2026-12-16)
 
-Direction C. The question is the hero. "What do you need?" was replaced because it does not speak to a market where most properties are rented most of the year. The hero now asks "Want your property to earn more while you do less?" and has the visitor tick what is missing. Each tick maps to one of the client's six real services, and the consult request arrives with those services already chosen.
+Direction C. The question is the hero. "What do you need?" was replaced because it does not speak to a market where most properties are rented most of the year. The hero now asks "Is your property working as hard as you are?" (softened on 2026-12-16 from "Want your property to earn more while you do less?": Matthew wants the benefit implied, not promised, until April signs off on a claim like that) and has the visitor tick what is missing. Each tick maps to one of the client's six real services, and the consult request arrives with those services already chosen.
 
 ## What the research added
 

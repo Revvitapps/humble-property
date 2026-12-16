@@ -16,7 +16,7 @@ try {
 
 const port = process.env.CHECK_PORT ?? "3997";
 const base = `http://127.0.0.1:${port}`;
-const routes = ["/", "/services", "/services/interim-management", "/consult", "/team", "/contact", "/service-area", "/audit", "/privacy"];
+const routes = ["/", "/services", "/services/interim-management", "/consult", "/software", "/team", "/contact", "/service-area", "/audit", "/privacy"];
 const viewports = { phone: { width: 390, height: 844 }, desktop: { width: 1440, height: 900 } };
 
 const server = spawn("node", ["node_modules/next/dist/bin/next", "start", "-p", port], { stdio: "ignore" });

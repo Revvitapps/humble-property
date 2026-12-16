@@ -26,8 +26,8 @@ export function PropertyCheck({ services, lead }: { services: Service[]; lead: T
     <section className="check wrap">
       <div className="check-ask">
         <p className="eyebrow eyebrow-deep">For owners and boards in Northwest Florida</p>
-        <h1>Want your property to earn more while you do less?</h1>
-        <p className="check-lede">When most of the building is rented most of the year, every gap costs you in season. Tick what yours is missing.</p>
+        <h1>Is your property working as hard as you are?</h1>
+        <p className="check-lede">When most of the building is rented most of the year, the gaps show up in season. Tick what yours is missing.</p>
         <ul className="gaps">
           {services.map((s) => {
             const on = picked.includes(s.slug);

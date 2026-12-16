@@ -37,6 +37,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           <p className="tagline">{service.short}</p>
           <div className="hero-actions">
             <Link href={`/consult?service=${service.slug}`} className="btn btn-sage">Book a free consultation <ArrowRight size={18} aria-hidden="true" /></Link>
+            {service.slug === "technology-systems" ? <Link href="/software" className="btn btn-ghost">See the software</Link> : null}
             <a href={business.phoneHref} className="btn btn-ghost"><Phone size={18} aria-hidden="true" /> Call</a>
           </div>
         </div>

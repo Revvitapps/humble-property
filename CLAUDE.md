@@ -4,7 +4,10 @@
 
 ## 0. Status and decisions (living; update this first)
 
-- **2026-12-16** Design direction C ("Front desk") chosen by Matthew on the design canvas; see docs/design/DESIGN.md. The home hero is now the property check: "Want your property to earn more while you do less?" with six gaps to tick (`gap` in data/services.ts), replacing "What do you need?". Matthew's reason: in this market most properties are rented most of the year, so speak to what owners and boards are missing.
+- **2026-12-16** Headline softened (Matthew): no earnings or workload promise in client-facing copy without April's sign-off. Imply the benefit ("Is your property working as hard as you are?"), never state it as a result.
+- **2026-12-16** `/software` is a sales funnel page for the property management software shown in the 87-second video on April's Wix home page. Facts in `data/software.ts` are only what that video shows on screen; the wording is Revvit's and tagged TO CONFIRM. The film on the page is our own (`video/software-film/film.html`, rendered by `node scripts/render-film.mjs` to `public/video/`), not their footage. The original video is kept for reference only in Matthew's `~/Humble Property/site-assets/video/` and is not in the repo. Still unknown: the product's name on the new site, April's relationship to it, and the "free with our merchant provider" offer.
+
+- **2026-12-16** Design direction C ("Front desk") chosen by Matthew on the design canvas; see docs/design/DESIGN.md. The home hero is now the property check: "Is your property working as hard as you are?" with six gaps to tick (`gap` in data/services.ts), replacing "What do you need?". Matthew's reason: in this market most properties are rented most of the year, so speak to what owners and boards are missing.
 - **2026-12-16** `data/market.ts` (the "up against now" band) is Revvit research on Florida law, not client copy. It shows a TO CONFIRM tag until April checks it (`confirmedByClient`).
 - **2026-12-15** First build from humblepropertyintegritygroup.com (Wix). All checks pass: typecheck, lint, build, check:routes, check:offline, check:a11y, check:seo, check:screens. Lighthouse mobile: Performance 99–100, Accessibility 100 (SEO is 69 only because the prototype is noindex).
 - **2026-12-15** The centre tab is the free consultation (`/consult`). The business earns from consulting contracts and the free consult is their only conversion today.
@@ -36,6 +39,7 @@ Rules: never invent copy, prices, reviews, stats or photos (use `PLACEHOLDER(...
 - `lib/pipeline.ts` + `app/api/pipeline/route.ts`: the single lead pipeline (`upsertContact`).
 - `components/ask-helper.tsx`: scripted Ask helper; price and own-situation questions route to a person.
 - `components/property-check.tsx`: the home hero (tick the gaps, get the matching services, send them to the consult form as `?service=a,b`).
+- `data/software.ts` + `app/software/page.tsx`: the software funnel page; `video/software-film/` is the film source.
 - `data/market.ts`: research band on the home page, unconfirmed until April checks it.
 - `docs/design/DESIGN.md`: chosen design direction, tokens, canvas link.
 - `content/AUDIT.md`: client audit, rendered at `/audit` (copy in docs/AUDIT.md; keep both in sync).
