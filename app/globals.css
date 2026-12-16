@@ -407,3 +407,13 @@ p { margin: 0; }
 }
 @keyframes smap-draw { from { stroke-dashoffset: 1; fill: transparent; } 60% { fill: transparent; } to { stroke-dashoffset: 0; } }
 @keyframes smap-fade { from { opacity: 0; } }
+
+/* Small footer map (components/footer-map.tsx) */
+.fmap { display: block; max-width: 340px; margin-top: 6px; border-radius: 12px; }
+.fmap svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.fmap-context path { fill: rgba(184, 198, 205, 0.04); stroke: rgba(184, 198, 205, 0.18); stroke-width: 1.5; }
+.fmap-land path { fill: rgba(208, 227, 154, 0.16); stroke: var(--sage); stroke-width: 3.5; stroke-linejoin: round; transition: fill 240ms cubic-bezier(.2, .8, .2, 1); }
+.fmap:hover .fmap-land path, .fmap:focus-visible .fmap-land path { fill: rgba(208, 227, 154, 0.34); }
+.fmap-leaders line { stroke: var(--sage); stroke-width: 3; opacity: 0.5; }
+.fmap-dots circle { fill: var(--sage); }
+.fmap-names text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 38px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; text-anchor: middle; fill: var(--white); }
