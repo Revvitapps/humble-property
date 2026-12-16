@@ -98,9 +98,9 @@ export default function SoftwarePage() {
         </ul>
       </section>
 
-      <section className="on-dark wrap section offset-end">
+      <section className="on-dark wrap section center-desk">
         <p className="eyebrow">See it for your association</p>
-        <h2 style={{ fontSize: "clamp(34px, 6vw, 80px)", color: "var(--sage)", margin: "14px 0 18px", maxWidth: "16ch" }}>
+        <h2 style={{ fontSize: "clamp(34px, 6vw, 80px)", color: "var(--sage)", marginBlock: "14px 18px", maxWidth: "16ch" }}>
           {business.consultOffer}
         </h2>
         <div className="hero-actions" style={{ marginTop: 26 }}>
