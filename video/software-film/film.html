@@ -33,6 +33,13 @@ h1 em{font-style:normal;color:var(--sage)}
 .who h2{font:500 84px/1.05 "WMD"}
 .logo{width:340px;height:auto;margin-bottom:48px}
 .phone{font:600 52px/1 "WMD";color:var(--sage);margin-top:44px}
+.shotscene{padding:0 120px;flex-direction:row;align-items:center;gap:72px}
+.cap{flex:none;width:520px}
+.cap h2{font:500 64px/1.08 "WMD";letter-spacing:-.01em}
+.shot{flex:1;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 40px 100px rgba(0,0,0,.45);aspect-ratio:16/9.6}
+.shot i{display:block;height:38px;background:#e8ecef;position:relative}
+.shot i::before{content:"";position:absolute;left:18px;top:13px;width:12px;height:12px;border-radius:50%;background:#c3cbd1;box-shadow:20px 0 0 #c3cbd1,40px 0 0 #c3cbd1}
+.shot img{display:block;width:100%;transform-origin:20% 0}
 .bar{position:absolute;left:0;bottom:0;height:10px;background:var(--sage);width:0}
 </style></head><body>
 <div class="stage">
@@ -50,46 +57,44 @@ h1 em{font-style:normal;color:var(--sage)}
     </div>
   </section>
 
-  <section class="scene">
-    <p class="eyebrow" data-in="10.2" data-out="20.4">Property management software</p>
-    <h1 data-in="10.5" data-out="20.4" style="font-size:96px;max-width:none">One place for the <em>whole property.</em></h1>
-    <div class="tiles">
-      <div class="tile" data-in="11.6" data-out="20.4"><b></b>Units and residents</div>
-      <div class="tile" data-in="12.1" data-out="20.4"><b></b>Tickets</div>
-      <div class="tile" data-in="12.6" data-out="20.4"><b></b>Billing</div>
-      <div class="tile" data-in="13.1" data-out="20.4"><b></b>Accounting</div>
-      <div class="tile" data-in="13.6" data-out="20.4"><b></b>Vendors</div>
-      <div class="tile" data-in="14.1" data-out="20.4"><b></b>Purchase orders</div>
-      <div class="tile" data-in="14.6" data-out="20.4"><b></b>Mass communications</div>
-      <div class="tile" data-in="15.1" data-out="20.4"><b></b>Calendar</div>
-    </div>
-  </section>
-
   <section class="scene center">
-    <div class="badge" data-in="21" data-out="26.4" data-pop="1"><svg viewBox="0 0 24 24" fill="none" stroke="#12374B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
-    <h1 data-in="21.3" data-out="26.4" style="max-width:15ch">Designed by <em>community association managers.</em></h1>
+    <p class="eyebrow" data-in="10.2" data-out="14.4">Property software</p>
+    <h1 data-in="10.5" data-out="14.4" style="max-width:15ch">One place to run <em>the rentals.</em></h1>
+    <p class="sub" data-in="11.1" data-out="14.4" style="max-width:none">StayOS, built by Revvit. Shown with demo data.</p>
   </section>
-
-  <section class="scene">
-    <div class="who">
-      <div class="face" data-in="27" data-out="32.4" data-pop="1"><img src="../../public/photos/team/april-knight.jpg" alt=""></div>
-      <div>
-        <p class="eyebrow" data-in="27.3" data-out="32.4" style="margin-bottom:24px">Your walkthrough</p>
-        <h2 data-in="27.5" data-out="32.4">April Knight</h2>
-        <p data-in="27.9" data-out="32.4">Florida Licensed Community Association Manager<br>19 years of experience</p>
-      </div>
-    </div>
+  <section class="scene shotscene">
+    <div class="cap"><p class="eyebrow" data-in="15.0" data-out="19.1">Today</p><h2 data-in="15.2" data-out="19.1">Arrivals, departures and what needs attention.</h2></div>
+    <div class="shot" data-in="14.8" data-out="19.1" data-pan="1"><i></i><img src="screens/today.jpg" alt=""></div>
   </section>
-
+  <section class="scene shotscene">
+    <div class="cap"><p class="eyebrow" data-in="19.6" data-out="23.7">Bookings</p><h2 data-in="19.8" data-out="23.7">Every booking on one calendar.</h2></div>
+    <div class="shot" data-in="19.4" data-out="23.7" data-pan="1"><i></i><img src="screens/calendar.jpg" alt=""></div>
+  </section>
+  <section class="scene shotscene">
+    <div class="cap"><p class="eyebrow" data-in="24.2" data-out="28.3">Cleaning</p><h2 data-in="24.4" data-out="28.3">Turnovers checked off before the next guest.</h2></div>
+    <div class="shot" data-in="24.0" data-out="28.3" data-pan="1"><i></i><img src="screens/cleaning.jpg" alt=""></div>
+  </section>
+  <section class="scene shotscene">
+    <div class="cap"><p class="eyebrow" data-in="28.8" data-out="32.9">Maintenance</p><h2 data-in="29.0" data-out="32.9">Requests tracked from reported to done.</h2></div>
+    <div class="shot" data-in="28.6" data-out="32.9" data-pan="1"><i></i><img src="screens/maintenance.jpg" alt=""></div>
+  </section>
+  <section class="scene shotscene">
+    <div class="cap"><p class="eyebrow" data-in="33.4" data-out="37.5">Owner statements</p><h2 data-in="33.6" data-out="37.5">Statements for every owner, ready to send.</h2></div>
+    <div class="shot" data-in="33.2" data-out="37.5" data-pan="1"><i></i><img src="screens/owner.jpg" alt=""></div>
+  </section>
+  <section class="scene shotscene">
+    <div class="cap"><p class="eyebrow" data-in="38.0" data-out="42.1">Reports</p><h2 data-in="38.2" data-out="42.1">Ask for a report in plain English.</h2></div>
+    <div class="shot" data-in="37.8" data-out="42.1" data-pan="1"><i></i><img src="screens/canvas.jpg" alt=""></div>
+  </section>
   <section class="scene center">
-    <img class="logo" data-in="33" data-out="99" data-pop="1" src="../../public/brand/hpig-logo.png" alt="">
-    <h1 data-in="33.3" data-out="99" style="max-width:16ch">See it on a <em>free consultation.</em></h1>
-    <p class="phone" data-in="34" data-out="99">Humble Property Integrity Group · (850) 520-1280</p>
+    <img class="logo" data-in="42.8" data-out="99" data-pop="1" src="../../public/brand/hpig-logo.png" alt="">
+    <h1 data-in="43.1" data-out="99" style="max-width:16ch">See it on a <em>free consultation.</em></h1>
+    <p class="phone" data-in="43.8" data-out="99">Humble Property Integrity Group · (850) 520-1280</p>
   </section>
   <div class="bar" id="bar"></div>
 </div>
 <script>
-const DURATION = 38;
+const DURATION = 48;
 const clamp = (x) => Math.max(0, Math.min(1, x));
 const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
 const els = [...document.querySelectorAll("[data-in]")];
@@ -106,6 +111,7 @@ window.render = (t) => {
       el.style.opacity = pin * (1 - m);
     } else el.style.opacity = pin * (1 - pout);
     el.style.transform = tf;
+    if (d.pan) { const k = clamp((t - +d.in) / 4.6); el.querySelector("img").style.transform = `scale(${1.02 + 0.07 * k})`; }
   }
   const lp = ease((t - 8.6) / 0.8), lo = ease((t - 9.6) / 0.4);
   const w = 1100 * lp;

@@ -26,8 +26,8 @@ for (let f = 0; f < duration * fps; f++) {
 }
 ff.stdin.end();
 await new Promise((r) => ff.on("close", r));
-await page.evaluate(() => window.render(16));
+await page.evaluate(() => window.render(15.9));
 await page.screenshot({ path: "public/video/software-film-poster.jpg", type: "jpeg", quality: 82 });
-for (const t of process.env.FILM_PROOF ? [30, 36] : []) { await page.evaluate((x) => window.render(x), t); await page.screenshot({ path: `/tmp/film-${t}.jpg`, type: "jpeg", quality: 60, clip: { x: 0, y: 0, width: 1920, height: 1080 } }); }
+for (const t of process.env.FILM_PROOF ? [12, 17, 26, 40, 46] : []) { await page.evaluate((x) => window.render(x), t); await page.screenshot({ path: `/tmp/film-${t}.jpg`, type: "jpeg", quality: 60, clip: { x: 0, y: 0, width: 1920, height: 1080 } }); }
 await browser.close();
 console.log(`Rendered ${duration}s at ${fps} fps to ${out}`);

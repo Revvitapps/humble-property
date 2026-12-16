@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, BadgeCheck, Phone } from "lucide-react";
 import { PageIntro } from "@/components/page-intro";
 import { Fact } from "@/components/placeholder";
-import { Photo } from "@/components/photo";
 import { business } from "@/data/business";
 import { software } from "@/data/software";
 import { team } from "@/data/team";
@@ -11,7 +11,7 @@ import { team } from "@/data/team";
 export const metadata: Metadata = {
   alternates: { canonical: "/software" },
   title: "Property management software",
-  description: "See association and property management software in one system, with a walkthrough from a Florida Licensed Community Association Manager.",
+  description: "Bookings, cleaning, maintenance and owner statements in one system. See it on a free consultation with Humble Property Integrity Group.",
 };
 
 const consult = "/consult?service=technology-systems";
@@ -43,16 +43,20 @@ export default function SoftwarePage() {
           </figcaption>
         </figure>
         {!software.confirmedByClient && (
-          <p className="film-note"><span className="placeholder">[TO CONFIRM: Revvit wording and film, for April to check before launch]</span></p>
+          <p className="film-note"><span className="placeholder">[TO CONFIRM: StayOS is Revvit’s software, shown with demo data. Wording and film for April to approve before launch]</span></p>
         )}
       </section>
 
       <section className="wrap section on-light" aria-labelledby="modules-h">
         <p className="eyebrow center-desk">What it covers</p>
-        <h2 id="modules-h" className="funnel-h center-desk">Everything the office touches, in one system.</h2>
+        <h2 id="modules-h" className="funnel-h center-desk">Six jobs, one system.</h2>
+        <p className="center-desk funnel-sub">{software.product}</p>
         <ul className="modules">
           {software.modules.map((m, i) => (
-            <li key={m.title} className="card">
+            <li key={m.title} className="card module">
+              <div className="module-shot">
+                <Image src={m.image} alt={`StayOS ${m.title} screen, with demo data`} width={1600} height={900} sizes="(min-width: 1100px) 400px, (min-width: 700px) 50vw, 100vw" />
+              </div>
               <span className="num">{String(i + 1).padStart(2, "0")}</span>
               <h3>{m.title}</h3>
               <p>{m.body}</p>
@@ -63,14 +67,16 @@ export default function SoftwarePage() {
 
       <section className="wrap section on-light" style={{ paddingTop: 0 }}>
         <div className="founder">
-          <div className="founder-photo">
-            <Photo src={april.photo} alt={`${april.name}, ${april.role}`} sizes="(min-width: 900px) 40vw, 100vw" />
+          <div className="phones">
+            {software.phone.map((ph) => (
+              <div key={ph.image} className="phone-shot"><Image src={ph.image} alt={ph.alt} width={780} height={1688} sizes="(min-width: 900px) 240px, 44vw" /></div>
+            ))}
           </div>
           <div>
-            <p className="eyebrow">Who walks you through it</p>
-            <h2 className="funnel-h" style={{ marginTop: 12 }}>{software.builtBy}</h2>
+            <p className="eyebrow">On the phone too</p>
+            <h2 className="funnel-h" style={{ marginTop: 12 }}>The same day, in your pocket.</h2>
             <p style={{ marginTop: 18, fontSize: 19, maxWidth: "52ch" }}>
-              Your walkthrough is with {april.name}, who has spent {business.founder.years} years on the manager’s side of the desk.
+              It installs like an app, so the person on site sees the same list as the office. Your consultation is with {april.name}, {business.founder.title}.
             </p>
             <ul className="creds">
               {business.founder.credentials.map((c) => (
@@ -93,9 +99,6 @@ export default function SoftwarePage() {
             </li>
           ))}
         </ol>
-        <ul className="funnel-confirm">
-          {software.toConfirm.map((t) => <li key={t}><Fact value={t} /></li>)}
-        </ul>
       </section>
 
       <section className="on-dark wrap section center-desk">

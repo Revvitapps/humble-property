@@ -417,3 +417,11 @@ p { margin: 0; }
 .fmap-leaders line { stroke: var(--sage); stroke-width: 3; opacity: 0.5; }
 .fmap-dots circle { fill: var(--sage); }
 .fmap-names text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 38px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; text-anchor: middle; fill: var(--white); }
+.funnel-sub { margin: -14px 0 28px; color: var(--slate, #5A6E78); }
+@media (min-width: 900px) { .funnel-sub.center-desk { margin-inline: auto; } }
+.module { overflow: hidden; }
+.module-shot { margin: calc(-1 * clamp(20px, 3vw, 32px)); margin-bottom: 18px; border-bottom: 1px solid var(--line); background: #f3f6f8; }
+.module-shot img { display: block; width: 100%; height: auto; }
+.phones { display: flex; gap: 16px; justify-content: center; }
+.phone-shot { flex: 1; max-width: 240px; border-radius: 28px; overflow: hidden; border: 6px solid var(--navy); box-shadow: 0 20px 50px rgba(18, 55, 75, 0.25); }
+.phone-shot img { display: block; width: 100%; height: auto; }
