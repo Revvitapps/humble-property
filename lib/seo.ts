@@ -15,7 +15,7 @@ export function siteJsonLd() {
     slogan: business.tagline,
     description: `${business.headline}. ${business.intro}`,
     logo: `${siteUrl}/brand/hpig-logo.png`,
-    image: `${siteUrl}/og-default.png`,
+    image: `${siteUrl}/og-share.png`,
     founder: { "@type": "Person", name: business.founder.name, jobTitle: business.founder.title },
     areaServed: business.counties.map((c) => ({ "@type": "AdministrativeArea", name: `${c} County, Florida` })),
     hasOfferCatalog: {

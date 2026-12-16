@@ -38,15 +38,21 @@ export const metadata: Metadata = {
   formatDetection: { telephone: true },
   robots: indexingEnabled() ? { index: true, follow: true } : { index: false, follow: false },
   manifest: "/manifest.webmanifest",
-  icons: { icon: [{ url: "/pwa/icon-192.png", type: "image/png" }], apple: "/pwa/apple-touch-icon.png" },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    apple: "/pwa/apple-touch-icon.png",
+  },
   openGraph: {
     siteName: business.name,
     type: "website",
     title: business.name,
     description,
-    images: [{ url: "/og-default.png", width: 1200, height: 630, alt: business.name }],
+    images: [{ url: "/og-share.png", width: 1200, height: 630, alt: business.name }],
   },
-  twitter: { card: "summary_large_image", images: ["/og-default.png"] },
+  twitter: { card: "summary_large_image", images: ["/og-share.png"] },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

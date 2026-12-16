@@ -49,7 +49,7 @@ Recovered from humblepropertyintegritygroup.com on 2026-12-15. Full notes: [docs
 | Text font | Wix Madefor Text | Their body font |
 | Logo | `public/brand/hpig-logo.png` | Their Wix media library, trimmed |
 | Photos | `public/photos/` | Their Wix media library: coast and neighbourhood aerials (Adobe Stock, licence to confirm), April and five team headshots |
-| Icons / OG | `public/pwa/`, `app/icon.png`, `public/og-default.png` | Generated from the logo on navy |
+| Icons / OG | `public/pwa/`, `public/favicon.ico`, `public/icon.svg`, `public/og-share.png` | `npm run icons:make`; favicon is the house mark alone, share image keeps to the centre square |
 
 Revvit volt `#C6F94D` appears only in the footer credit.
 
