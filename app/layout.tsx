@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { Reveal } from "@/components/reveal";
 import { Pwa } from "@/components/pwa";
 import { TabBar } from "@/components/tab-bar";
 import { InstallPrompt } from "@/components/install-prompt";
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Pwa />
         <main id="main">{children}</main>
         <Footer />
+        <Reveal />
         <AskHelper />
         <TabBar />
         <InstallPrompt />

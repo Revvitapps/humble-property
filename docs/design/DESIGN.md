@@ -26,3 +26,7 @@ Direction C. The question is the hero. "What do you need?" was replaced because 
 ## Wording to confirm with the client
 
 The headline, the six gap lines (`gap` in `data/services.ts`) and the pressures band are Revvit's. "Earn more" is a promise April has to be willing to stand behind.
+
+## Full screen and scroll reveal (2026-12-16)
+
+Matthew's standing rules: everything stretches the full screen, and sections reveal as you scroll. Content column cap is 1760 px. Sections glide up 56 px over 900 ms with `cubic-bezier(0.2, 0.8, 0.2, 1)`; cards inside stagger 60 ms apart; split blocks slide in 48 px from each side. Nothing animates under `prefers-reduced-motion`.

@@ -25,7 +25,7 @@
   --revvit-volt: #c6f94d;
 
   --pad: clamp(16px, 4vw, 72px);
-  --maxw: 1240px; /* content column on wide screens; backgrounds stay full-bleed */
+  --maxw: 1760px; /* everything stretches the full screen (Matthew); this only caps ultra-wide monitors */
   --tab-h-desk: 52px;
   --tab-h: 58px;
   --radius: 22px;
@@ -367,12 +367,12 @@ p { margin: 0; }
 /* Software funnel page (/software) */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .film-band { background: var(--navy); padding-bottom: clamp(36px, 6vw, 80px); }
-.film { max-width: 1040px; margin-inline: auto; }
+.film { margin-inline: auto; }
 .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--radius); background: var(--navy-ink, #0C2735); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35); }
 .film figcaption { margin-top: 14px; color: var(--white); font-size: 15px; }
 .film summary { cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 3px; }
 .film ol { margin-top: 8px; padding-left: 22px; display: grid; gap: 6px; max-width: 70ch; }
-.film-note { max-width: 1040px; margin: 14px auto 0; }
+.film-note { margin: 14px auto 0; }
 .funnel-h { font-size: clamp(30px, 4.6vw, 56px); margin: 12px 0 28px; max-width: 20ch; }
 .modules, .funnel-steps { list-style: none; padding: 0; display: grid; gap: 16px; }
 @media (min-width: 700px) { .modules { grid-template-columns: repeat(2, 1fr); } .funnel-steps { grid-template-columns: repeat(3, 1fr); } }
@@ -383,8 +383,9 @@ p { margin: 0; }
 @media (min-width: 900px) { .funnel-h.center-desk { margin-inline: auto; } }
 
 /* Service area map (components/service-map.tsx) */
-.smap { max-width: 1040px; margin-inline: auto; }
-.smap svg { display: block; width: 100%; height: auto; overflow: hidden; border-radius: var(--radius); }
+.smap { margin-inline: calc(-1 * max(var(--pad), calc((100vw - var(--maxw)) / 2))); }
+.smap-chips { padding-inline: var(--pad) !important; }
+.smap svg { display: block; width: 100%; height: auto; max-height: 82svh; overflow: hidden; }
 .smap-context path { fill: rgba(184, 198, 205, 0.05); stroke: rgba(184, 198, 205, 0.22); stroke-width: 1; }
 .smap-gulf { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; letter-spacing: 0.34em; text-transform: uppercase; fill: var(--mist, #B8C6CD); opacity: 0.6; }
 .smap-counties path { fill: rgba(208, 227, 154, 0.14); stroke: var(--sage); stroke-width: 2.4; stroke-linejoin: round; cursor: pointer; stroke-dasharray: 1; stroke-dashoffset: 0; transition: fill 240ms cubic-bezier(.2, .8, .2, 1), filter 240ms cubic-bezier(.2, .8, .2, 1), opacity 240ms; }
@@ -425,3 +426,20 @@ p { margin: 0; }
 .phones { display: flex; gap: 16px; justify-content: center; }
 .phone-shot { flex: 1; max-width: 240px; border-radius: 28px; overflow: hidden; border: 6px solid var(--navy); box-shadow: 0 20px 50px rgba(18, 55, 75, 0.25); }
 .phone-shot img { display: block; width: 100%; height: auto; }
+
+/* Scroll reveal (components/reveal.tsx): sections glide up, their cards follow. */
+@media (prefers-reduced-motion: no-preference) {
+  .rv { overflow-x: clip; opacity: 0; transform: translateY(56px); transition: opacity 700ms cubic-bezier(.2, .8, .2, 1), transform 900ms cubic-bezier(.2, .8, .2, 1); will-change: opacity, transform; }
+  .rv.rv-in { opacity: 1; transform: none; }
+  .rv :is(.modules, .service-list, .pressures-list, .funnel-steps, .ledger, .footer-grid) > * { opacity: 0; transform: translateY(28px); transition: opacity 600ms cubic-bezier(.2, .8, .2, 1), transform 700ms cubic-bezier(.2, .8, .2, 1); }
+  .rv.rv-in :is(.modules, .service-list, .pressures-list, .funnel-steps, .ledger, .footer-grid) > * { opacity: 1; transform: none; }
+  .rv :is(.modules, .service-list, .pressures-list, .funnel-steps, .ledger, .footer-grid) > :nth-child(1) { transition-delay: 120ms; }
+  .rv :is(.modules, .service-list, .pressures-list, .funnel-steps, .ledger, .footer-grid) > :nth-child(2) { transition-delay: 180ms; }
+  .rv :is(.modules, .service-list, .pressures-list, .funnel-steps, .ledger, .footer-grid) > :nth-child(3) { transition-delay: 240ms; }
+  .rv :is(.modules, .service-list, .pressures-list, .funnel-steps, .ledger, .footer-grid) > :nth-child(4) { transition-delay: 300ms; }
+  .rv :is(.modules, .service-list, .pressures-list, .funnel-steps, .ledger, .footer-grid) > :nth-child(5) { transition-delay: 360ms; }
+  .rv :is(.modules, .service-list, .pressures-list, .funnel-steps, .ledger, .footer-grid) > :nth-child(n+6) { transition-delay: 420ms; }
+  .rv .founder > :first-child { opacity: 0; transform: translateX(-48px); transition: opacity 700ms cubic-bezier(.2, .8, .2, 1) 100ms, transform 900ms cubic-bezier(.2, .8, .2, 1) 100ms; }
+  .rv .founder > :last-child { opacity: 0; transform: translateX(48px); transition: opacity 700ms cubic-bezier(.2, .8, .2, 1) 180ms, transform 900ms cubic-bezier(.2, .8, .2, 1) 180ms; }
+  .rv.rv-in .founder > * { opacity: 1; transform: none; }
+}
