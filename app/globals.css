@@ -455,8 +455,8 @@ p { margin: 0; }
 @property --n { syntax: "<integer>"; inherits: false; initial-value: 25; }
 .intro { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-  html[data-js]:not([data-intro="seen"]) .intro { --step: 130ms; --lead: 500ms; position: fixed; z-index: 39; inset: 0; display: grid; gap: 24px; align-content: center; padding-block: calc(72px + env(safe-area-inset-top)) calc(var(--tab-h) + env(safe-area-inset-bottom) + 20px); background: radial-gradient(120% 90% at 85% 10%, #1b4a63 0%, var(--navy) 45%, var(--navy-ink) 100%); color: var(--white); overflow: hidden; }
-  html[data-js]:not([data-intro="seen"]):not([data-intro="out"]) { overflow: hidden; }
+  html[data-js]:not([data-intro="seen"]) .intro { cursor: pointer; --step: 130ms; --lead: 500ms; position: fixed; z-index: 39; inset: 0; display: grid; gap: 24px; align-content: center; padding-block: calc(72px + env(safe-area-inset-top)) calc(var(--tab-h) + env(safe-area-inset-bottom) + 20px); background: radial-gradient(120% 90% at 85% 10%, #1b4a63 0%, var(--navy) 45%, var(--navy-ink) 100%); color: var(--white); overflow: hidden; }
+  html[data-js]:not([data-intro="seen"]) { overflow: hidden; } /* stays locked through the clearing and a moment after */
 }
 @media (min-width: 900px) { html[data-js] .intro { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: clamp(40px, 5vw, 96px); align-items: center; padding-bottom: calc(var(--tab-h-desk) + 24px); } }
 .intro-copy { display: grid; gap: 18px; align-content: center; }
