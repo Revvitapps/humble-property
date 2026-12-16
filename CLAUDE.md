@@ -26,6 +26,7 @@ See content/AUDIT.md, "Decisions we need from you": pricing, response time and h
 - Vercel project and `humble-property.revvit.io` (DNS change needs Matthew's go-ahead; `scripts/cloudflare-dns.mjs` is dry-run by default).
 - `PIPELINE_WEBHOOK_URL` not set, so leads are accepted and kept on the device but not forwarded.
 - Privacy and accessibility text must be carried over from the Wix pages.
+- Real build (Matthew, preview comment on the Ask button, 2026-12-16): write FAQs for the Ask helper so questions get an automatic reply through Slack.
 
 ## 1. Brief
 
