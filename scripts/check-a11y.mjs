@@ -58,7 +58,6 @@ try {
     const [l1, l2] = [luminance(a), luminance(b)].sort((x, y) => y - x);
     return (l1 + 0.05) / (l2 + 0.05);
   };
-  const blend = (fg, bg, alpha) => "#" + hex(fg).map((v, i) => Math.round(v * alpha + hex(bg)[i] * (1 - alpha)).toString(16).padStart(2, "0")).join("");
 
   // Brand tokens from app/globals.css.
   const navy = "#12374b", ink = "#0c2735", sage = "#d0e39a", glow = "#e9ffae", deep = "#4f6b1f";

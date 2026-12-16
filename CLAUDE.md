@@ -12,6 +12,8 @@
 - **2026-12-15** Team-to-service pairing in data/services.ts is inferred from role titles. Confirm with April.
 - **2026-12-15** Assets were saved through a browser session because the cloud sandbox can't reach `static.wixstatic.com`. Originals are in docs/recovered/.
 
+- **2026-12-16** Desktop layout (Matthew): the tab bar spans the full width and is slim (52 px, icon and label in a row); content sits in a centred 1240 px column; page intros are centred and the home CTA band is offset right. No block is left stranded on one side.
+
 ### Open questions for the client
 See content/AUDIT.md, "Decisions we need from you": pricing, response time and hours, address, where leads go, photos, what each service includes, letters of recommendation, Adobe Stock licence, Hailey/Halley spelling.
 

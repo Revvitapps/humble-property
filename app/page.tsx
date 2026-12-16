@@ -88,7 +88,7 @@ export default function Home() {
         </ul>
       </section>
 
-      <section className="on-dark wrap section">
+      <section className="on-dark wrap section offset-end">
         <p className="eyebrow">Get in touch for your association</p>
         <h2 style={{ fontSize: "clamp(34px, 6vw, 80px)", color: "var(--sage)", margin: "14px 0 18px", maxWidth: "16ch" }}>
           {business.consultOffer}

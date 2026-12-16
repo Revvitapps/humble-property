@@ -20,7 +20,7 @@ export default function ServiceAreaPage() {
             <li key={c}>{c}<span>County, Florida</span></li>
           ))}
         </ul>
-        <div className="hero-actions" style={{ marginTop: 32 }}>
+        <div className="hero-actions" style={{ marginTop: 32, justifyContent: "center" }}>
           <Link href="/consult" className="btn btn-sage">Request a free consultation <ArrowRight size={18} aria-hidden="true" /></Link>
         </div>
       </section>
