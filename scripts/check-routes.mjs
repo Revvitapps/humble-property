@@ -33,8 +33,8 @@ try {
   const links = [...new Set([...home.matchAll(/href="(\/[^"#?]*)/g)].map((m) => m[1]))].filter((l) => !l.startsWith("/_next") && !/\.(png|jpg|ico)$/.test(l));
   for (const l of [...links, "/service-area", "/audit", "/privacy", "/accessibility", "/contact"]) await page(l);
   await page("/consult", ["Who are you?"]);
-  await page("/software", ["One place to run the rentals.", "stayos-today", "software-film.mp4", "Ask for a walkthrough", "TO CONFIRM"]);
-  assert.equal((await fetch(base + "/video/software-film.mp4")).headers.get("content-type"), "video/mp4", "film is served");
+  await page("/software", ["One place to run the rentals.", "revv-stay-today", "revv-stay-demo.mp4", "Ask for a walkthrough", "TO CONFIRM"]);
+  assert.equal((await fetch(base + "/video/revv-stay-demo.mp4")).headers.get("content-type"), "video/mp4", "demo video is served");
   await page("/service-area", ["Map of Northwest Florida showing the six counties served", "Gulf of Mexico", "Escambia"]);
   await page("/team", ["April Knight", "Phillip Tracy", "Hailey McCullough"]);
   await page("/audit", ["Today vs. the new site", "Try it"]);

@@ -30,12 +30,12 @@ export default function SoftwarePage() {
       <section className="wrap on-dark film-band" aria-labelledby="film-h">
         <h2 id="film-h" className="sr-only">Watch: {software.film.seconds} seconds</h2>
         <figure className="film">
-          <video controls playsInline preload="none" poster={software.film.poster} width={1920} height={1080} aria-describedby="film-transcript">
+          <video controls playsInline preload="none" poster={software.film.poster} width={software.film.width} height={software.film.height} aria-describedby="film-transcript">
             <source src={software.film.src} type="video/mp4" />
           </video>
           <figcaption>
             <details>
-              <summary>Read what the film says ({software.film.seconds} seconds, no sound)</summary>
+              <summary>What the demo shows ({software.film.seconds} seconds, no sound)</summary>
               <ol id="film-transcript">
                 {software.film.transcript.map((line) => <li key={line}>{line}</li>)}
               </ol>
@@ -43,7 +43,7 @@ export default function SoftwarePage() {
           </figcaption>
         </figure>
         {!software.confirmedByClient && (
-          <p className="film-note"><span className="placeholder">[TO CONFIRM: StayOS is Revvit’s software, shown with demo data. Wording and film for April to approve before launch]</span></p>
+          <p className="film-note"><span className="placeholder">[TO CONFIRM: Revv Stay is Revvit’s software, shown with demo data. Wording and demo for April to approve before launch]</span></p>
         )}
       </section>
 
@@ -55,7 +55,7 @@ export default function SoftwarePage() {
           {software.modules.map((m, i) => (
             <li key={m.title} className="card module">
               <div className="module-shot">
-                <Image src={m.image} alt={`StayOS ${m.title} screen, with demo data`} width={1600} height={900} sizes="(min-width: 1100px) 400px, (min-width: 700px) 50vw, 100vw" />
+                <Image src={m.image} alt={`Revv Stay ${m.title} screen, with demo data`} width={1600} height={1000} sizes="(min-width: 1100px) 400px, (min-width: 700px) 50vw, 100vw" />
               </div>
               <span className="num">{String(i + 1).padStart(2, "0")}</span>
               <h3>{m.title}</h3>

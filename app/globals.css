@@ -368,7 +368,7 @@ p { margin: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .film-band { background: var(--navy); padding-bottom: clamp(36px, 6vw, 80px); }
 .film { margin-inline: auto; }
-.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--radius); background: var(--navy-ink, #0C2735); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35); }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: var(--radius); background: var(--navy-ink, #0C2735); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35); }
 .film figcaption { margin-top: 14px; color: var(--white); font-size: 15px; }
 .film summary { cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 3px; }
 .film ol { margin-top: 8px; padding-left: 22px; display: grid; gap: 6px; max-width: 70ch; }
