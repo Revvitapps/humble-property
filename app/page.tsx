@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BadgeCheck } from "lucide-react";
 import { Photo } from "@/components/photo";
+import { HomeIntro } from "@/components/home-intro";
 import { PropertyCheck } from "@/components/property-check";
 import { business, stats } from "@/data/business";
 import { services } from "@/data/services";
@@ -14,6 +15,7 @@ export default function Home() {
   const april = team[0];
   return (
     <>
+      <HomeIntro />
       <PropertyCheck services={services} lead={april} />
 
       <section className="on-dark wrap section pressures rv-hold" aria-labelledby="pressures-h">

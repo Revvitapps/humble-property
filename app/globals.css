@@ -316,7 +316,7 @@ p { margin: 0; }
 .check { display: grid; gap: 28px; padding-block: clamp(28px, 5vw, 64px) clamp(40px, 6vw, 80px); background: var(--paper); color: var(--navy); }
 @media (min-width: 900px) { .check { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: start; } }
 .check-ask { display: grid; gap: 18px; align-content: start; }
-.check h1 { font-size: clamp(33px, 5.4vw, 80px); line-height: 1; letter-spacing: -0.03em; }
+.check h1, .check .check-h { font-size: clamp(33px, 5.4vw, 80px); line-height: 1; letter-spacing: -0.03em; }
 .check-lede { font-size: clamp(16px, 1.5vw, 19px); color: #2f4a58; max-width: 46ch; }
 .gaps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; max-width: 640px; }
 .gap { width: 100%; display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 10px 18px; border-radius: 16px; border: 1px solid var(--line); background: var(--white); color: var(--navy); font: inherit; font-family: var(--font-display-face), var(--font-text), sans-serif; font-size: clamp(16px, 1.5vw, 19px); line-height: 1.2; text-align: left; cursor: pointer; transition: background 0.24s var(--ease), color 0.24s var(--ease), border-color 0.24s var(--ease), transform 0.12s; }
@@ -331,7 +331,7 @@ p { margin: 0; }
 @media (min-width: 900px) { .check-card { margin-top: 36px; max-width: 520px; justify-self: end; width: 100%; } }
 .check-photo { position: relative; height: 190px; }
 .check-body { padding: 28px clamp(20px, 3vw, 32px) 32px; display: grid; gap: 14px; }
-.check-body h2 { color: var(--sage); font-size: clamp(26px, 2.6vw, 34px); line-height: 1.1; margin-top: 10px; }
+.check-body h2, .check-body h3 { color: var(--sage); font-size: clamp(26px, 2.6vw, 34px); line-height: 1.1; margin-top: 10px; }
 .check-list { list-style: none; margin: 14px 0 0; padding: 0; }
 .check-list li { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line-dark); animation: rise 0.45s var(--ease) both; }
 .check-list .num { flex: none; width: 22px; padding-top: 3px; font-size: 13px; font-weight: 700; color: var(--sage); }
@@ -446,3 +446,49 @@ p { margin: 0; }
   .rv .founder > :last-child { opacity: 0; transform: translateX(48px); transition: opacity 700ms cubic-bezier(.2, .8, .2, 1) 180ms, transform 900ms cubic-bezier(.2, .8, .2, 1) 180ms; }
   .rv.rv-in .founder > * { opacity: 1; transform: none; }
 }
+
+/* Home intro (components/home-intro.tsx): the questions pile up one on top of
+   another while the count climbs; it holds the first screen until you scroll. */
+@property --n { syntax: "<integer>"; inherits: false; initial-value: 25; }
+.intro { --step: 130ms; --lead: 500ms; position: relative; display: grid; gap: 28px; align-content: center; min-height: calc(100svh - 56px - var(--tab-h)); padding-block: clamp(28px, 5vh, 72px); background: radial-gradient(120% 90% at 85% 10%, #1b4a63 0%, var(--navy) 45%, var(--navy-ink) 100%); color: var(--white); overflow: hidden; }
+@media (min-width: 900px) { .intro { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: clamp(40px, 5vw, 96px); align-items: center; min-height: calc(100svh - 56px - var(--tab-h-desk)); } }
+.intro-copy { display: grid; gap: 18px; align-content: center; }
+.intro h1 { font-size: clamp(34px, 4.6vw, 84px); line-height: 1; letter-spacing: -0.03em; color: var(--white); }
+.intro-count { display: flex; align-items: baseline; gap: 14px; font-size: clamp(15px, 1.3vw, 19px); color: var(--mist); }
+.intro-num { --n: 25; counter-reset: n var(--n); font-family: var(--font-display-face), var(--font-text), sans-serif; font-size: clamp(56px, 7vw, 128px); line-height: 0.9; letter-spacing: -0.04em; color: var(--sage); font-variant-numeric: tabular-nums; min-width: 1.15em; }
+.intro-num::after { content: counter(n); }
+.intro-close { display: grid; gap: 18px; }
+.intro-close p { font-size: clamp(17px, 1.5vw, 22px); line-height: 1.4; max-width: 34ch; color: var(--white); }
+.intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+.intro-cue { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; font-weight: 700; color: var(--sage); text-decoration: none; }
+.intro-cue:hover { color: var(--glow); }
+.intro-pile { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-content: center; gap: 0; }
+.intro-pile li { position: relative; z-index: calc(var(--i) + 1); margin: -3px -4px; padding: clamp(8px, 0.8vw, 14px) clamp(13px, 1.3vw, 24px); border-radius: 999px; border: 1px solid rgba(208, 227, 154, 0.35); background: var(--navy-ink); color: var(--white); font-weight: 600; font-size: clamp(13px, 1.12vw, 21px); line-height: 1.25; box-shadow: 0 10px 26px -14px rgba(0, 0, 0, 0.7); rotate: -1.4deg; }
+.intro-pile li:nth-child(3n) { rotate: 1.6deg; }
+.intro-pile li:nth-child(4n + 1) { rotate: 0.5deg; }
+.intro-pile li:nth-child(5n + 2) { background: var(--sage); border-color: var(--sage); color: var(--navy); }
+.intro-pile li:nth-child(7n + 4) { background: var(--paper); border-color: var(--paper); color: var(--navy); }
+.intro-pile li:last-child { background: var(--glow); border-color: var(--glow); color: var(--navy); }
+@keyframes intro-pop { 0% { opacity: 0; transform: translateY(26px) scale(0.6); } 60% { opacity: 1; transform: translateY(-4px) scale(1.06); } 100% { opacity: 1; transform: none; } }
+@keyframes intro-count { from { --n: 0; } to { --n: 25; } }
+@keyframes intro-cue { 0%, 100% { transform: none; } 50% { transform: translateY(5px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .intro-pile li { animation: intro-pop 520ms cubic-bezier(.2, .9, .3, 1.2) both; animation-delay: calc(var(--lead) + var(--i) * var(--step)); }
+  .intro-num { animation: intro-count calc(var(--total) * var(--step)) steps(25, jump-none) var(--lead) both; }
+  .intro-close { animation: rise 700ms var(--ease) both; animation-delay: calc(var(--lead) + var(--total) * var(--step) + 250ms); }
+  .intro-cue svg { animation: intro-cue 1.6s ease-in-out infinite; animation-delay: 5s; }
+}
+#property-check { scroll-margin-top: 56px; }
+/* Phone: the copy and the pile share one column, and the pile becomes a deck:
+   each question lands on top of the last, so all 25 fit on the first screen. */
+@media (max-width: 899px) {
+  .intro { gap: 14px; align-content: start; }
+  .intro-copy { display: contents; }
+  .intro .eyebrow { order: 1; } .intro h1 { order: 2; } .intro-count { order: 3; } .intro-pile { order: 4; } .intro-close { order: 5; gap: 12px; }
+  .intro-pile { display: grid; padding-bottom: 6px; }
+  .intro-pile li { grid-area: 1 / 1; justify-self: start; align-self: start; margin: calc(var(--i) * 7px) 0 0; max-width: 100%; font-size: 14px; padding: 9px 14px; }
+  .intro-pile li:nth-child(3n + 2) { justify-self: center; }
+  .intro-pile li:nth-child(3n) { justify-self: end; }
+  .intro-actions { gap: 4px 20px; }
+}
+@media (min-width: 1800px) { .intro-pile li { font-size: clamp(21px, 1.02vw, 27px); } }

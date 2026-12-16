@@ -4,6 +4,9 @@
 
 ## 0. Status and decisions (living; update this first)
 
+- **2026-12-16** Home intro (Matthew, preview comment: turn the questions into an intro "popping up on top of each other like a growing list maybe even like 25 total", shown alone "until a mouse scroll reveal of the next part of the page"). `components/home-intro.tsx` fills the first screen: 25 questions from `data/intro.ts` pile up while the count climbs, then the closing line and CTA arrive. It is CSS only. On phones the pile is a deck so all 25 fit. The property check (six tickable gaps and the card) is now the second section, revealed on scroll, with an h2 "Which of these is yours?". The 25 questions and the closing line are Revvit wording for April to approve; they stay questions, with no numbers and no promise of earnings or less work.
+- **2026-12-16** Never put a `maxWidth` on a `.wrap` section: its side padding is computed from the full width, so the content collapses on wide screens (this broke the `/consult` form at 2560 px). Cap an inner block instead.
+
 - **2026-12-16** The reveal waits for the visitor's first movement (Matthew, preview comment on the home "up against now" section: "reveal from the bottom only after the mouse moves so upon coming in it does not move at all"). `components/reveal.tsx` starts observing on the first pointer, wheel, touch or key event, so nothing animates on page load. That section carries `rv-hold`, which hides it from first paint (via `html[data-js]`, set by an inline script in `app/layout.tsx`) even when it is in view on a tall screen, then lifts it from the bottom on the first movement.
 
 - **2026-12-16** Full screen and scroll reveal (Matthew: "we always stretch full screen everything", "gliding or slide action as we scroll"). `--maxw` is 1760 px so content fills the screen and only ultra-wide monitors are capped; the film and the map run edge to edge. `components/reveal.tsx` glides each section below the fold up into place, staggers its cards and slides the two halves of split blocks in from each side; off under reduced motion and without JavaScript. This replaces the 1240 px column noted below.
@@ -45,7 +48,8 @@ Rules: never invent copy, prices, reviews, stats or photos (use `PLACEHOLDER(...
 - `data/business.ts`, `data/services.ts`, `data/team.ts`: every fact, behind `getServices()` / `getTeamMember()`.
 - `lib/pipeline.ts` + `app/api/pipeline/route.ts`: the single lead pipeline (`upsertContact`).
 - `components/ask-helper.tsx`: scripted Ask helper; price and own-situation questions route to a person.
-- `components/property-check.tsx`: the home hero (tick the gaps, get the matching services, send them to the consult form as `?service=a,b`).
+- `components/home-intro.tsx` + `data/intro.ts`: the home hero intro (25 questions piling up).
+- `components/property-check.tsx`: the property check under it (tick the gaps, get the matching services, send them to the consult form as `?service=a,b`).
 - `data/software.ts` + `app/software/page.tsx`: the software funnel page; `video/software-film/` is the film source.
 - `data/market.ts`: research band on the home page, unconfirmed until April checks it.
 - `docs/design/DESIGN.md`: chosen design direction, tokens, canvas link.

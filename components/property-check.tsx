@@ -8,7 +8,7 @@ import type { Service } from "@/data/services";
 import type { TeamMember } from "@/data/team";
 
 /**
- * The home hero (design direction C, "Front desk"): one question, six gaps to
+ * The property check, revealed under the home intro (design direction C, "Front desk"): one question, six gaps to
  * tick, and a card that turns the ticks into the matching services and a free
  * consultation that arrives already filled in. Layout, sizes and timings come
  * from docs/design/DESIGN.md.
@@ -23,10 +23,10 @@ export function PropertyCheck({ services, lead }: { services: Service[]; lead: T
   const cta = n === 0 ? "Request a free consultation" : n === 1 ? `Send this gap to ${lead.name.split(" ")[0]}` : `Send these ${n} gaps to ${lead.name.split(" ")[0]}`;
 
   return (
-    <section className="check wrap">
+    <section className="check wrap" id="property-check">
       <div className="check-ask">
-        <p className="eyebrow eyebrow-deep">For owners and boards in Northwest Florida</p>
-        <h1>Is your property working as hard as you are?</h1>
+        <p className="eyebrow eyebrow-deep">Find your gaps</p>
+        <h2 className="check-h">Which of these is yours?</h2>
         <p className="check-lede">When most of the building is rented most of the year, the gaps show up in season. Tick what yours is missing.</p>
         <ul className="gaps">
           {services.map((s) => {
@@ -48,7 +48,7 @@ export function PropertyCheck({ services, lead }: { services: Service[]; lead: T
         <div className="check-body">
           <p className="eyebrow">Your property check</p>
           <div id="check-result" aria-live="polite">
-            <h2>{n === 0 ? "Nothing missing? Let’s make sure." : n === 1 ? "1 gap we can close" : `${n} gaps we can close`}</h2>
+            <h3>{n === 0 ? "Nothing missing? Let’s make sure." : n === 1 ? "1 gap we can close" : `${n} gaps we can close`}</h3>
             {n > 0 && (
               <ul className="check-list">
                 {chosen.map((s) => (

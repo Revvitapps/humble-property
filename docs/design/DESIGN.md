@@ -30,3 +30,7 @@ The headline, the six gap lines (`gap` in `data/services.ts`) and the pressures 
 ## Full screen and scroll reveal (2026-12-16)
 
 Matthew's standing rules: everything stretches the full screen, and sections reveal as you scroll. Content column cap is 1760 px. Sections glide up 56 px over 900 ms with `cubic-bezier(0.2, 0.8, 0.2, 1)`; cards inside stagger 60 ms apart; split blocks slide in 48 px from each side. Nothing animates under `prefers-reduced-motion`.
+
+## Home intro (2026-12-16)
+
+Matthew asked for the questions to become an intro that fills the hero. The first screen is now navy and holds only the headline, a count that climbs to 25 and the questions popping in one on top of another (130 ms apart, pills in navy-ink, sage and paper, the last one in glow). The closing line and the call to action arrive when the pile is complete. The property check sits below and is revealed by scrolling. On phones the pile is a deck, 7 px per card, so the whole intro fits one screen.
