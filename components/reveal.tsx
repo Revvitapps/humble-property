@@ -20,7 +20,7 @@ export function Reveal() {
     const blocks = [...document.querySelectorAll<HTMLElement>("#main > section, #main > div > section, footer.site-footer")];
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) if (e.isIntersecting) { e.target.classList.add("rv-in"); io.unobserve(e.target); }
-    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.05 });
+    }, { rootMargin: "0px 0px -24% 0px", threshold: 0.05 }); // a bit of scroll first, then it floats in
     for (const el of blocks) {
       if (el.classList.contains("rv")) continue;
       // Already in view: leave it alone, unless it is a held section (.rv-hold), which starts hidden.

@@ -4,6 +4,7 @@
 
 ## 0. Status and decisions (living; update this first)
 
+- **2026-12-16** Reveal feel (Matthew: "really slick like its weightless give a bit of a scroll before coming in and then just slowly"): a section starts once it is about a quarter of the way up the screen, then floats 72 px into place over 1.9 s on an ease-out curve, cards following 120 ms apart.
 - **2026-12-16** Home intro (Matthew, preview comment: turn the questions into an intro "popping up on top of each other like a growing list maybe even like 25 total", shown alone "until a mouse scroll reveal of the next part of the page"). `components/home-intro.tsx` fills the first screen: 25 questions from `data/intro.ts` pile up while the count climbs, then the closing line and CTA arrive. It is CSS only. On phones the pile is a deck so all 25 fit. The property check (six tickable gaps and the card) is now the second section, revealed on scroll, with an h2 "Which of these is yours?". The 25 questions and the closing line are Revvit wording for April to approve; they stay questions, with no numbers and no promise of earnings or less work.
 - **2026-12-16** Never put a `maxWidth` on a `.wrap` section: its side padding is computed from the full width, so the content collapses on wide screens (this broke the `/consult` form at 2560 px). Cap an inner block instead.
 

@@ -430,20 +430,20 @@ p { margin: 0; }
 /* Scroll reveal (components/reveal.tsx): sections glide up, their cards follow. */
 @media (prefers-reduced-motion: no-preference) {
   /* Held section: hidden from first paint even when it sits in view, until the first movement. */
-  html[data-js] .rv-hold:not(.rv-in) { opacity: 0; transform: translateY(56px); }
-  .rv-hold { transition: opacity 700ms cubic-bezier(.2, .8, .2, 1), transform 900ms cubic-bezier(.2, .8, .2, 1); }
-  .rv { overflow-x: clip; opacity: 0; transform: translateY(56px); transition: opacity 700ms cubic-bezier(.2, .8, .2, 1), transform 900ms cubic-bezier(.2, .8, .2, 1); will-change: opacity, transform; }
+  html[data-js] .rv-hold:not(.rv-in) { opacity: 0; transform: translateY(72px); }
+  .rv-hold { transition: opacity 1400ms cubic-bezier(.16, 1, .3, 1), transform 1900ms cubic-bezier(.16, 1, .3, 1); }
+  .rv { overflow-x: clip; opacity: 0; transform: translateY(72px); transition: opacity 1400ms cubic-bezier(.16, 1, .3, 1), transform 1900ms cubic-bezier(.16, 1, .3, 1); will-change: opacity, transform; }
   .rv.rv-in { opacity: 1; transform: none; }
-  .rv :is(.modules, .service-list, .pressures-list, .funnel-steps, .ledger, .footer-grid) > * { opacity: 0; transform: translateY(28px); transition: opacity 600ms cubic-bezier(.2, .8, .2, 1), transform 700ms cubic-bezier(.2, .8, .2, 1); }
+  .rv :is(.modules, .service-list, .pressures-list, .funnel-steps, .ledger, .footer-grid) > * { opacity: 0; transform: translateY(36px); transition: opacity 1200ms cubic-bezier(.16, 1, .3, 1), transform 1600ms cubic-bezier(.16, 1, .3, 1); }
   .rv.rv-in :is(.modules, .service-list, .pressures-list, .funnel-steps, .ledger, .footer-grid) > * { opacity: 1; transform: none; }
-  .rv :is(.modules, .service-list, .pressures-list, .funnel-steps, .ledger, .footer-grid) > :nth-child(1) { transition-delay: 120ms; }
-  .rv :is(.modules, .service-list, .pressures-list, .funnel-steps, .ledger, .footer-grid) > :nth-child(2) { transition-delay: 180ms; }
-  .rv :is(.modules, .service-list, .pressures-list, .funnel-steps, .ledger, .footer-grid) > :nth-child(3) { transition-delay: 240ms; }
-  .rv :is(.modules, .service-list, .pressures-list, .funnel-steps, .ledger, .footer-grid) > :nth-child(4) { transition-delay: 300ms; }
-  .rv :is(.modules, .service-list, .pressures-list, .funnel-steps, .ledger, .footer-grid) > :nth-child(5) { transition-delay: 360ms; }
-  .rv :is(.modules, .service-list, .pressures-list, .funnel-steps, .ledger, .footer-grid) > :nth-child(n+6) { transition-delay: 420ms; }
-  .rv .founder > :first-child { opacity: 0; transform: translateX(-48px); transition: opacity 700ms cubic-bezier(.2, .8, .2, 1) 100ms, transform 900ms cubic-bezier(.2, .8, .2, 1) 100ms; }
-  .rv .founder > :last-child { opacity: 0; transform: translateX(48px); transition: opacity 700ms cubic-bezier(.2, .8, .2, 1) 180ms, transform 900ms cubic-bezier(.2, .8, .2, 1) 180ms; }
+  .rv :is(.modules, .service-list, .pressures-list, .funnel-steps, .ledger, .footer-grid) > :nth-child(1) { transition-delay: 200ms; }
+  .rv :is(.modules, .service-list, .pressures-list, .funnel-steps, .ledger, .footer-grid) > :nth-child(2) { transition-delay: 320ms; }
+  .rv :is(.modules, .service-list, .pressures-list, .funnel-steps, .ledger, .footer-grid) > :nth-child(3) { transition-delay: 440ms; }
+  .rv :is(.modules, .service-list, .pressures-list, .funnel-steps, .ledger, .footer-grid) > :nth-child(4) { transition-delay: 560ms; }
+  .rv :is(.modules, .service-list, .pressures-list, .funnel-steps, .ledger, .footer-grid) > :nth-child(5) { transition-delay: 680ms; }
+  .rv :is(.modules, .service-list, .pressures-list, .funnel-steps, .ledger, .footer-grid) > :nth-child(n+6) { transition-delay: 800ms; }
+  .rv .founder > :first-child { opacity: 0; transform: translateX(-48px); transition: opacity 1400ms cubic-bezier(.16, 1, .3, 1) 100ms, transform 1900ms cubic-bezier(.16, 1, .3, 1) 100ms; }
+  .rv .founder > :last-child { opacity: 0; transform: translateX(48px); transition: opacity 1400ms cubic-bezier(.16, 1, .3, 1) 180ms, transform 1900ms cubic-bezier(.16, 1, .3, 1) 180ms; }
   .rv.rv-in .founder > * { opacity: 1; transform: none; }
 }
 
