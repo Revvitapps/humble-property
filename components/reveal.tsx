@@ -29,6 +29,10 @@ export function Reveal() {
     }
     const inputs = ["pointermove", "pointerdown", "wheel", "touchstart", "keydown"] as const;
     const start = () => {
+      // While the home intro layer is up or clearing, the page under it stays still, so its
+      // sections are not revealed unseen; the first movement after it has gone starts them.
+      const layer = document.querySelector<HTMLElement>(".intro");
+      if ((layer && getComputedStyle(layer).display !== "none") || document.documentElement.dataset.intro === "out") return;
       for (const t of inputs) window.removeEventListener(t, start);
       for (const el of blocks) if (el.classList.contains("rv") && !el.classList.contains("rv-in")) io.observe(el);
     };
