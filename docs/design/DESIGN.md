@@ -1,0 +1,28 @@
+# Design: direction C, "Front desk"
+
+Canvas: https://claude.ai/artifact/XRLrrFPstnYU8nLqbCP3Xg (three directions, the chosen one reworked, and a motion kit).
+
+## Decision (Matthew, 2026-12-16)
+
+Direction C. The question is the hero. "What do you need?" was replaced because it does not speak to a market where most properties are rented most of the year. The hero now asks "Want your property to earn more while you do less?" and has the visitor tick what is missing. Each tick maps to one of the client's six real services, and the consult request arrives with those services already chosen.
+
+## What the research added
+
+- From Gulf Coast Stays and StayOS (Matthew's own rental and its software): the owner in this market is often absent, runs the unit as a business, loses money to gaps in season, and wants one person to send things to. Hence the gap wording and "Send these gaps to April".
+- From Florida's 2025 condominium law (HB 913) and the fining statutes: the "What a rental-heavy building is up against now" band (`data/market.ts`). It is Revvit's research, not the client's copy, so it shows a visible TO CONFIRM tag until April has checked every line (`confirmedByClient`).
+
+## Tokens
+
+- Colours, fonts: unchanged, see `app/globals.css` (navy, navy-ink, sage, glow, sage-deep, paper).
+- Hero headline: `clamp(33px, 5.4vw, 80px)`, line-height 1, tracking -0.03em. Gap rows: 58 px min height, 16 px radius. Card: 28 px radius, 190 px photo.
+- Layout: centred column of 1240 px; hero is question left, card offset right (36 px lower); pressures band full-bleed navy-ink; stats centred.
+- Motion: press 120 ms at scale 0.97; standard 240 ms `cubic-bezier(0.2, 0.8, 0.2, 1)`; tick 320 ms; list and dock rise 450 ms; all near-instant under `prefers-reduced-motion`.
+
+## Built differently from the canvas
+
+- The header keeps the site name beside the logo; the canvas shows the tagline there.
+- On phones the card sits below the list, and a "N gaps we can close · Send to April" bar sticks above the tab bar once something is ticked.
+
+## Wording to confirm with the client
+
+The headline, the six gap lines (`gap` in `data/services.ts`) and the pressures band are Revvit's. "Earn more" is a promise April has to be willing to stand behind.

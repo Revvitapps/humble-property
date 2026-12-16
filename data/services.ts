@@ -13,6 +13,8 @@ export type Service = {
   title: string;
   short: string;
   need: string;
+  /** The same problem as an owner or board in a rental-heavy building would say it (home property check). Revvit's wording, for April to approve. */
+  gap: string;
   forWho: string;
   photo: string;
   team: string[];
@@ -27,6 +29,7 @@ export const services: Service[] = [
     title: "Community Association Consulting",
     short: "Expert guidance helping HOA and condominium boards operate more effectively.",
     need: "Our board needs a steady hand",
+    gap: "Our association runs like a side job, not a business",
     forWho: "HOA and condominium boards",
     photo: "/photos/gated-entry.jpg",
     team: ["april-knight", "hailey-mccullough"],
@@ -39,6 +42,7 @@ export const services: Service[] = [
     title: "Remote Operational & Administrative Support",
     short: "Reliable remote assistance streamlining communications, documentation, scheduling, and daily operations.",
     need: "We’re behind on email, records and scheduling",
+    gap: "I own from out of town and nobody is minding the details",
     forWho: "Associations, managers and businesses",
     photo: "/photos/neighborhood-aerial.jpg",
     team: ["cricket-kennedy", "katrina-schlumpf"],
@@ -51,6 +55,7 @@ export const services: Service[] = [
     title: "Interim Management & Stabilization",
     short: "Temporary management solutions ensuring operational stability during transitions and vacancies.",
     need: "Our manager just left",
+    gap: "Our manager left and the season did not wait",
     forWho: "Associations between managers or management companies",
     photo: "/photos/coast-aerial.jpg",
     team: ["april-knight", "hailey-mccullough"],
@@ -63,6 +68,7 @@ export const services: Service[] = [
     title: "Business Operations Consulting",
     short: "Improving business efficiency through stronger workflows, staff training, and accountability.",
     need: "Our business needs better workflows",
+    gap: "My rental business eats all of my time",
     forWho: "Owners and property professionals",
     photo: "/photos/neighborhood-aerial.jpg",
     team: ["april-knight", "phillip-tracy"],
@@ -75,6 +81,7 @@ export const services: Service[] = [
     title: "Pool & Property Consulting",
     short: "Professional guidance improving pool operations, property maintenance, and amenity oversight.",
     need: "Our pool or amenities need attention",
+    gap: "Guests wear out the pool faster than we fix it",
     forWho: "Communities with pools and shared amenities",
     photo: "/photos/gated-entry.jpg",
     team: ["april-knight", "tiffany-aral"],
@@ -87,6 +94,7 @@ export const services: Service[] = [
     title: "Technology & Systems Consulting",
     short: "Modernizing operations through software implementation, automation, training, and digital solutions.",
     need: "We need better software and systems",
+    gap: "We still run on spreadsheets, email and paper",
     forWho: "Associations and businesses ready to modernize",
     photo: "/photos/coast-aerial.jpg",
     team: ["phillip-tracy", "april-knight"],

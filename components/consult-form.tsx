@@ -22,7 +22,9 @@ export function ConsultForm() {
   const [step, setStep] = useState(0);
   const [orgType, setOrgType] = useState("");
   const [chosen, setChosen] = useState<string[] | null>(null);
-  const picked = chosen ?? (preset && services.some((s) => s.slug === preset) ? [preset] : []);
+  // The home property check sends several slugs, comma-separated.
+  const presets = (preset ?? "").split(",").filter((slug) => services.some((s) => s.slug === slug));
+  const picked = chosen ?? presets;
   const setPicked = (fn: (p: string[]) => string[]) => setChosen(fn(picked));
   const [urgency, setUrgency] = useState("");
   const [county, setCounty] = useState("");

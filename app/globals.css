@@ -310,3 +310,56 @@ p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Home hero: the property check (design direction C, "Front desk"; docs/design/DESIGN.md).
+   Motion tokens: press 120 ms at scale 0.97; standard 240 ms var(--ease). */
+.check { display: grid; gap: 28px; padding-block: clamp(28px, 5vw, 64px) clamp(40px, 6vw, 80px); background: var(--paper); color: var(--navy); }
+@media (min-width: 900px) { .check { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: start; } }
+.check-ask { display: grid; gap: 18px; align-content: start; }
+.check h1 { font-size: clamp(33px, 5.4vw, 80px); line-height: 1; letter-spacing: -0.03em; }
+.check-lede { font-size: clamp(16px, 1.5vw, 19px); color: #2f4a58; max-width: 46ch; }
+.gaps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; max-width: 640px; }
+.gap { width: 100%; display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 10px 18px; border-radius: 16px; border: 1px solid var(--line); background: var(--white); color: var(--navy); font: inherit; font-family: var(--font-display-face), var(--font-text), sans-serif; font-size: clamp(16px, 1.5vw, 19px); line-height: 1.2; text-align: left; cursor: pointer; transition: background 0.24s var(--ease), color 0.24s var(--ease), border-color 0.24s var(--ease), transform 0.12s; }
+.gap:hover { border-color: var(--navy); }
+.gap:active { transform: scale(0.97); }
+.gap[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--sage); }
+.gap-box { flex: none; width: 24px; height: 24px; border-radius: 7px; border: 1.5px solid currentColor; display: grid; place-items: center; color: var(--navy); transition: background 0.24s var(--ease); }
+.gap[aria-pressed="true"] .gap-box { background: var(--sage); border-color: var(--sage); }
+.gap-box svg { animation: tick 0.32s var(--ease) both; }
+@keyframes tick { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: none; } }
+.check-card { border-radius: 28px; overflow: hidden; background: var(--navy); }
+@media (min-width: 900px) { .check-card { margin-top: 36px; max-width: 520px; justify-self: end; width: 100%; } }
+.check-photo { position: relative; height: 190px; }
+.check-body { padding: 28px clamp(20px, 3vw, 32px) 32px; display: grid; gap: 14px; }
+.check-body h2 { color: var(--sage); font-size: clamp(26px, 2.6vw, 34px); line-height: 1.1; margin-top: 10px; }
+.check-list { list-style: none; margin: 14px 0 0; padding: 0; }
+.check-list li { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line-dark); animation: rise 0.45s var(--ease) both; }
+.check-list .num { flex: none; width: 22px; padding-top: 3px; font-size: 13px; font-weight: 700; color: var(--sage); }
+.check-list a { font-family: var(--font-display-face), var(--font-text), sans-serif; font-size: 18px; line-height: 1.25; text-decoration: none; }
+.check-list a:hover { color: var(--glow); }
+.check-list p { font-size: 14px; line-height: 1.45; color: var(--mist); }
+.check-cta { min-height: 56px; width: 100%; }
+.check-note { font-size: 13px; color: var(--mist); text-align: center; }
+.check-lead { display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line-dark); font-size: 14px; line-height: 1.4; }
+.check-lead span span, .check-lead p span { color: var(--mist); }
+.check-face { position: relative; flex: none; width: 48px; height: 48px; border-radius: 50%; overflow: hidden; }
+.check-face img { object-position: 50% 15%; }
+.check-dock { position: sticky; z-index: 40; bottom: calc(var(--tab-h) + env(safe-area-inset-bottom) + 72px); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px 12px 18px; border-radius: 20px; background: var(--navy); box-shadow: 0 10px 28px rgba(12, 39, 53, 0.3); animation: rise 0.45s var(--ease) both; }
+.check-dock strong { font-family: var(--font-display-face), var(--font-text), sans-serif; font-weight: 500; font-size: 17px; color: var(--sage); }
+.check-dock .btn { min-height: 46px; padding: 10px 16px; font-size: 14px; }
+@media (min-width: 900px) { .check-dock { display: none; } }
+
+/* Pressures band and light stats */
+.pressures { background: var(--navy-ink); }
+.pressures-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.pressures-head h2 { font-size: clamp(28px, 3vw, 40px); line-height: 1.08; max-width: 18ch; }
+.pressures-list { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.pressures-list li { display: grid; gap: 8px; align-content: start; padding-top: 18px; border-top: 1px solid rgba(208, 227, 154, 0.35); }
+.pressures-list h3 { color: var(--sage); font-size: 22px; line-height: 1.2; }
+.pressures-list p { font-size: 15px; color: #e6ecef; }
+.pressures-list small { font-size: 12px; color: var(--mist); }
+.ledger-light { border-top: 0; padding-block: clamp(28px, 4vw, 56px); text-align: center; }
+.ledger-light div, .ledger-light div:nth-child(odd), .ledger-light div:nth-child(even) { border: 0 !important; }
+.ledger-light strong { color: var(--navy); font-size: clamp(40px, 4vw, 56px); }
+.ledger-light span { color: var(--slate); max-width: none; }
+@media (prefers-reduced-motion: reduce) { .gap, .gap-box, .gap-box svg, .check-list li, .check-dock { transition-duration: 0.01s; animation-duration: 0.01s; } }

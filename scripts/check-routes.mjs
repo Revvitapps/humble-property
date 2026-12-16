@@ -28,7 +28,7 @@ const redirect = async (from, to) => {
 };
 
 try {
-  const home = await page("/", ["Professional Association", "What do you need?", "Experience You Can Trust", "Concept prototype by"]);
+  const home = await page("/", ["Professional Association", "earn more while you do less", "Experience You Can Trust", "Concept prototype by"]);
   // Nav crawl: every internal link on the home page (tab bar, footer, cards) resolves.
   const links = [...new Set([...home.matchAll(/href="(\/[^"#?]*)/g)].map((m) => m[1]))].filter((l) => !l.startsWith("/_next") && !/\.(png|jpg|ico)$/.test(l));
   for (const l of [...links, "/service-area", "/audit", "/privacy", "/accessibility", "/contact"]) await page(l);

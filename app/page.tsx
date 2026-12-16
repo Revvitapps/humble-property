@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, Phone } from "lucide-react";
+import { ArrowRight, BadgeCheck } from "lucide-react";
 import { Photo } from "@/components/photo";
-import { NeedPicker } from "@/components/need-picker";
+import { PropertyCheck } from "@/components/property-check";
 import { business, stats } from "@/data/business";
 import { services } from "@/data/services";
 import { team } from "@/data/team";
+import { marketNotes } from "@/data/market";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -13,27 +14,28 @@ export default function Home() {
   const april = team[0];
   return (
     <>
-      <section className="hero">
-        <div className="hero-photo">
-          <Photo src="/photos/coast-aerial.jpg" alt="" preload />
+      <PropertyCheck services={services} lead={april} />
+
+      <section className="on-dark wrap section pressures" aria-labelledby="pressures-h">
+        <div className="pressures-head">
+          <h2 id="pressures-h">{marketNotes.heading}</h2>
+          {!marketNotes.confirmedByClient && (
+            <p><span className="placeholder">[TO CONFIRM: Revvit research, for April to check before launch]</span></p>
+          )}
         </div>
-        <div className="hero-inner wrap">
-          <p className="eyebrow" style={{ color: "var(--glow)" }}>Northwest Florida · Founded by {business.founder.name}, LCAM</p>
-          <h1>{business.headline}</h1>
-          <p className="tagline">{business.tagline}</p>
-          <div className="hero-actions">
-            <Link href="/consult" className="btn btn-sage">
-              Book a free consultation <ArrowRight size={18} aria-hidden="true" />
-            </Link>
-            <a href={business.phoneHref} className="btn btn-ghost">
-              <Phone size={18} aria-hidden="true" /> {business.phone}
-            </a>
-          </div>
-        </div>
+        <ul className="pressures-list">
+          {marketNotes.items.map((m) => (
+            <li key={m.title}>
+              <h3>{m.title}</h3>
+              <p>{m.body}</p>
+              <small>{m.source}</small>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      <section className="on-dark wrap" aria-label="By the numbers" style={{ paddingBottom: 72 }}>
-        <div className="ledger">
+      <section className="wrap on-light" aria-label="By the numbers">
+        <div className="ledger ledger-light">
           {stats.map((s) => (
             <div key={s.label}>
               <strong>{s.value}</strong>
@@ -41,10 +43,6 @@ export default function Home() {
             </div>
           ))}
         </div>
-      </section>
-
-      <section className="wrap" style={{ marginTop: -40, position: "relative" }}>
-        <NeedPicker services={services} />
       </section>
 
       <section className="wrap section on-light">

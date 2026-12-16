@@ -46,11 +46,13 @@ for (const [name, viewport] of Object.entries(viewports)) {
     const file = `shots/${name}${route === "/" ? "-home" : route.replaceAll("/", "-")}.png`;
     await page.screenshot({ path: file, fullPage: route === "/" || route === "/audit" });
   }
-  // The one question: tap an answer, capture the raised service card.
+  // The property check: tick two gaps, capture the card that names the matching services.
   await page.goto(base + "/", { waitUntil: "networkidle" });
-  await page.getByRole("button", { name: /manager just left/i }).click();
+  await page.getByRole("button", { name: /out of town/i }).click();
+  await page.getByRole("button", { name: /wear out the pool/i }).click();
   await page.waitForTimeout(600);
-  await page.locator("#need-answer").screenshot({ path: `shots/${name}-home-answer.png` });
+  await page.screenshot({ path: `shots/${name}-home-checked.png` });
+  await page.locator(".check-card").screenshot({ path: `shots/${name}-home-answer.png` });
   // Ask helper.
   await page.getByRole("button", { name: /^Ask$/ }).click();
   await page.getByRole("button", { name: "What does it cost?" }).click();

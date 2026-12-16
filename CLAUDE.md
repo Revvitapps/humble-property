@@ -4,6 +4,8 @@
 
 ## 0. Status and decisions (living; update this first)
 
+- **2026-12-16** Design direction C ("Front desk") chosen by Matthew on the design canvas; see docs/design/DESIGN.md. The home hero is now the property check: "Want your property to earn more while you do less?" with six gaps to tick (`gap` in data/services.ts), replacing "What do you need?". Matthew's reason: in this market most properties are rented most of the year, so speak to what owners and boards are missing.
+- **2026-12-16** `data/market.ts` (the "up against now" band) is Revvit research on Florida law, not client copy. It shows a TO CONFIRM tag until April checks it (`confirmedByClient`).
 - **2026-12-15** First build from humblepropertyintegritygroup.com (Wix). All checks pass: typecheck, lint, build, check:routes, check:offline, check:a11y, check:seo, check:screens. Lighthouse mobile: Performance 99–100, Accessibility 100 (SEO is 69 only because the prototype is noindex).
 - **2026-12-15** The centre tab is the free consultation (`/consult`). The business earns from consulting contracts and the free consult is their only conversion today.
 - **2026-12-15** Fonts are the client's own: Wix Madefor Display and Wix Madefor Text (Google Fonts). The Wix uploaded headline font was identified from its name table.
@@ -33,6 +35,8 @@ Rules: never invent copy, prices, reviews, stats or photos (use `PLACEHOLDER(...
 - `data/business.ts`, `data/services.ts`, `data/team.ts`: every fact, behind `getServices()` / `getTeamMember()`.
 - `lib/pipeline.ts` + `app/api/pipeline/route.ts`: the single lead pipeline (`upsertContact`).
 - `components/ask-helper.tsx`: scripted Ask helper; price and own-situation questions route to a person.
-- `components/need-picker.tsx`: home screen's one question.
+- `components/property-check.tsx`: the home hero (tick the gaps, get the matching services, send them to the consult form as `?service=a,b`).
+- `data/market.ts`: research band on the home page, unconfirmed until April checks it.
+- `docs/design/DESIGN.md`: chosen design direction, tokens, canvas link.
 - `content/AUDIT.md`: client audit, rendered at `/audit` (copy in docs/AUDIT.md; keep both in sync).
 - `public/sw.js`: cache prefix `hpig-`, bump `VERSION` when the shell changes.

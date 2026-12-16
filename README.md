@@ -57,7 +57,7 @@ Revvit volt `#C6F94D` appears only in the footer credit.
 
 | Route | What it does |
 | --- | --- |
-| `/` | Their headline and tagline over the coast photo, their four stats, then one question, "What do you need?", with six problem answers that each raise the matching service and a pre-filled consultation link |
+| `/` | The property check: "Want your property to earn more while you do less?", six gaps to tick, and a card that names the matching services and sends them to the free consultation. Then a research band on Florida law (marked to confirm), their four stats, the founder and the six services. |
 | `/consult` | Centre tab. Four steps: who you are, what you need, county and size, contact (the same fields as their Wix form). Saved on the device, sent through the lead pipeline, works offline |
 | `/services`, `/services/[slug]` | Six services with their own descriptions, how it starts, who you'd work with |
 | `/team` | The six-person team from their hidden `/blank` page, April first |
