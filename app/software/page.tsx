@@ -43,7 +43,7 @@ export default function SoftwarePage() {
           </figcaption>
         </figure>
         {!software.confirmedByClient && (
-          <p className="film-note"><span className="placeholder">[TO CONFIRM: StayOS is Revvit’s software, shown with demo data. Wording and film for April to approve before launch]</span></p>
+          <p className="film-note"><span className="placeholder">[TO CONFIRM: Revv Stay is Revvit’s software, shown with demo data. Wording and film for April to approve before launch]</span></p>
         )}
       </section>
 
@@ -55,7 +55,7 @@ export default function SoftwarePage() {
           {software.modules.map((m, i) => (
             <li key={m.title} className="card module">
               <div className="module-shot">
-                <Image src={m.image} alt={`StayOS ${m.title} screen, with demo data`} width={1600} height={900} sizes="(min-width: 1100px) 400px, (min-width: 700px) 50vw, 100vw" />
+                <Image src={m.image} alt={`Revv Stay ${m.title} screen, with demo data`} width={1600} height={900} sizes="(min-width: 1100px) 400px, (min-width: 700px) 50vw, 100vw" />
               </div>
               <span className="num">{String(i + 1).padStart(2, "0")}</span>
               <h3>{m.title}</h3>
