@@ -32,7 +32,7 @@ export function HomeLink(props: Omit<ComponentProps<typeof Link>, "href">) {
 /**
  * Prototype only: flips between the current version and the RevvedUp version,
  * and remembers the choice on the device. The two are separate routes, so the
- * standard site carries none of the 3D code. Hidden once the site is indexed
+ * standard site carries none of the film. Hidden once the site is indexed
  * (see app/layout.tsx) and on the consultation form.
  */
 export function RevvSwitch() {

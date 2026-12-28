@@ -2,7 +2,7 @@
 
 A working prototype of the new website for Humble Property Integrity Group, a Northwest Florida HOA, condominium and business operations consultancy founded by LCAM April Knight. It keeps their brand, words, team and photos from the current Wix site and rebuilds them as an installable Next.js PWA whose job is one thing: turn a board member's problem into a free consultation request. Built by Revvit with the `/revvit-pwa` workflow.
 
-**Build tier:** Standard at `/`, plus a RevvUp 3D version at `/revvedup`, one tap apart with the "RevvedUp" switch. RevvUp extras: the 3D walk as the hero, lights that answer each tick, and a short cross-fade between pages. See "RevvedUp" below.
+**Build tier:** Standard at `/`, plus a RevvUp version at `/revvedup`, one tap apart with the "RevvedUp" switch. RevvUp extras: a rendered film as the hero, and a short cross-fade between pages. See "RevvedUp" below.
 
 ## Run it
 
@@ -21,7 +21,6 @@ npm run build && npm start
 | `npm run check:a11y` | axe-core on 12 page types + 24 brand colour pairs against WCAG AA |
 | `npm run check:seo` | One h1, title, description, canonical, OG image on every sitemap page; JSON-LD on home |
 | `npm run check:screens` | Playwright at 390×844 and 1440×900: screenshots to `shots/`, no horizontal overflow, tab bar present, real offline fallback |
-| `npm run poster:make` | Re-renders the RevvedUp still from the live 3D scene (build before and after) |
 | `npm run icons:make` | Rebuilds PWA icons, favicon and OG image from the logo |
 | `npm run images:prepare -- <folder>` | Rebuilds `public/photos` from the recovered originals |
 
@@ -61,7 +60,7 @@ Revvit volt `#C6F94D` appears only in the footer credit.
 | Route | What it does |
 | --- | --- |
 | `/` | The property check: "Is your property working as hard as you are?", six gaps to tick, and a card that names the matching services and sends them to the free consultation. Then a research band on Florida law (marked to confirm), their four stats, the founder and the six services. |
-| `/revvedup` | The RevvedUp home: the same property check as a scroll-driven walk around a 3D property, then the same sections as `/` |
+| `/revvedup` | The RevvedUp home: the same property check as a film of a property that plays itself, a shot for each gap, then the same sections as `/` |
 | `/consult` | Centre tab. Four steps: who you are, what you need, county and size, contact (the same fields as their Wix form). Saved on the device, sent through the lead pipeline, works offline |
 | `/services`, `/services/[slug]` | Six services with their own descriptions, how it starts, who you'd work with |
 | `/team` | The six-person team from their hidden `/blank` page, April first |
@@ -73,11 +72,12 @@ Revvit volt `#C6F94D` appears only in the footer credit.
 
 ## RevvedUp
 
-- **Tier and why:** motion tier 3, real-time 3D. They sell a service, so there is no product to photograph; the property is the subject and each stop is one of their six services.
-- **Source:** the scene is modelled in code (`components/signature/scene.ts`). There is no model file and nothing from a real property. It is an illustration awaiting April's approval, and says so on screen.
-- **Weight on a phone (390×844, 3x):** still image 49 KB before first paint; three.js and the scene 151 KB after load. Whole page 493 KB, against 351 KB for the standard home.
-- **Fallbacks:** reduced motion, Save-Data or no JavaScript shows the still and all six gaps as a list. No graphics chip, or a failed download, keeps the walk's words over the still. Offline works once the page has been opened.
-- **Lighthouse mobile, 2026-12-28, same machine:** `/` Performance 92, `/revvedup` 88; Accessibility 100 and layout shift 0 on both; largest paint 0.9 s on both. That machine has no graphics chip, so the score covers the page and still, not the 3D. **The 3D frame rate has not been measured on a real phone.**
+- **Tier and why:** motion tier 2, footage made ahead of time. They sell a service, so there is no product to photograph; the property is the subject and each shot is one of their six services, between an overview and the result.
+- **Source:** the property is modelled in code and ray-traced in Blender (`render/`, see its README), then saved as eight 7-second clips in `public/signature/`. No photo, scan, stock or real building. It is an illustration awaiting April's approval (audit question 10), and says so on screen.
+- **Why not live 3D:** a phone cannot draw light, glass and water at this quality in real time. Played as video it costs the phone no 3D work, and the page no longer ships three.js.
+- **Weight on a phone (390x844, 3x):** page 350 KB, against 318 KB for the standard home. No film before the page has loaded; about 1.6 MB in the first few seconds (two clips), then one clip ahead at a time. Watching all eight is 4.6 MB (8.5 MB on desktop), **over the 3 MB phone budget** in the motion skill; most visitors see only the first shots.
+- **Fallbacks:** reduced motion, Save-Data or no JavaScript shows the still and all six gaps as a list. If a clip cannot play (iPhone Low Power Mode) or is slow, the stills change in its place, and a shot stays up until the next one has arrived. Offline works once the page has been opened; clips are never kept on the device.
+- **Lighthouse mobile, 2026-12-28, same machine:** `/` Performance 93, `/revvedup` 92; Accessibility 100 and layout shift 0 on both; largest paint 0.9 s and 1.8 s. **Not yet tried on a real iPhone.**
 
 ## Real vs. stubbed
 

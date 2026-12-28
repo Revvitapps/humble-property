@@ -39,8 +39,9 @@ Later the same day Matthew asked for the questions to stack more and then clear 
 
 ## RevvedUp version (2026-12-28)
 
-The same property check, staged as a walk. Seven moves over three screens of scroll: overview, clubhouse (board consulting), the dark corner unit (remote support), the front gate (interim management), rental cottages (business operations), pool, whole building (technology), then a wide morning view with the result. The clubhouse takes its shape from the house in the client's logo; the gate follows the entrance in their own photo.
+The same property check, told as a film of one Gulf-coast property. Eight shots, seven seconds each: the tower at golden hour, the board room (board consulting), an empty terrace at sunset (remote support), the lobby front after dark (interim management), a rental home (business operations), the pool (pool and property), the paper on the board table (technology), then the boardwalk on a clear morning with the result.
 
-- One idea: the property starts at dusk with its lights off, and every gap ticked switches a part of it on in brand glow `#E9FFAE`. Lamps that are simply on are warm, so glow always means "ticked".
+- One idea: a well-kept building, and nobody in the picture minding it.
+- Look: architectural render. White stucco, timber soffits, clear balustrades, warm rooms. Navy and sage appear only in small things: towels, a cushion, binders.
+- Camera: one slow glide per shot that settles before the cut. Shots cross-fade in 900 ms. No zooms, no spins.
 - Words sit left on desktop and at the bottom on phones, over a navy-ink shade, never on the bare picture. Words swap in 280 ms.
-- Sideways drag looks around up to about 28 degrees and springs back; vertical always scrolls.

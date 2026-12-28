@@ -32,7 +32,7 @@ try {
   // Nav crawl: every internal link on the home page (tab bar, footer, cards) resolves.
   const links = [...new Set([...home.matchAll(/href="(\/[^"#?]*)/g)].map((m) => m[1]))].filter((l) => !l.startsWith("/_next") && !/\.(png|jpg|ico)$/.test(l));
   for (const l of [...links, "/service-area", "/audit", "/privacy", "/accessibility", "/contact"]) await page(l);
-  const revved = await page("/revvedup", ["working as hard as you are", "Illustration, not a real property", "Our manager left and the season did not wait", "poster-phone.jpg", "Experience You Can Trust", "noindex"]);
+  const revved = await page("/revvedup", ["working as hard as you are", "Illustration, not a real property", "Our manager left and the season did not wait", "overview-tall.jpg", "Experience You Can Trust", "noindex"]);
   assert.match(revved, /role="switch"/, "version switch is on the page");
   assert.ok(!home.includes("/signature/"), "the standard home never asks for the RevvedUp poster");
   await page("/consult", ["Who are you?"]);

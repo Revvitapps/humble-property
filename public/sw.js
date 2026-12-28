@@ -4,7 +4,7 @@
 //    served when offline, then the offline page.
 //  - Images, icons and hashed build assets are cache-first, bounded.
 //  - API requests and anything that is not a GET are never touched.
-const VERSION = "v6";
+const VERSION = "v7";
 const STATIC_CACHE = `hpig-static-${VERSION}`;
 const PAGE_CACHE = `hpig-pages-${VERSION}`;
 const OFFLINE_PAGE = "/offline.html";
@@ -74,7 +74,7 @@ async function handleStatic(request) {
 }
 
 // The RevvedUp page asks for itself and its poster to be kept once someone has
-// opened it, so nobody else downloads them. The 3D code is an ordinary hashed asset.
+// opened it, so nobody else downloads them. The film clips are never kept.
 self.addEventListener("message", (event) => {
   if (event.data?.type !== "hpig:keep") return;
   const { page, poster } = event.data;

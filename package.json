@@ -13,7 +13,6 @@
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint .",
     "images:prepare": "node scripts/prepare-images.mjs",
-    "poster:make": "node scripts/make-tour-poster.mjs",
     "icons:make": "node scripts/make-icons.mjs",
     "check:routes": "node scripts/check-routes.mjs",
     "check:offline": "node scripts/check-offline.mjs",
@@ -27,15 +26,13 @@
     "lucide-react": "^1.31.0",
     "next": "16.5.2",
     "react": "19.2.6",
-    "react-dom": "19.2.6",
-    "three": "^0.188.0"
+    "react-dom": "19.2.6"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "22.19.19",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
-    "@types/three": "^0.188.0",
     "axe-core": "^4.13.0",
     "eslint": "9.39.4",
     "eslint-config-next": "16.5.2",

@@ -515,18 +515,18 @@ p { margin: 0; }
 @media (max-width: 480px) { .revv-switch { gap: 7px; padding: 10px 12px 10px 9px; font-size: 13.5px; } .revv-track { width: 38px; height: 24px; } .revv-track span { width: 18px; height: 18px; } .revv-switch[aria-checked="true"] .revv-track span { transform: translateX(14px); } } /* clears the centre orb */
 @media (min-width: 900px) { .revv-switch { bottom: calc(var(--tab-h-desk) + 16px); } }
 
-/* The walk runs edge to edge, so the header above it does too. */
+/* The film runs edge to edge, so the header above it does too. */
 body:has(.tour) .site-header { padding-inline: var(--pad); }
 body:has(.tour) .offline-banner { position: fixed; left: 0; right: 0; top: calc(62px + env(safe-area-inset-top)); }
 
 /* RevvedUp hero (components/signature). As written it is a poster and a plain
-   list; the media query below turns it into the pinned walk. */
+   list; the media query below turns it into the film that plays itself. */
 .tour { position: relative; }
 .tour-skip { position: absolute; left: -9999px; top: 76px; z-index: 5; background: var(--sage); color: var(--navy); padding: 10px 16px; border-radius: 999px; font-weight: 700; }
 .tour-skip:focus { left: var(--pad); }
 .tour-stage { position: relative; }
 .tour-poster { width: 100%; height: 52svh; object-fit: cover; object-position: 50% 22%; }
-.tour-canvas, .tour-shade, .tour-only { display: none !important; }
+.tour-shade, .tour-only { display: none !important; }
 .tour-copy { padding: 32px var(--pad) 56px; }
 .tour-steps { display: grid; gap: 40px; max-width: 760px; margin-inline: auto; }
 .tour-step { display: grid; gap: 14px; align-content: start; }
@@ -543,14 +543,16 @@ body:has(.tour) .offline-banner { position: fixed; left: 0; right: 0; top: calc(
 .tour-note { position: absolute; z-index: 3; top: calc(72px + env(safe-area-inset-top)); right: var(--pad); padding: 3px 10px; border-radius: 999px; background: rgba(12, 39, 53, 0.72); color: var(--white); font-size: 12px; }
 @media (prefers-reduced-motion: no-preference) {
   html[data-js]:not([data-lite]) {
-    .tour { margin-top: calc(-62px - env(safe-area-inset-top)); height: 400svh; } /* starts under the header; three screens of scroll, then it lets go */
-    .tour-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-    .tour-poster, .tour-canvas, .tour-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .tour-poster { object-position: 50% 50%; }
-    .tour-canvas { display: block !important; opacity: 0; transition: opacity 500ms ease; touch-action: pan-y; cursor: grab; }
-    .tour-canvas:active { cursor: grabbing; }
-    .tour-stage[data-live] .tour-canvas { opacity: 1; }
-    .tour-shade { display: block !important; pointer-events: none; background: linear-gradient(0deg, var(--navy-ink) 0%, rgba(12, 39, 53, 0.94) 42%, rgba(12, 39, 53, 0.8) 53%, transparent 72%); }
+    .tour { margin-top: calc(-62px - env(safe-area-inset-top)); } /* starts under the header */
+    .tour-stage { height: 100svh; min-height: 560px; overflow: hidden; background: var(--navy-ink); }
+    .tour-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .tour-film { position: absolute; inset: 0 0 auto; height: 64svh; height: round(down, 64svh, 2px); }
+    .tour-shot { position: absolute; inset: 0; opacity: 0; transition: opacity 900ms ease; }
+    .tour-shot[data-on="true"] { opacity: 1; z-index: 1; }
+    .tour-shot :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+    .tour-shot video { opacity: 0; transition: opacity 200ms linear; }
+    .tour-shot video[data-live] { opacity: 1; }
+    .tour-shade { display: block !important; z-index: 1; pointer-events: none; background: linear-gradient(0deg, var(--navy-ink) 0%, var(--navy-ink) 37%, rgba(12, 39, 53, 0.9) 45%, rgba(12, 39, 53, 0.55) 53%, transparent 66%); }
     .tour-stage[data-end="true"] .tour-shade::after { opacity: 1; }
     .tour-shade::after { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity 400ms ease; background: linear-gradient(0deg, rgba(12, 39, 53, 0.9) 58%, transparent 78%); }
     .tour-copy { position: absolute; z-index: 2; inset: auto 0 0; padding: 0 var(--pad) calc(var(--tab-h) + env(safe-area-inset-bottom) + 74px); pointer-events: none; display: grid; gap: 14px; }
@@ -574,7 +576,8 @@ body:has(.tour) .offline-banner { position: fixed; left: 0; right: 0; top: calc(
       .tour-list { gap: 4px; font-size: 14.5px; }
     }
     @media (min-width: 900px) {
-      .tour-shade { background: linear-gradient(90deg, rgba(12, 39, 53, 0.94) 0%, rgba(12, 39, 53, 0.82) 28%, rgba(12, 39, 53, 0.42) 44%, transparent 60%); }
+      .tour-film { height: 100%; }
+      .tour-shade { background: linear-gradient(90deg, rgba(12, 39, 53, 0.95) 0%, rgba(12, 39, 53, 0.9) 28%, rgba(12, 39, 53, 0.66) 41%, rgba(12, 39, 53, 0.24) 53%, transparent 64%); }
       .tour-shade::after { display: none; }
       .tour-copy { inset: 62px auto var(--tab-h-desk) 0; width: min(45vw, 1160px); padding: 0 0 0 var(--pad); align-content: center; gap: 32px; }
       .tour-steps { align-items: center; }
