@@ -59,3 +59,4 @@ Your words, your colours (the navy `#12374B` and sage `#D0E39A` from your site),
 7. **Letters of recommendation.** Can we quote them, and with names or anonymously?
 8. **Stock images.** Please confirm your Adobe Stock licence covers the beach and neighbourhood photos on a new site.
 9. **Spelling.** Is it Hailey or Halley McCullough?
+10. **The RevvedUp version.** The switch at the bottom of the screen shows a second version of the home page, where visitors walk around a 3D property. The property is an illustration, not a real place. Which version do you prefer, and are you happy with the illustration?

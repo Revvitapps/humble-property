@@ -40,6 +40,7 @@ const nextConfig: NextConfig = {
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
       { source: "/photos/:path*", headers: [immutable] },
+      { source: "/signature/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400" }] },
       { source: "/brand/:path*", headers: [immutable] },
       { source: "/pwa/:path*", headers: [immutable] },
       { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache" }] },

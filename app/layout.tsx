@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import type { Metadata, Viewport } from "next";
 import { Wix_Madefor_Display, Wix_Madefor_Text } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
@@ -8,6 +9,7 @@ import { Reveal } from "@/components/reveal";
 import { Pwa } from "@/components/pwa";
 import { TabBar } from "@/components/tab-bar";
 import { InstallPrompt } from "@/components/install-prompt";
+import { RevvSwitch } from "@/components/revv-switch";
 import { AskHelper } from "@/components/ask-helper";
 import { business } from "@/data/business";
 import { indexingEnabled, siteUrl } from "@/lib/site";
@@ -59,15 +61,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${display.variable} ${text.variable}`} suppressHydrationWarning>
       <body>
-        {/* Marks that scripts run, so a held section (.rv-hold) can start hidden and the home intro layer can show (once per session) without a flash. */}
-        <script dangerouslySetInnerHTML={{ __html: "var d=document.documentElement;d.dataset.js='1';try{if(sessionStorage.getItem('hpig-intro'))d.dataset.intro='seen'}catch(e){}" }} />
+        {/* Marks that scripts run, so a held section (.rv-hold) can start hidden and the home intro layer can show (once per session) without a flash; Save-Data keeps the RevvedUp page to its still version. */}
+        <script dangerouslySetInnerHTML={{ __html: "var d=document.documentElement;d.dataset.js='1';try{if(sessionStorage.getItem('hpig-intro'))d.dataset.intro='seen'}catch(e){}var c=navigator.connection;if(c&&c.saveData)d.dataset.lite='1'" }} />
         <a href="#main" className="skip-link">Skip to content</a>
         <Header />
         <Pwa />
-        <main id="main">{children}</main>
+        <main id="main"><ViewTransition default="page-fade">{children}</ViewTransition></main>
         <Footer />
         <Reveal />
         <AskHelper />
+        {!indexingEnabled() && <RevvSwitch />}
         <TabBar />
         <InstallPrompt />
         <Analytics />

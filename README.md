@@ -2,6 +2,8 @@
 
 A working prototype of the new website for Humble Property Integrity Group, a Northwest Florida HOA, condominium and business operations consultancy founded by LCAM April Knight. It keeps their brand, words, team and photos from the current Wix site and rebuilds them as an installable Next.js PWA whose job is one thing: turn a board member's problem into a free consultation request. Built by Revvit with the `/revvit-pwa` workflow.
 
+**Build tier:** Standard at `/`, plus a RevvUp 3D version at `/revvedup`, one tap apart with the "RevvedUp" switch. RevvUp extras: the 3D walk as the hero, lights that answer each tick, and a short cross-fade between pages. See "RevvedUp" below.
+
 ## Run it
 
 ```bash
@@ -16,9 +18,10 @@ npm run build && npm start
 | `npm run lint` | ESLint (Next core web vitals + TypeScript) |
 | `npm run check:routes` | Boots the build, requests every page and linked path, PWA files, Wix redirects, 404, pipeline validation, noindex |
 | `npm run check:offline` | Runs `public/sw.js` in a fake service-worker environment |
-| `npm run check:a11y` | axe-core on 10 page types + 24 brand colour pairs against WCAG AA |
+| `npm run check:a11y` | axe-core on 12 page types + 24 brand colour pairs against WCAG AA |
 | `npm run check:seo` | One h1, title, description, canonical, OG image on every sitemap page; JSON-LD on home |
 | `npm run check:screens` | Playwright at 390×844 and 1440×900: screenshots to `shots/`, no horizontal overflow, tab bar present, real offline fallback |
+| `npm run poster:make` | Re-renders the RevvedUp still from the live 3D scene (build before and after) |
 | `npm run icons:make` | Rebuilds PWA icons, favicon and OG image from the logo |
 | `npm run images:prepare -- <folder>` | Rebuilds `public/photos` from the recovered originals |
 
@@ -58,6 +61,7 @@ Revvit volt `#C6F94D` appears only in the footer credit.
 | Route | What it does |
 | --- | --- |
 | `/` | The property check: "Is your property working as hard as you are?", six gaps to tick, and a card that names the matching services and sends them to the free consultation. Then a research band on Florida law (marked to confirm), their four stats, the founder and the six services. |
+| `/revvedup` | The RevvedUp home: the same property check as a scroll-driven walk around a 3D property, then the same sections as `/` |
 | `/consult` | Centre tab. Four steps: who you are, what you need, county and size, contact (the same fields as their Wix form). Saved on the device, sent through the lead pipeline, works offline |
 | `/services`, `/services/[slug]` | Six services with their own descriptions, how it starts, who you'd work with |
 | `/team` | The six-person team from their hidden `/blank` page, April first |
@@ -66,6 +70,14 @@ Revvit volt `#C6F94D` appears only in the footer credit.
 | `/audit` | The client audit (content/AUDIT.md), also in the More sheet |
 | `/privacy`, `/accessibility` | Placeholders for their existing policy text |
 | Ask (floating) | Scripted helper. Facts from their site; price and own-situation questions go to a call, the consultation or a call-back |
+
+## RevvedUp
+
+- **Tier and why:** motion tier 3, real-time 3D. They sell a service, so there is no product to photograph; the property is the subject and each stop is one of their six services.
+- **Source:** the scene is modelled in code (`components/signature/scene.ts`). There is no model file and nothing from a real property. It is an illustration awaiting April's approval, and says so on screen.
+- **Weight on a phone (390×844, 3x):** still image 49 KB before first paint; three.js and the scene 151 KB after load. Whole page 493 KB, against 351 KB for the standard home.
+- **Fallbacks:** reduced motion, Save-Data or no JavaScript shows the still and all six gaps as a list. No graphics chip, or a failed download, keeps the walk's words over the still. Offline works once the page has been opened.
+- **Lighthouse mobile, 2026-12-28, same machine:** `/` Performance 92, `/revvedup` 88; Accessibility 100 and layout shift 0 on both; largest paint 0.9 s on both. That machine has no graphics chip, so the score covers the page and still, not the 3D. **The 3D frame rate has not been measured on a real phone.**
 
 ## Real vs. stubbed
 

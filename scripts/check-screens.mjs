@@ -27,12 +27,12 @@ for (let i = 0; i < 60; i++) {
 }
 
 await mkdir("shots", { recursive: true });
-const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
 const failures = [];
 for (const [name, viewport] of Object.entries(viewports)) {
   const context = await browser.newContext({ viewport, deviceScaleFactor: name === "phone" ? 2 : 1, isMobile: name === "phone", hasTouch: name === "phone" });
   // The home intro layer plays once per session; these checks look at the pages under it.
-  await context.addInitScript(() => { try { sessionStorage.setItem("hpig-intro", "1"); } catch {} });
+  await context.addInitScript(() => { try { sessionStorage.setItem("hpig-intro", "1"); localStorage.setItem("hpig-3d", "on"); } catch {} });
   const page = await context.newPage();
   for (const route of routes) {
     await page.goto(base + route, { waitUntil: "networkidle" });
@@ -55,6 +55,40 @@ for (const [name, viewport] of Object.entries(viewports)) {
   await page.waitForTimeout(600);
   await page.screenshot({ path: `shots/${name}-home-checked.png` });
   await page.locator(".check-card").screenshot({ path: `shots/${name}-home-answer.png` });
+  // The version switch, and the RevvedUp walk with and without its 3D.
+  const requests = [];
+  page.on("request", (r) => requests.push(r.url()));
+  await page.goto(base + "/", { waitUntil: "networkidle" });
+  if (requests.some((u) => u.includes("/signature/") || u.includes("poster-"))) failures.push(`${name} /: standard home asked for RevvedUp files`);
+  await page.getByRole("switch", { name: "RevvedUp" }).click();
+  await page.waitForURL("**/revvedup");
+  await page.waitForSelector(".tour-stage[data-live][data-still=true]", { timeout: 30000 });
+  const stop = (i) => page.evaluate((n) => { const el = document.querySelector(".tour"), v = document.querySelector(".tour-stage"); window.scrollTo(0, el.offsetTop + ((el.offsetHeight - v.offsetHeight) * n) / 7); }, i);
+  await page.screenshot({ path: `shots/${name}-revvedup-start.png` });
+  await stop(5);
+  await page.waitForTimeout(700); // the words swap over
+  await page.locator('.tour-step[data-on="true"] .tour-tick').filter({ hasText: /pool/ }).click();
+  await page.waitForSelector('.tour-step[data-on="true"] >> text=We still run on spreadsheets', { timeout: 15000 }); // a tick moves the walk along
+  await stop(7);
+  const send = page.getByRole("link", { name: /Send this gap to April/ });
+  await send.waitFor({ timeout: 10000 });
+  if (!(await send.getAttribute("href")).endsWith("service=pool-property")) failures.push(`${name} /revvedup: tick did not reach the consult link`);
+  await page.waitForTimeout(1500);
+  await page.screenshot({ path: `shots/${name}-revvedup-end.png` });
+  const wide = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  if (wide > 0) failures.push(`${name} /revvedup: horizontal overflow ${wide}px`);
+  await page.getByRole("link", { name: "Team", exact: true }).click();
+  await page.waitForURL("**/team");
+  await page.getByRole("link", { name: "Home", exact: true }).click();
+  await page.waitForURL("**/revvedup"); // Home stays RevvedUp while the switch is on
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload({ waitUntil: "networkidle" });
+  if ((await page.locator(".tour-tick:visible").count()) !== 6) failures.push(`${name} /revvedup: reduced motion should list all six gaps`);
+  if (await page.locator(".tour-stage[data-live]").count()) failures.push(`${name} /revvedup: 3D ran under reduced motion`);
+  await page.screenshot({ path: `shots/${name}-revvedup-still.png`, fullPage: true });
+  await page.emulateMedia({ reducedMotion: null });
+  await page.getByRole("switch", { name: "RevvedUp" }).click();
+  await page.waitForURL(base + "/");
   // Ask helper.
   await page.getByRole("button", { name: /^Ask$/ }).click();
   await page.getByRole("button", { name: "What does it cost?" }).click();
@@ -70,7 +104,13 @@ await page.goto(base + "/", { waitUntil: "networkidle" });
 await page.evaluate(async () => { await navigator.serviceWorker.ready; });
 await page.reload({ waitUntil: "networkidle" });
 await page.goto(base + "/team", { waitUntil: "networkidle" });
+await page.goto(base + "/revvedup", { waitUntil: "networkidle" });
+await page.waitForTimeout(1500);
 await ctx.setOffline(true);
+await page.goto(base + "/revvedup");
+if (!(await page.getByRole("heading", { level: 1 }).isVisible())) failures.push("offline: RevvedUp page not served");
+if (!(await page.evaluate(() => document.querySelector(".tour-poster").decode().then(() => true, () => false)))) failures.push("offline: RevvedUp still not served");
+await page.screenshot({ path: "shots/phone-revvedup-offline.png" });
 await page.goto(base + "/team");
 if (!(await page.getByRole("heading", { name: /understand your community/i }).isVisible())) failures.push("offline: visited page not served");
 await page.goto(base + "/never-visited");

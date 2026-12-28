@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ClipboardCheck, FileSearch, Home, LayoutGrid, Mail, MapPin, Menu, MessageCircle, Phone, Shield, Users, Accessibility, X, MonitorPlay } from "lucide-react";
+import { useHomeHref } from "@/components/revv-switch";
 import { business } from "@/data/business";
 
 export const openAsk = () => window.dispatchEvent(new Event("hpig:ask"));
@@ -13,8 +14,9 @@ export const openAsk = () => window.dispatchEvent(new Event("hpig:ask"));
  */
 export function TabBar() {
   const pathname = usePathname();
+  const home = useHomeHref();
   const [more, setMore] = useState(false);
-  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  const isActive = (href: string) => (href === home ? pathname === home : pathname.startsWith(href));
 
   useEffect(() => {
     if (!more) return;
@@ -33,7 +35,7 @@ export function TabBar() {
   return (
     <>
       <nav className="tab-bar" aria-label="Main">
-        {tab("/", "Home", <Home aria-hidden="true" />)}
+        {tab(home, "Home", <Home aria-hidden="true" />)}
         {tab("/services", "Services", <LayoutGrid aria-hidden="true" />)}
         <Link href="/consult" className="tab tab-orb" aria-current={isActive("/consult") ? "page" : undefined} onClick={() => setMore(false)}>
           <span className="orb"><ClipboardCheck aria-hidden="true" /></span>
