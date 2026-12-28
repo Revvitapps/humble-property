@@ -39,9 +39,9 @@ Later the same day Matthew asked for the questions to stack more and then clear 
 
 ## RevvedUp version (2026-12-28)
 
-The same property check, told as a film of one Gulf-coast property. Eight shots, seven seconds each: the tower at golden hour, the board room (board consulting), an empty terrace at sunset (remote support), the lobby front after dark (interim management), a rental home (business operations), the pool (pool and property), the paper on the board table (technology), then the boardwalk on a clear morning with the result.
+The standard home, same words and same property check, over one continuous film of a Gulf-coast property. Six scenes across one day: the tower, the pool, the board room, a rental home, its terrace at sunset, the lobby front after dark, and round again.
 
 - One idea: a well-kept building, and nobody in the picture minding it.
 - Look: architectural render. White stucco, timber soffits, clear balustrades, warm rooms. Navy and sage appear only in small things: towels, a cushion, binders.
-- Camera: one slow glide per shot that settles before the cut. Shots cross-fade in 900 ms. No zooms, no spins.
-- Words sit left on desktop and at the bottom on phones, over a navy-ink shade, never on the bare picture. Words swap in 280 ms.
+- Camera: always travelling forward at a steady speed, never settling. Scenes melt into each other over 1.25 s while both move. No cuts, zooms or spins.
+- The words never change with the film. They sit left on desktop and under the picture on phones, over a navy-ink shade; the gaps and card are dark glass.

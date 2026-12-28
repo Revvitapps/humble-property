@@ -60,7 +60,7 @@ Revvit volt `#C6F94D` appears only in the footer credit.
 | Route | What it does |
 | --- | --- |
 | `/` | The property check: "Is your property working as hard as you are?", six gaps to tick, and a card that names the matching services and sends them to the free consultation. Then a research band on Florida law (marked to confirm), their four stats, the founder and the six services. |
-| `/revvedup` | The RevvedUp home: the same property check as a film of a property that plays itself, a shot for each gap, then the same sections as `/` |
+| `/revvedup` | The RevvedUp home: the same page as `/`, with one continuous film of a property behind the opening and the property check |
 | `/consult` | Centre tab. Four steps: who you are, what you need, county and size, contact (the same fields as their Wix form). Saved on the device, sent through the lead pipeline, works offline |
 | `/services`, `/services/[slug]` | Six services with their own descriptions, how it starts, who you'd work with |
 | `/team` | The six-person team from their hidden `/blank` page, April first |
@@ -72,12 +72,12 @@ Revvit volt `#C6F94D` appears only in the footer credit.
 
 ## RevvedUp
 
-- **Tier and why:** motion tier 2, footage made ahead of time. They sell a service, so there is no product to photograph; the property is the subject and each shot is one of their six services, between an overview and the result.
-- **Source:** the property is modelled in code and ray-traced in Blender (`render/`, see its README), then saved as eight 7-second clips in `public/signature/`. No photo, scan, stock or real building. It is an illustration awaiting April's approval (audit question 10), and says so on screen.
-- **Why not live 3D:** a phone cannot draw light, glass and water at this quality in real time. Played as video it costs the phone no 3D work, and the page no longer ships three.js.
-- **Weight on a phone (390x844, 3x):** page 350 KB, against 318 KB for the standard home. No film before the page has loaded; about 1.6 MB in the first few seconds (two clips), then one clip ahead at a time. Watching all eight is 4.6 MB (8.5 MB on desktop), **over the 3 MB phone budget** in the motion skill; most visitors see only the first shots.
-- **Fallbacks:** reduced motion, Save-Data or no JavaScript shows the still and all six gaps as a list. If a clip cannot play (iPhone Low Power Mode) or is slow, the stills change in its place, and a shot stays up until the next one has arrived. Offline works once the page has been opened; clips are never kept on the device.
-- **Lighthouse mobile, 2026-12-28, same machine:** `/` Performance 93, `/revvedup` 92; Accessibility 100 and layout shift 0 on both; largest paint 0.9 s and 1.8 s. **Not yet tried on a real iPhone.**
+- **Tier and why:** motion tier 2, footage made ahead of time. The page is the standard home, same opening, words and property check, over one continuous film of a property.
+- **Source:** the property is modelled in code and ray-traced in Blender (`render/`, see its README): six scenes across one day, joined into a 31.5 second loop with no cut and no rest. No photo, scan, stock or real building. It is an illustration awaiting April's approval (audit question 10), and says so on screen.
+- **Why not live 3D:** a phone cannot draw light, glass and water at this quality in real time. Played as video it costs the phone no 3D work, and the page ships no 3D library.
+- **Weight on a phone (390x844, 3x):** page 363 KB, against 317 KB for the standard home. The film is one 2.9 MB file (6.8 MB on desktop), asked for only once the page has loaded and its still is painted.
+- **Fallbacks:** the film's first frame stands in under reduced motion, Save-Data, no JavaScript, or when video cannot play (iPhone Low Power Mode). Offline works once the page has been opened; the film is never kept on the device.
+- **Lighthouse mobile, 2026-12-28, same machine:** performance 90 to 96 across four runs, largest paint 1.8 to 2.7 s, no layout shift; the standard home scores 95 to 96 with 0.9 s. Accessibility reads 100, or 96 when the run catches an opening question part-way through its fade; `check:a11y` finds no violations. **Not yet tried on a real iPhone.**
 
 ## Real vs. stubbed
 

@@ -5,7 +5,10 @@ keys are the keys themselves, moved to where that surface would be seen from
 the new camera position and blended. Water ripples and palm fronds move on top.
 That gives the quality of the stills at a fraction of the rendering time.
 
-    python film.py [--out public/signature] [shot ...]
+    python film.py [--out public/signature] [--join-only] [shot ...]
+
+Each shot is built on its own first, then all are joined into one loop: every
+shot melts into the next while both are still moving, and the last into the first.
 """
 import argparse
 import math
@@ -19,7 +22,7 @@ import OpenEXR
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from property import POOL
-from shots import FPS, KEYS, SECONDS, SHOTS, camera_at
+from shots import FPS, MELT, SECONDS, SHOTS, camera_at, key_name
 
 WORK = os.environ.get("FILM_WORK", "/tmp/film")
 
@@ -27,8 +30,8 @@ WORK = os.environ.get("FILM_WORK", "/tmp/film")
 class Lens:
     """The same camera as Blender's: where points land in the picture."""
 
-    def __init__(self, shot, u, w, h):
-        eye, at = (np.array(p, np.float32) for p in camera_at(shot, u))
+    def __init__(self, shot, e, w, h):
+        eye, at = (np.array(p, np.float32) for p in camera_at(shot, e))
         f = at - eye
         f /= np.linalg.norm(f)
         r = np.cross(f, [0, 0, 1])
@@ -48,12 +51,12 @@ class Lens:
         return self.eye + (d * depth[..., None]) @ self.rows
 
 
-def load(name, k):
-    parts = OpenEXR.File(f"{WORK}/{name}-{k}.exr", separate_channels=True).parts
+def load(name, e):
+    parts = OpenEXR.File(f"{WORK}/{key_name(name, e)}.exr", separate_channels=True).parts
     got = {c.split(".", 1)[-1] if c.count(".") > 1 else c: v.pixels for part in parts for c, v in part.channels.items()}
     pick = lambda *ends: next(np.asarray(v, np.float32) for c, v in got.items() if c.endswith(ends))
     depth = np.minimum(pick("Depth.Z", "Depth.V"), 3000.0)
-    return cv2.imread(f"{WORK}/{name}-{k}.png"), depth, pick("Index.X", "Index.V")
+    return cv2.imread(f"{WORK}/{key_name(name, e)}.png"), depth, pick("Index.X", "Index.V")
 
 
 def sway(p, t):
@@ -65,10 +68,10 @@ def sway(p, t):
 
 
 class Key:
-    def __init__(self, shot, name, k, u):
-        self.image, self.depth, index = load(name, k)
+    def __init__(self, shot, name, e):
+        self.image, self.depth, index = load(name, e)
         h, w = self.depth.shape
-        self.lens = Lens(shot, u, w, h)
+        self.lens = Lens(shot, e, w, h)
         self.points = self.lens.reach(self.depth)
         self.order = np.argsort(-self.depth, axis=None, kind="stable").astype(np.int32)  # far first, so near wins
         self.leaves = np.abs(index - 1) < 0.1
@@ -139,16 +142,20 @@ def patch(image, known):
     return image
 
 
-def frames(name, keys, count, w=None, h=None):
+def frames(name, count):
     shot = SHOTS[name]
-    ks = [Key(shot, name, k, k / (keys - 1)) for k in range(keys)]
-    h, w = ks[0].depth.shape
-    last = None
+    at, ks = shot["at"], {}
+    h = w = None
     for i in range(count):
-        u, t = i / (count - 1), i / FPS
-        lens = Lens(shot, u, w, h)
-        a = min(keys - 2, int(u * (keys - 1)))
-        v = u * (keys - 1) - a
+        e, t = at[0] + (at[-1] - at[0]) * i / (count - 1), i / FPS
+        a = next((n for n in range(len(at) - 1) if e < at[n + 1]), len(at) - 2)
+        for n in (a, a + 1):
+            if n not in ks:
+                ks[n] = Key(shot, name, at[n])
+        ks = {n: k for n, k in ks.items() if n >= a}  # keys behind the camera are done with
+        h, w = ks[a].depth.shape
+        lens = Lens(shot, e, w, h)
+        v = (e - at[a]) / (at[a + 1] - at[a])
         v = v * v * (3 - 2 * v)
         (ax, ay, ad), (bx, by, bd) = ks[a].move(lens, t), ks[a + 1].move(lens, t)
         front = np.minimum(ad, bd)
@@ -179,33 +186,93 @@ def frames(name, keys, count, w=None, h=None):
         yield np.ascontiguousarray(out[:, ::-1]) if shot.get("mirror") else out
 
 
-def encode(name, keys, out):
-    """One wide file and one upright file for phones, from the same frames."""
-    shot, count = SHOTS[name], int(SECONDS * FPS)
+COUNT, OVERLAP = round(SECONDS * FPS), round(MELT * FPS)
+RAW = ["-f", "rawvideo", "-pix_fmt", "bgr24"]
+
+
+def build(name):
+    """One shot, kept at near-lossless quality until the join."""
     run = None
-    for i, f in enumerate(frames(name, keys, count)):
-        h, w = f.shape[:2]
+    for f in frames(name, COUNT):
         if run is None:
-            cw = int(h * 0.75) // 2 * 2
-            left = int((w - cw) * shot["phone"]) // 2 * 2
-            graph = f"[0:v]split[a][b];[a]scale=1600:-2:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p[wide];[b]crop={cw}:{h}:{left}:0,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[tall]"
-            x264 = ["-c:v", "libx264", "-preset", "slow", "-profile:v", "high", "-movflags", "+faststart", "-g", "48", "-an", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709"]
-            run = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(FPS), "-i", "-", "-filter_complex", graph,
-                                    "-map", "[wide]", *x264, "-crf", "28", f"{out}/{name}-wide.mp4", "-map", "[tall]", *x264, "-crf", "29", f"{out}/{name}-tall.mp4"], stdin=subprocess.PIPE)
-        if i == 0:
-            for kind, pic in (("wide", f), ("tall", f[:, left:left + cw])):
-                cv2.imwrite(f"{out}/{name}-{kind}.jpg", pic, [cv2.IMWRITE_JPEG_QUALITY, 88])
-        run.stdin.write(f[..., ::-1].tobytes())
+            h, w = f.shape[:2]
+            run = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", *RAW, "-s", f"{w}x{h}", "-r", str(FPS), "-i", "-",
+                                    "-c:v", "libx264rgb", "-preset", "veryfast", "-qp", "8", f"{WORK}/{name}.mkv"], stdin=subprocess.PIPE)
+        run.stdin.write(f.tobytes())
     run.stdin.close()
     if run.wait():
         raise SystemExit(f"ffmpeg failed on {name}")
-    print(name, *(f"{kind} {os.path.getsize(f'{out}/{name}-{kind}.mp4') // 1024} KB" for kind in ("wide", "tall")), flush=True)
+    print("built", name, flush=True)
+
+
+def read(name, w=1920, h=1080):
+    run = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", f"{WORK}/{name}.mkv", *RAW, "-"], stdout=subprocess.PIPE)
+    while len(data := run.stdout.read(w * h * 3)) == w * h * 3:
+        yield np.frombuffer(data, np.uint8).reshape(h, w, 3)
+
+
+def loop(crop=None):
+    """Every frame of the finished film. It opens just after the first shot has
+    fully arrived and ends on the frame before that, so it can repeat for ever."""
+    names = list(SHOTS)
+    cut = (lambda name, f: f) if crop is None else crop
+    tail = None
+    for name in names + names[:1]:
+        for i, f in enumerate(read(name)):
+            f = cut(name, f)
+            closing = name == names[0] and tail is not None
+            if closing and i >= OVERLAP:
+                return
+            if i < OVERLAP:
+                if tail is None:
+                    continue  # the opening shot arrives at the very end of the film
+                m = (i + 1) / (OVERLAP + 1)
+                m = m * m * (3 - 2 * m)
+                f = cv2.addWeighted(tail[i], 1 - m, f, m, 0)
+            elif i >= COUNT - OVERLAP:
+                fresh = [] if i == COUNT - OVERLAP else fresh
+                fresh.append(f.copy())
+                if i == COUNT - 1:
+                    tail = fresh
+                continue
+            yield f
+
+
+def upright(name, f):
+    """The part of the picture a phone shows: three wide, four high."""
+    h, w = f.shape[:2]
+    cw = int(h * 0.75) // 2 * 2
+    left = int((w - cw) * SHOTS[name]["phone"])
+    return f[:, left:left + cw]
+
+
+def join(out):
+    """One wide file and one upright file for phones, each with its first frame as a still."""
+    for kind, crop, size, crf in (("wide", None, "1600:-2", 28), ("tall", upright, "720:-2", 29)):
+        run = None
+        for f in loop(crop):
+            if run is None:
+                cv2.imwrite(f"{out}/film-{kind}.jpg", f, [cv2.IMWRITE_JPEG_QUALITY, 88])
+                h, w = f.shape[:2]
+                run = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", *RAW, "-s", f"{w}x{h}", "-r", str(FPS), "-i", "-",
+                                        "-vf", f"scale={size}:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "slow", "-profile:v", "high",
+                                        "-crf", str(crf), "-g", "48", "-movflags", "+faststart", "-an", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", f"{out}/film-{kind}.mp4"], stdin=subprocess.PIPE)
+            run.stdin.write(np.ascontiguousarray(f).tobytes())
+        run.stdin.close()
+        if run.wait():
+            raise SystemExit("ffmpeg failed on the join")
+        print(kind, os.path.getsize(f"{out}/film-{kind}.mp4") // 1024, "KB", flush=True)
 
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser()
     a.add_argument("shots", nargs="*")
+    a.add_argument("--join-only", action="store_true")
+    a.add_argument("--no-join", action="store_true")
     a.add_argument("--out", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "../public/signature"))
     a = a.parse_args()
-    for name in a.shots or SHOTS:
-        encode(name, SHOTS[name].get("keys", KEYS), a.out)
+    if not a.join_only:
+        for name in a.shots or SHOTS:
+            build(name)
+    if not a.no_join:
+        join(a.out)

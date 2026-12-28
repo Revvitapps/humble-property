@@ -62,23 +62,22 @@ for (const [name, viewport] of Object.entries(viewports)) {
   if (requests.some((u) => u.includes("/signature/") || u.includes("poster-"))) failures.push(`${name} /: standard home asked for RevvedUp files`);
   await page.getByRole("switch", { name: "RevvedUp" }).click();
   await page.waitForURL("**/revvedup");
-  const words = (text) => page.waitForSelector(`.tour-step[data-on="true"] >> text=${text}`, { timeout: 15000 });
-  await page.waitForSelector('.tour-shot[data-on="true"] video[data-live]', { timeout: 15000 }); // it plays without being touched
+  await page.waitForSelector(".film video[data-live]", { timeout: 15000 }); // it plays without being touched
   await page.screenshot({ path: `shots/${name}-revvedup-start.png` });
-  await words("Our association runs like a side job"); // and moves on without being touched
+  // It never rests: still running with the mouse over the words, and round the join of the loop.
+  const at = () => page.evaluate(() => { const v = document.querySelector(".film video"); return [v.currentTime, v.paused, v.duration]; });
+  await page.locator(".film-hero h1").hover();
+  await page.evaluate(() => { const v = document.querySelector(".film video"); v.currentTime = v.duration - 0.5; });
+  await page.waitForTimeout(2500);
+  const [now, stopped, length] = await at();
+  if (stopped || now > length - 0.5 || now < 0.2) failures.push(`${name} /revvedup: film did not run round its loop (${now} of ${length})`);
   await page.getByRole("button", { name: "Pause the film" }).click();
   await page.waitForTimeout(300);
-  if (!(await page.evaluate(() => [...document.querySelectorAll(".tour-shot video")].every((v) => v.paused)))) failures.push(`${name} /revvedup: pause did not stop the film`);
-  for (let i = 0; i < 4; i++) await page.getByRole("button", { name: "Next shot" }).click();
-  await page.waitForTimeout(900); // the words swap over
-  await page.screenshot({ path: `shots/${name}-revvedup-pool.png` });
-  await page.locator('.tour-step[data-on="true"] .tour-tick').filter({ hasText: /pool/ }).click();
-  await words("We still run on spreadsheets"); // a tick moves things along
-  await page.getByRole("button", { name: "Next shot" }).click();
-  const send = page.getByRole("link", { name: /Send this gap to April/ });
-  await send.waitFor({ timeout: 10000 });
+  if (!(await at())[1]) failures.push(`${name} /revvedup: pause did not stop the film`);
+  await page.getByRole("button", { name: /wear out the pool/i }).click();
+  const send = page.locator(".check-card").getByRole("link", { name: /Send this gap to April/ });
   if (!(await send.getAttribute("href")).endsWith("service=pool-property")) failures.push(`${name} /revvedup: tick did not reach the consult link`);
-  await page.waitForTimeout(1500);
+  await page.waitForTimeout(600);
   await page.screenshot({ path: `shots/${name}-revvedup-end.png` });
   const wide = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   if (wide > 0) failures.push(`${name} /revvedup: horizontal overflow ${wide}px`);
@@ -88,8 +87,8 @@ for (const [name, viewport] of Object.entries(viewports)) {
   await page.waitForURL("**/revvedup"); // Home stays RevvedUp while the switch is on
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload({ waitUntil: "networkidle" });
-  if ((await page.locator(".tour-tick:visible").count()) !== 6) failures.push(`${name} /revvedup: reduced motion should list all six gaps`);
-  if (await page.locator(".tour video").count()) failures.push(`${name} /revvedup: film loaded under reduced motion`);
+  if ((await page.locator(".film-hero .gap:visible").count()) !== 6) failures.push(`${name} /revvedup: reduced motion should list all six gaps`);
+  if (await page.locator(".film video").count()) failures.push(`${name} /revvedup: film loaded under reduced motion`);
   await page.screenshot({ path: `shots/${name}-revvedup-still.png`, fullPage: true });
   await page.emulateMedia({ reducedMotion: null });
   await page.getByRole("switch", { name: "RevvedUp" }).click();
@@ -114,7 +113,7 @@ await page.waitForTimeout(1500);
 await ctx.setOffline(true);
 await page.goto(base + "/revvedup");
 if (!(await page.getByRole("heading", { level: 1 }).isVisible())) failures.push("offline: RevvedUp page not served");
-if (!(await page.evaluate(() => document.querySelector(".tour-poster").decode().then(() => true, () => false)))) failures.push("offline: RevvedUp still not served");
+if (!(await page.evaluate(() => document.querySelector(".film-still").decode().then(() => true, () => false)))) failures.push("offline: RevvedUp still not served");
 await page.screenshot({ path: "shots/phone-revvedup-offline.png" });
 await page.goto(base + "/team");
 if (!(await page.getByRole("heading", { name: /understand your community/i }).isVisible())) failures.push("offline: visited page not served");

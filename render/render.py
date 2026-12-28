@@ -16,7 +16,7 @@ from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import property as outside
 import rooms
-from shots import KEYS, SHOTS, camera_at
+from shots import SHOTS, camera_at, key_name
 
 WORK = os.environ.get("FILM_WORK", "/tmp/film")
 
@@ -51,12 +51,12 @@ def settings(width, samples):
     layer.use_pass_z = layer.use_pass_object_index = True
 
 
-def aim(shot, u, width):
+def aim(shot, e, width):
     s = bpy.context.scene
     if not s.camera:
         s.camera = bpy.data.objects.new("camera", bpy.data.cameras.new("camera"))
         s.collection.objects.link(s.camera)
-    cam, (eye, at) = s.camera, camera_at(shot, u)
+    cam, (eye, at) = s.camera, camera_at(shot, e)
     cam.location = eye
     cam.rotation_euler = (Vector(at) - Vector(eye)).to_track_quat("-Z", "Y").to_euler()
     cam.data.lens, cam.data.shift_x, cam.data.clip_end = shot["lens"], shot["shift"], 20000
@@ -121,7 +121,7 @@ def main():
     a.add_argument("shots", nargs="*")
     a.add_argument("--width", type=int, default=1920)
     a.add_argument("--samples", type=int, default=16)
-    a.add_argument("--keys", type=int, help="override the number of key pictures per shot")
+    a.add_argument("--keys", type=int, help="only this many key pictures per shot")
     a.add_argument("--distances", action="store_true", help="redo only the distance maps")
     a = a.parse_args()
     names = a.shots or list(SHOTS)
@@ -135,13 +135,13 @@ def main():
         for name in mine:
             shot = SHOTS[name]
             light(shot)
-            keys = a.keys or shot.get("keys", KEYS)
-            for k in range(keys):
-                base = f"{WORK}/{name}-{k}"
+            places = shot["at"][:: max(1, len(shot["at"]) // a.keys)][: a.keys] if a.keys else shot["at"]
+            for k in places:
+                base = f"{WORK}/{key_name(name, k)}"
                 if os.path.exists(base + ".png") and not a.distances:
                     continue
                 began = time.time()
-                aim(shot, k / max(1, keys - 1), a.width)
+                aim(shot, k, a.width)
                 picture(base, shot.get("clear", False), a.distances)
                 print(f"KEY {name} {k} {time.time() - began:.0f}s", flush=True)
 

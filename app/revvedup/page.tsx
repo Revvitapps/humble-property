@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { HomeIntro } from "@/components/home-intro";
 import { HomeSections } from "@/components/home-sections";
+import { PropertyCheck } from "@/components/property-check";
+import { Film } from "@/components/signature/film";
 import { Still } from "@/components/signature/poster";
-import { SHOTS } from "@/components/signature/shots";
-import { Tour } from "@/components/signature/tour";
 import { services } from "@/data/services";
 import { team } from "@/data/team";
 
-/** The RevvedUp home: the same business, words and next step as "/", with the film as its hero. */
+/** The RevvedUp home: the same page as "/", with one continuous film of a property running behind the opening and the property check. */
 export const metadata: Metadata = {
   title: "RevvedUp version",
   alternates: { canonical: "/" },
@@ -16,7 +17,11 @@ export const metadata: Metadata = {
 export default function RevvedUpHome() {
   return (
     <>
-      <Tour services={services} lead={team[0]} stills={SHOTS.map((shot) => <Still key={shot} shot={shot} />)} />
+      <HomeIntro />
+      <div className="film-hero on-dark">
+        <Film still={<Still />} />
+        <PropertyCheck services={services} lead={team[0]} />
+      </div>
       <HomeSections />
     </>
   );

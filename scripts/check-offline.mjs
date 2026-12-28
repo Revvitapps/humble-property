@@ -64,10 +64,10 @@ const nav = (path) => ({ request: { url: origin + path, method: "GET", mode: "na
 const get = (path, mode = "cors") => ({ request: { url: origin + path, method: "GET", mode } });
 
 await run("install", {});
-const pages = caches.get("hpig-pages-v7");
+const pages = caches.get("hpig-pages-v8");
 for (const path of ["/", "/consult", "/services", "/contact", "/offline.html"]) assert.ok(pages.store.has(origin + path), `install precaches ${path}`);
 
-assert.ok(caches.get("hpig-static-v7").store.has(origin + "/brand/hpig-logo.png"), "install precaches the logo for the offline page");
+assert.ok(caches.get("hpig-static-v8").store.has(origin + "/brand/hpig-logo.png"), "install precaches the logo for the offline page");
 
 await run("activate", {});
 assert.ok(!caches.has("hpig-static-v0"), "activate drops old caches");
@@ -81,12 +81,12 @@ assert.ok(pages.store.has(origin + "/services/interim-management"), "visited pag
 assert.ok(!pages.store.has(origin + "/revvedup"), "RevvedUp is not precached");
 await run("message", { data: { type: "hpig:keep", page: "/revvedup", poster: "/_next/image?url=poster" } });
 assert.ok(pages.store.has(origin + "/revvedup"), "opened RevvedUp page is kept");
-assert.ok(caches.get("hpig-static-v7").store.has(origin + "/_next/image?url=poster"), "and so is its still");
+assert.ok(caches.get("hpig-static-v8").store.has(origin + "/_next/image?url=poster"), "and so is its still");
 
 // Static assets are cache-first and bounded.
 for (let i = 0; i < 200; i++) await run("fetch", get(`/photos/${i}.jpg`));
 await run("fetch", get("/_next/static/chunks/app.js"));
-const statics = caches.get("hpig-static-v7");
+const statics = caches.get("hpig-static-v8");
 assert.equal(statics.store.size, 150, "static cache is bounded");
 assert.ok(statics.store.has(origin + "/brand/hpig-logo.png"), "logo survives trimming");
 

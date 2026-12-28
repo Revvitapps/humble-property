@@ -17,7 +17,7 @@ export function Reveal() {
   const pathname = usePathname();
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-    const blocks = [...document.querySelectorAll<HTMLElement>("#main > section:not(.tour), #main > div > section, footer.site-footer")];
+    const blocks = [...document.querySelectorAll<HTMLElement>("#main > section, #main > div:not(.film-hero) > section, footer.site-footer")];
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) if (e.isIntersecting) { e.target.classList.add("rv-in"); io.unobserve(e.target); }
     }, { rootMargin: "0px 0px -24% 0px", threshold: 0.05 }); // a bit of scroll first, then it floats in
