@@ -1,7 +1,7 @@
 """The RevvedUp film: an illustrative Gulf-coast property, modelled and lit in code.
 
 Everything here is generated. There is no photo, scan or model of a real
-building in it, so it must stay labelled as an illustration.
+building in it, so never present it as a client property.
 """
 import math
 import random

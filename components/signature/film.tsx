@@ -68,7 +68,6 @@ export function Film({ still }: { still: ReactNode }) {
         <div className="film-shade" />
       </div>
       <div className="film-note">
-        <span>Illustration, not a real property</span>
         {shape && (
           <button type="button" onClick={() => setPlaying(!playing)} aria-label={playing ? "Pause the film" : "Play the film"}>
             {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}

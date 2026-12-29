@@ -525,8 +525,7 @@ body:has(.film-hero) .site-header { padding-inline: var(--pad); }
 .film video { opacity: 0; transition: opacity 500ms linear; }
 .film video[data-live] { opacity: 1; }
 .film-shade { position: absolute; inset: 0; background: linear-gradient(0deg, var(--navy-ink) 0%, rgba(12, 39, 53, 0.9) 22%, rgba(12, 39, 53, 0.68) 46%, rgba(12, 39, 53, 0.4) 54%, transparent 72%); }
-.film-note { position: absolute; z-index: 2; top: calc(72px + env(safe-area-inset-top)); right: var(--pad); display: flex; align-items: center; gap: 8px; color: var(--white); font-size: 12px; }
-.film-note span { padding: 3px 10px; border-radius: 999px; background: rgba(12, 39, 53, 0.72); }
+.film-note { position: absolute; z-index: 2; top: calc(72px + env(safe-area-inset-top)); right: var(--pad); }
 .film-note button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.5); background: rgba(12, 39, 53, 0.72); color: var(--white); cursor: pointer; }
 
 .film-hero .check { background: none; color: var(--white); padding-inline: var(--pad); padding-top: calc(38svh + env(safe-area-inset-top)); }

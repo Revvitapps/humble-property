@@ -73,7 +73,7 @@ Revvit volt `#C6F94D` appears only in the footer credit.
 ## RevvedUp
 
 - **Tier and why:** motion tier 2, footage made ahead of time. The page is the standard home, same opening, words and property check, over one continuous film of a property.
-- **Source:** the property is modelled in code and ray-traced in Blender (`render/`, see its README): six scenes across one day, joined into a 31.5 second loop with no cut and no rest. No photo, scan, stock or real building. It is an illustration awaiting April's approval (audit question 10), and says so on screen.
+- **Source:** the property is modelled in code and ray-traced in Blender (`render/`, see its README): six scenes across one day, joined into a 31.5 second loop with no cut and no rest. No photo, scan, stock or real building. It is an illustration awaiting April's approval (audit question 10). The on-screen label saying so was removed on 2026-12-29 at Matthew's request.
 - **Why not live 3D:** a phone cannot draw light, glass and water at this quality in real time. Played as video it costs the phone no 3D work, and the page ships no 3D library.
 - **Weight on a phone (390x844, 3x):** page 363 KB, against 317 KB for the standard home. The film is one 2.9 MB file (6.8 MB on desktop), asked for only once the page has loaded and its still is painted.
 - **Fallbacks:** the film's first frame stands in under reduced motion, Save-Data, no JavaScript, or when video cannot play (iPhone Low Power Mode). Offline works once the page has been opened; the film is never kept on the device.
