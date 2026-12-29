@@ -8,14 +8,15 @@ import { services, type Service } from "@/data/services";
 import { getTeamMember } from "@/data/team";
 
 /** The words over the picture on a service page: the same in the standard and the RevvedUp version. */
-export function ServiceHeroCopy({ service }: { service: Service }) {
+export function ServiceHeroCopy({ service, action }: { service: Service; action?: React.ReactNode }) {
   return (
     <>
       <p className="eyebrow" style={{ color: "var(--glow)" }}>Service {service.number} · {service.forWho}</p>
       <h1 style={{ fontSize: "clamp(36px, 6.6vw, 84px)", maxWidth: "18ch" }}>{service.title}</h1>
       <p className="tagline">{service.short}</p>
       <div className="hero-actions">
-        <Link href={`/consult?service=${service.slug}`} className="btn btn-sage">Book a free consultation <ArrowRight size={18} aria-hidden="true" /></Link>
+        {action}
+        <Link href={`/consult?service=${service.slug}`} className={action ? "btn btn-ghost" : "btn btn-sage"}>Book a free consultation <ArrowRight size={18} aria-hidden="true" /></Link>
         {service.slug === "technology-systems" ? <RevvLink href="/software" className="btn btn-ghost">See the software</RevvLink> : null}
         <a href={business.phoneHref} className="btn btn-ghost"><Phone size={18} aria-hidden="true" /> Call</a>
       </div>

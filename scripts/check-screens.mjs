@@ -112,7 +112,7 @@ for (const [name, viewport] of Object.entries(viewports)) {
   await page.screenshot({ path: `shots/${name}-revvedup-services.png` });
   await page.locator(".service-row").first().click();
   await page.waitForURL("**/revvedup/services/community-association-consulting");
-  for (const [slug, scene] of [["community-association-consulting", "association"], ["remote-support", "remote"], ["interim-management", "interim"], ["business-operations", "business"], ["pool-property", "pool"], ["technology-systems", "technology"]]) {
+  for (const [slug, scene] of [["community-association-consulting", "association"], ["remote-support", "remote"], ["interim-management", "interim"], ["business-operations", "business"], ["pool-property", "pool"], ["technology-systems", "software"]]) {
     await page.goto(`${base}/revvedup/services/${slug}`);
     await page.waitForSelector(`.film video[data-live][src*="/${scene}-"]`, { timeout: 15000 });
     await wider(slug);
@@ -123,16 +123,18 @@ for (const [name, viewport] of Object.entries(viewports)) {
   await page.getByRole("switch", { name: "RevvedUp" }).click();
   await page.waitForURL("**/revvedup/services/technology-systems");
   // Software page: April's video opens with its sound, and closing it stops it. Both videos are on the page.
-  await page.goto(`${base}/revvedup/software`);
-  await page.waitForSelector('.film video[data-live][src*="/software-"]', { timeout: 15000 });
-  await wider("software");
-  await page.screenshot({ path: `shots/${name}-revvedup-software.png` });
-  await page.getByRole("button", { name: /Watch the video/ }).click();
-  await page.waitForFunction(() => document.querySelector(".watch video")?.currentTime > 1, null, { timeout: 15000 });
-  if (await page.locator(".watch video").evaluate((v) => v.muted)) failures.push(`${name} /revvedup/software: the video opened muted`);
-  await page.screenshot({ path: `shots/${name}-revvedup-software-video.png` });
-  await page.getByRole("button", { name: "Close the video" }).click();
-  await page.locator(".watch video").waitFor({ state: "detached", timeout: 3000 }).catch(() => failures.push(`${name} /revvedup/software: closing did not stop the video`));
+  for (const [path, shot] of [["/revvedup/services/technology-systems", "-revvedup-technology"], ["/revvedup/software", "-revvedup-software"]]) {
+    await page.goto(`${base}${path}`);
+    await page.waitForSelector('.film video[data-live][src*="/software-"]', { timeout: 15000 });
+    await wider(path);
+    await page.screenshot({ path: `shots/${name}${shot}.png` });
+    await page.getByRole("button", { name: /Watch the video/ }).click();
+    await page.waitForFunction(() => document.querySelector(".watch video")?.currentTime > 1, null, { timeout: 15000 });
+    if (await page.locator(".watch video").evaluate((v) => v.muted)) failures.push(`${name} ${path}: the video opened muted`);
+    await page.screenshot({ path: `shots/${name}${shot}-video.png` });
+    await page.getByRole("button", { name: "Close the video" }).click();
+    await page.locator(".watch video").waitFor({ state: "detached", timeout: 3000 }).catch(() => failures.push(`${name} ${path}: closing did not stop the video`));
+  }
   if ((await page.locator(".demo video").evaluate((v) => getComputedStyle(v).opacity)) !== "1") failures.push(`${name} /revvedup/software: the Revv Stay demo is not showing`);
   // Service area: no film, the counties light up in turn, and touching one takes over.
   await page.locator("footer .fmap").click();

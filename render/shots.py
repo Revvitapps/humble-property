@@ -1,5 +1,5 @@
 """Seven shots of one property. Six of them, over one day, are joined into the home
-page film; six also run on their own, slower, behind the service pages.
+page film; five also run on their own, slower, behind the service pages.
 Where the camera travels, the light, and where the key pictures sit."""
 from rooms import Z
 
@@ -9,7 +9,7 @@ MELT = 1.25    # how long two shots overlap, both still moving
 ALONE = 10.0   # a scene for the Services page or a single service: the same path at a calmer pace, melting back into its own start
 
 FILM = ["overview", "pool", "association", "business", "remote", "interim"]  # home page, in order
-SERVICES = ["overview", "association", "remote", "interim", "business", "pool", "technology"]
+SERVICES = ["overview", "association", "remote", "interim", "business", "pool"]  # the technology page plays April's own video instead
 
 # eye and aim give two places on a straight path, 0 and 1. The camera runs along
 # it at a steady speed from the first to the last value in `at`, which are also

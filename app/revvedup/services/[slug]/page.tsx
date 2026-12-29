@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { ServiceDetails, ServiceHeroCopy } from "@/components/service-parts";
 import { Film } from "@/components/signature/film";
 import { Still } from "@/components/signature/poster";
+import { WatchVideo } from "@/components/watch-video";
+import { cloudWorkforce as tcw } from "@/data/cloud-workforce";
 import { getService, services } from "@/data/services";
 
 /** Which scene of the film (render/shots.py) stands for each service. */
@@ -12,7 +14,7 @@ const scenes: Record<string, string> = {
   "interim-management": "interim",
   "business-operations": "business",
   "pool-property": "pool",
-  "technology-systems": "technology",
+  "technology-systems": "software", // cut from April's own video, which this page also plays in full
 };
 
 export const dynamicParams = false;
@@ -32,12 +34,14 @@ export default async function RevvedUpServicePage({ params }: PageProps<"/revved
   const service = getService(slug);
   if (!service) notFound();
   const scene = scenes[service.slug];
+  const herVideo = scene === "software";
   return (
     <>
-      <div className="film-hero film-service on-dark">
+      <div className={`film-hero film-service on-dark${herVideo ? " film-software" : ""}`}>
         <Film key={scene} name={scene} still={<Still name={scene} />} />
         <section className="wrap service-copy">
-          <ServiceHeroCopy service={service} />
+          <ServiceHeroCopy service={service} action={herVideo ? <WatchVideo title="The Cloud Workforce" {...tcw.video} /> : null} />
+          {herVideo && !tcw.confirmedByClient ? <p><span className="placeholder">[TO CONFIRM: April to approve this video before launch]</span></p> : null}
         </section>
       </div>
       <ServiceDetails service={service} />
