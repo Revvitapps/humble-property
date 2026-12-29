@@ -75,12 +75,47 @@ for (const [name, viewport] of Object.entries(viewports)) {
   await page.waitForTimeout(300);
   if (!(await at())[1]) failures.push(`${name} /revvedup: pause did not stop the film`);
   await page.getByRole("button", { name: /wear out the pool/i }).click();
-  const send = page.locator(".check-card").getByRole("link", { name: /Send this gap to April/ });
-  if (!(await send.getAttribute("href")).endsWith("service=pool-property")) failures.push(`${name} /revvedup: tick did not reach the consult link`);
   await page.waitForTimeout(600);
   await page.screenshot({ path: `shots/${name}-revvedup-end.png` });
   const wide = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   if (wide > 0) failures.push(`${name} /revvedup: horizontal overflow ${wide}px`);
+  // The property report: three taps, the report, the two email previews, then the form already filled in.
+  const wider = async (where) => { const by = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth); if (by > 0) failures.push(`${name} ${where}: horizontal overflow ${by}px`); };
+  await page.locator(".check-card").getByRole("link", { name: "Build my property report" }).click();
+  await page.waitForURL("**/revvedup/report?gaps=pool-property");
+  await page.getByRole("button", { name: "Condominium board" }).click();
+  await page.getByRole("button", { name: "Walton County" }).click();
+  await page.getByRole("button", { name: /pool chemistry/ }).click();
+  await wider("report steps");
+  await page.getByRole("button", { name: "Show my report" }).click();
+  await page.reload({ waitUntil: "networkidle" }); // the address holds the answers
+  await page.locator(".report-sheet").getByText("Who watches the pool chemistry?").waitFor();
+  await page.getByRole("button", { name: "Email my report" }).click();
+  if (!(await page.getByRole("alert").filter({ hasText: "working email" }).isVisible())) failures.push(`${name} report: empty email form was not caught`);
+  await page.getByLabel("Your name").fill("Screen Check");
+  await page.getByLabel("Email", { exact: true }).fill("screen@example.com");
+  await page.getByRole("button", { name: "Email my report" }).click();
+  await page.getByText("Preview only: nothing was sent.").waitFor();
+  await wider("report");
+  await page.screenshot({ path: `shots/${name}-revvedup-report.png`, fullPage: true });
+  await page.locator(".report-next").getByRole("link", { name: "Request a free consultation" }).click();
+  await page.waitForURL("**/consult?service=pool-property&who=Condominium+board&county=Walton+County");
+  if (!(await page.getByRole("radio", { name: "Condominium board" }).isChecked())) failures.push(`${name} consult: answers from the report did not arrive`);
+  // Every service page: its own scene playing, and the switch leads there and back.
+  await page.getByRole("link", { name: "Services", exact: true }).click();
+  await page.waitForURL("**/services");
+  await page.locator(".service-row").first().click();
+  await page.waitForURL("**/revvedup/services/community-association-consulting");
+  for (const [slug, scene] of [["community-association-consulting", "association"], ["remote-support", "remote"], ["interim-management", "interim"], ["business-operations", "business"], ["pool-property", "pool"], ["technology-systems", "technology"]]) {
+    await page.goto(`${base}/revvedup/services/${slug}`);
+    await page.waitForSelector(`.film video[data-live][src*="/${scene}-"]`, { timeout: 15000 });
+    await wider(slug);
+    await page.screenshot({ path: `shots/${name}-revvedup-${scene}.png` });
+  }
+  await page.getByRole("switch", { name: "RevvedUp" }).click();
+  await page.waitForURL(`${base}/services/technology-systems`);
+  await page.getByRole("switch", { name: "RevvedUp" }).click();
+  await page.waitForURL("**/revvedup/services/technology-systems");
   await page.getByRole("link", { name: "Team", exact: true }).click();
   await page.waitForURL("**/team");
   await page.getByRole("link", { name: "Home", exact: true }).click();

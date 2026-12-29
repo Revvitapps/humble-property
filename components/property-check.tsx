@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { Photo } from "./photo";
+import { RevvLink } from "@/components/revv-switch";
 import { business } from "@/data/business";
 import type { Service } from "@/data/services";
 import type { TeamMember } from "@/data/team";
@@ -13,14 +14,15 @@ import type { TeamMember } from "@/data/team";
  * consultation that arrives already filled in. Layout, sizes and timings come
  * from docs/design/DESIGN.md.
  */
-export function PropertyCheck({ services, lead }: { services: Service[]; lead: TeamMember }) {
+export function PropertyCheck({ services, lead, report }: { services: Service[]; lead: TeamMember; /** RevvedUp: the ticks lead to the property report first. */ report?: boolean }) {
   const [picked, setPicked] = useState<string[]>([]);
   const chosen = services.filter((s) => picked.includes(s.slug));
   const n = chosen.length;
   const toggle = (slug: string) =>
     setPicked((now) => (now.includes(slug) ? now.filter((x) => x !== slug) : [...now, slug]));
-  const href = n ? `/consult?service=${chosen.map((s) => s.slug).join(",")}` : "/consult";
-  const cta = n === 0 ? "Request a free consultation" : n === 1 ? `Send this gap to ${lead.name.split(" ")[0]}` : `Send these ${n} gaps to ${lead.name.split(" ")[0]}`;
+  const slugs = chosen.map((s) => s.slug).join(",");
+  const href = !n ? "/consult" : report ? `/revvedup/report?gaps=${slugs}` : `/consult?service=${slugs}`;
+  const cta = n && report ? "Build my property report" : n === 0 ? "Request a free consultation" : n === 1 ? `Send this gap to ${lead.name.split(" ")[0]}` : `Send these ${n} gaps to ${lead.name.split(" ")[0]}`;
 
   return (
     <section className="check wrap" id="property-check">
@@ -55,7 +57,7 @@ export function PropertyCheck({ services, lead }: { services: Service[]; lead: T
                   <li key={s.slug}>
                     <span className="num">{s.number}</span>
                     <div>
-                      <Link href={`/services/${s.slug}`}>{s.title}</Link>
+                      <RevvLink href={`/services/${s.slug}`}>{s.title}</RevvLink>
                       <p>{s.short}</p>
                     </div>
                   </li>
@@ -75,7 +77,7 @@ export function PropertyCheck({ services, lead }: { services: Service[]; lead: T
       {n > 0 && (
         <div className="check-dock on-dark">
           <strong>{n === 1 ? "1 gap we can close" : `${n} gaps we can close`}</strong>
-          <Link href={href} className="btn btn-sage">Send to {lead.name.split(" ")[0]} <ArrowRight size={16} aria-hidden="true" /></Link>
+          <Link href={href} className="btn btn-sage">{report ? "Build my report" : `Send to ${lead.name.split(" ")[0]}`} <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
       )}
     </section>

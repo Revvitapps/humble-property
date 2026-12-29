@@ -5,10 +5,11 @@ keys are the keys themselves, moved to where that surface would be seen from
 the new camera position and blended. Water ripples and palm fronds move on top.
 That gives the quality of the stills at a fraction of the rendering time.
 
-    python film.py [--out public/signature] [--join-only] [shot ...]
+    python film.py [--out public/signature] [--join-only | --services] [shot ...]
 
 Each shot is built on its own first, then all are joined into one loop: every
 shot melts into the next while both are still moving, and the last into the first.
+With --services each scene becomes a slower loop of its own for a service page.
 """
 import argparse
 import math
@@ -22,7 +23,7 @@ import OpenEXR
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from property import POOL
-from shots import FPS, MELT, SECONDS, SHOTS, camera_at, key_name
+from shots import ALONE, FILM, FPS, MELT, SECONDS, SERVICES, SHOTS, camera_at, key_name
 
 WORK = os.environ.get("FILM_WORK", "/tmp/film")
 
@@ -214,7 +215,7 @@ def read(name, w=1920, h=1080):
 def loop(crop=None):
     """Every frame of the finished film. It opens just after the first shot has
     fully arrived and ends on the frame before that, so it can repeat for ever."""
-    names = list(SHOTS)
+    names = FILM
     cut = (lambda name, f: f) if crop is None else crop
     tail = None
     for name in names + names[:1]:
@@ -246,33 +247,66 @@ def upright(name, f):
     return f[:, left:left + cw]
 
 
-def join(out):
-    """One wide file and one upright file for phones, each with its first frame as a still."""
-    for kind, crop, size, crf in (("wide", None, "1600:-2", 28), ("tall", upright, "720:-2", 29)):
-        run = None
-        for f in loop(crop):
-            if run is None:
-                cv2.imwrite(f"{out}/film-{kind}.jpg", f, [cv2.IMWRITE_JPEG_QUALITY, 88])
-                h, w = f.shape[:2]
-                run = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", *RAW, "-s", f"{w}x{h}", "-r", str(FPS), "-i", "-",
-                                        "-vf", f"scale={size}:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "slow", "-profile:v", "high",
-                                        "-crf", str(crf), "-g", "48", "-movflags", "+faststart", "-an", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", f"{out}/film-{kind}.mp4"], stdin=subprocess.PIPE)
-            run.stdin.write(np.ascontiguousarray(f).tobytes())
+KINDS = (("wide", None, "1600:-2", 28), ("tall", upright, "720:-2", 29))
+
+
+def encoder(path, w, h, size, crf):
+    return subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", *RAW, "-s", f"{w}x{h}", "-r", str(FPS), "-i", "-",
+                             "-vf", f"scale={size}:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "slow", "-profile:v", "high",
+                             "-crf", str(crf), "-g", "48", "-movflags", "+faststart", "-an", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", path], stdin=subprocess.PIPE)
+
+
+def save(name, out, kinds, film):
+    """Writes the frames, and the first one as a still, in each shape asked for."""
+    runs = {}
+    for f in film:
+        for kind, crop, size, crf in kinds:
+            g = np.ascontiguousarray(crop(f) if crop else f)
+            if kind not in runs:
+                cv2.imwrite(f"{out}/{name}-{kind}.jpg", g, [cv2.IMWRITE_JPEG_QUALITY, 88])
+                runs[kind] = encoder(f"{out}/{name}-{kind}.mp4", g.shape[1], g.shape[0], size, crf)
+            runs[kind].stdin.write(g.tobytes())
+    for kind, run in runs.items():
         run.stdin.close()
         if run.wait():
-            raise SystemExit("ffmpeg failed on the join")
-        print(kind, os.path.getsize(f"{out}/film-{kind}.mp4") // 1024, "KB", flush=True)
+            raise SystemExit(f"ffmpeg failed on {name}")
+        print(name, kind, os.path.getsize(f"{out}/{name}-{kind}.mp4") // 1024, "KB", flush=True)
+
+
+def join(out):
+    """The home page film: one wide file and one upright file for phones."""
+    for kind, crop, size, crf in KINDS:
+        save("film", out, ((kind, None, size, crf),), loop(crop))
+
+
+def alone(name):
+    """One scene as a loop of its own: its end melts into its start, both still moving."""
+    count, head, tail = round(ALONE * FPS), [], 0
+    for i, f in enumerate(frames(name, count)):
+        if i < OVERLAP:
+            head.append(f.copy())
+            continue
+        if i >= count - OVERLAP:
+            m = (tail + 1) / (OVERLAP + 1)
+            m = m * m * (3 - 2 * m)
+            f, tail = cv2.addWeighted(f, 1 - m, head[tail], m, 0), tail + 1
+        yield f
 
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser()
     a.add_argument("shots", nargs="*")
     a.add_argument("--join-only", action="store_true")
+    a.add_argument("--services", action="store_true", help="make the service page loops instead of the home film")
     a.add_argument("--no-join", action="store_true")
     a.add_argument("--out", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "../public/signature"))
     a = a.parse_args()
+    if a.services:
+        for name in a.shots or SERVICES:
+            save(name, a.out, [(k, c and (lambda f, n=name: upright(n, f)), z, q) for k, c, z, q in KINDS], alone(name))
+        raise SystemExit
     if not a.join_only:
-        for name in a.shots or SHOTS:
+        for name in a.shots or FILM:
             build(name)
     if not a.no_join:
         join(a.out)

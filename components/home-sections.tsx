@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, BadgeCheck } from "lucide-react";
 import { Photo } from "@/components/photo";
+import { RevvLink } from "@/components/revv-switch";
 import { business, stats } from "@/data/business";
 import { services } from "@/data/services";
 import { team } from "@/data/team";
@@ -70,12 +71,12 @@ export function HomeSections() {
         <ul className="service-list">
           {services.map((s) => (
             <li key={s.slug}>
-              <Link href={`/services/${s.slug}`} className="service-row">
+              <RevvLink href={`/services/${s.slug}`} className="service-row">
                 <span className="num">{s.number}</span>
                 <h3>{s.title}</h3>
                 <ArrowRight size={24} aria-hidden="true" />
                 <p>{s.short}</p>
-              </Link>
+              </RevvLink>
             </li>
           ))}
         </ul>

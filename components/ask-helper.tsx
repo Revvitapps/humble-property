@@ -1,11 +1,11 @@
 "use client";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { MessageCircle, Phone, X } from "lucide-react";
 import { business } from "@/data/business";
 import { services } from "@/data/services";
 import { upsertContact } from "@/lib/pipeline";
+import { RevvLink } from "./revv-switch";
 
 type Option = { label: string; next?: string; href?: string; tel?: boolean };
 type Node = { say: string[]; options: Option[] };
@@ -163,9 +163,9 @@ export function AskHelper() {
                       <Phone size={16} aria-hidden="true" /> {o.label}
                     </a>
                   ) : o.href ? (
-                    <Link key={o.label} href={o.href} className="chip" onClick={() => setOpen(false)}>
+                    <RevvLink key={o.label} href={o.href} className="chip" onClick={() => setOpen(false)}>
                       {o.label}
-                    </Link>
+                    </RevvLink>
                   ) : (
                     <button key={o.label} type="button" className="chip" onClick={() => say(o.next!, o.label)}>
                       {o.label}

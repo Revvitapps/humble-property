@@ -8,11 +8,11 @@ const SETTLE = 500; // ms between the still being painted and the film being ask
 const moving = () => !document.documentElement.dataset.lite && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
- * The film behind the RevvedUp home: one unbroken loop that plays by itself
+ * The film behind a RevvedUp page: one unbroken loop that plays by itself
  * and never rests. The still is in the page from the start and stays in its
  * place whenever the film cannot run (iPhone Low Power Mode, slow network).
  */
-export function Film({ still }: { still: ReactNode }) {
+export function Film({ still, name = "film" }: { still: ReactNode; name?: string }) {
   const box = useRef<HTMLDivElement>(null);
   const film = useRef<HTMLVideoElement>(null);
   const [shape, setShape] = useState<"wide" | "tall" | null>(null); // null until the page has loaded and may move
@@ -63,7 +63,7 @@ export function Film({ still }: { still: ReactNode }) {
       <div ref={box} className="film" aria-hidden="true">
         {still}
         {shape && (
-          <video ref={film} key={shape} src={`/signature/film-${shape}.mp4`} data-live={live || undefined} muted loop playsInline preload="auto" disablePictureInPicture tabIndex={-1} onPlaying={() => setLive(true)} />
+          <video ref={film} key={shape} src={`/signature/${name}-${shape}.mp4`} data-live={live || undefined} muted loop playsInline preload="auto" disablePictureInPicture tabIndex={-1} onPlaying={() => setLive(true)} />
         )}
         <div className="film-shade" />
       </div>

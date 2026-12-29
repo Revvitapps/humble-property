@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { business } from "@/data/business";
 import { FooterMap } from "./footer-map";
+import { RevvLink } from "@/components/revv-switch";
 import { services } from "@/data/services";
 
 export function Footer() {
@@ -21,7 +22,7 @@ export function Footer() {
           <h2>Services</h2>
           <ul>
             {services.map((s) => (
-              <li key={s.slug}><Link href={`/services/${s.slug}`}>{s.title}</Link></li>
+              <li key={s.slug}><RevvLink href={`/services/${s.slug}`}>{s.title}</RevvLink></li>
             ))}
           </ul>
         </nav>

@@ -16,6 +16,7 @@ python3 -m venv /tmp/blender && /tmp/blender/bin/pip install bpy==5.2.6 numpy Op
 /tmp/blender/bin/python render/render.py --width 800 --samples 10 --keys 1   # quick look, about 20 s a scene
 /tmp/blender/bin/python render/render.py                                     # full quality, about 2.5 hours on 4 cores
 /tmp/blender/bin/python render/film.py                                       # all scenes, then the join; needs ffmpeg
+/tmp/blender/bin/python render/film.py --services                            # the six service page loops, 8.75 s each
 /tmp/blender/bin/python render/film.py --join-only                           # join again after changing order or timing of the melt
 ```
 

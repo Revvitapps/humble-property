@@ -16,7 +16,7 @@ export function TabBar() {
   const pathname = usePathname();
   const home = useHomeHref();
   const [more, setMore] = useState(false);
-  const isActive = (href: string) => (href === home ? pathname === home : pathname.startsWith(href));
+  const isActive = (href: string) => (href === home ? pathname === home : pathname.replace(/^\/revvedup(?=\/services)/, "").startsWith(href));
 
   useEffect(() => {
     if (!more) return;

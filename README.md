@@ -2,7 +2,7 @@
 
 A working prototype of the new website for Humble Property Integrity Group, a Northwest Florida HOA, condominium and business operations consultancy founded by LCAM April Knight. It keeps their brand, words, team and photos from the current Wix site and rebuilds them as an installable Next.js PWA whose job is one thing: turn a board member's problem into a free consultation request. Built by Revvit with the `/revvit-pwa` workflow.
 
-**Build tier:** Standard at `/`, plus a RevvUp version at `/revvedup`, one tap apart with the "RevvedUp" switch. RevvUp extras: a rendered film as the hero, and a short cross-fade between pages. See "RevvedUp" below.
+**Build tier:** Standard at `/`, plus a RevvUp version at `/revvedup`, one tap apart with the "RevvedUp" switch. RevvUp extras: a rendered film as the hero, a scene of its own on each of the six service pages, a personalized property report with its emails, and a short cross-fade between pages. See "RevvedUp" below.
 
 ## Run it
 
@@ -60,7 +60,9 @@ Revvit volt `#C6F94D` appears only in the footer credit.
 | Route | What it does |
 | --- | --- |
 | `/` | The property check: "Is your property working as hard as you are?", six gaps to tick, and a card that names the matching services and sends them to the free consultation. Then a research band on Florida law (marked to confirm), their four stats, the founder and the six services. |
-| `/revvedup` | The RevvedUp home: the same page as `/`, with one continuous film of a property behind the opening and the property check |
+| `/revvedup` | The RevvedUp home: the same page as `/`, with one continuous film of a property behind the opening and the property check, which ends in the report |
+| `/revvedup/services/[slug]` | The same service page over its own moving scene. Links and the switch lead here while RevvedUp is on |
+| `/revvedup/report` | The property report: who, where and which questions have no clear answer, then the report, the email form and the pre-filled consultation |
 | `/consult` | Centre tab. Four steps: who you are, what you need, county and size, contact (the same fields as their Wix form). Saved on the device, sent through the lead pipeline, works offline |
 | `/services`, `/services/[slug]` | Six services with their own descriptions, how it starts, who you'd work with |
 | `/team` | The six-person team from their hidden `/blank` page, April first |
@@ -74,10 +76,13 @@ Revvit volt `#C6F94D` appears only in the footer credit.
 
 - **Tier and why:** motion tier 2, footage made ahead of time. The page is the standard home, same opening, words and property check, over one continuous film of a property.
 - **Source:** the property is modelled in code and ray-traced in Blender (`render/`, see its README): six scenes across one day, joined into a 31.5 second loop with no cut and no rest. No photo, scan, stock or real building. It is an illustration awaiting April's approval (audit question 10). The on-screen label saying so was removed on 2026-12-29 at Matthew's request.
+- **Service pages:** each has one scene as its own 8.75 second loop, at a calmer pace than the home film (`python render/film.py --services`). Same loading rules as the home film.
+- **Property report:** built only from the visitor's taps and what the site already says. The questions are from the home intro and the Florida notes keep their TO CONFIRM tag. Answers live in the address, names and emails do not. The lead also goes through the normal pipeline.
+- **Report emails are off.** `/api/report` sends to the visitor and April's team only when `RESEND_API_KEY`, `REPORT_FROM` and `REPORT_TO` are all set; until then the page shows both emails as a preview. Before turning it on: April's approval of the wording and her receiving address, a sender domain verified in Resend, and a shared rate limit (the built-in one is per server instance).
 - **Why not live 3D:** a phone cannot draw light, glass and water at this quality in real time. Played as video it costs the phone no 3D work, and the page ships no 3D library.
 - **Weight on a phone (390x844, 3x):** page 363 KB, against 317 KB for the standard home. The film is one 2.9 MB file (6.8 MB on desktop), asked for only once the page has loaded and its still is painted.
 - **Fallbacks:** the film's first frame stands in under reduced motion, Save-Data, no JavaScript, or when video cannot play (iPhone Low Power Mode). Offline works once the page has been opened; the film is never kept on the device.
-- **Lighthouse mobile, 2026-12-28, same machine:** performance 90 to 96 across four runs, largest paint 1.8 to 2.7 s, no layout shift; the standard home scores 95 to 96 with 0.9 s. Accessibility reads 100, or 96 when the run catches an opening question part-way through its fade; `check:a11y` finds no violations. **Not yet tried on a real iPhone.**
+- **Lighthouse mobile, 2026-12-28, same machine:** performance 90 to 96 across four runs, largest paint 1.8 to 2.7 s, no layout shift; the standard home scores 95 to 96 with 0.9 s. Accessibility reads 100, or 96 when the run catches an opening question part-way through its fade; `check:a11y` finds no violations. On 2026-12-29 the RevvedUp service pages and the report scored 98 to 100 with accessibility 100; a service scene is 0.3 to 0.9 MB on a phone, 0.8 to 2 MB on desktop. **Not yet tried on a real iPhone.**
 
 ## Real vs. stubbed
 

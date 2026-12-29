@@ -11,7 +11,7 @@ const axeSource = readFileSync("node_modules/axe-core/axe.min.js", "utf8");
 
 const port = process.env.CHECK_PORT ?? "3996";
 const base = `http://127.0.0.1:${port}`;
-const paths = ["/", "/revvedup", "/services", "/services/interim-management", "/consult", "/software", "/team", "/contact", "/service-area", "/audit", "/privacy", "/accessibility"];
+const paths = ["/", "/revvedup", "/revvedup/report", "/revvedup/services/pool-property", "/services", "/services/interim-management", "/consult", "/software", "/team", "/contact", "/service-area", "/audit", "/privacy", "/accessibility"];
 
 // Needs a browser to measure: checked manually against the design tokens.
 const layoutRules = { "color-contrast": { enabled: false }, "target-size": { enabled: false } };

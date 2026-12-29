@@ -4,7 +4,7 @@
  * a request made offline is never lost, then posted to /api/pipeline, which
  * forwards it to PIPELINE_WEBHOOK_URL when that is set.
  */
-export type LeadSource = "consult" | "contact" | "ask";
+export type LeadSource = "consult" | "contact" | "ask" | "report";
 
 export type Contact = {
   id: string;

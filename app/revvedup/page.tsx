@@ -20,7 +20,7 @@ export default function RevvedUpHome() {
       <HomeIntro />
       <div className="film-hero on-dark">
         <Film still={<Still />} />
-        <PropertyCheck services={services} lead={team[0]} />
+        <PropertyCheck services={services} lead={team[0]} report />
       </div>
       <HomeSections />
     </>

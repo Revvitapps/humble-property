@@ -18,15 +18,28 @@ const subscribe = (listener: () => void) => {
   return () => { window.removeEventListener(CHANGED, listener); window.removeEventListener("storage", listener); };
 };
 
-/** Home is the standard page, or the RevvedUp one while the switch is on. */
-export function useHomeHref() {
+const isRevved = (pathname: string) => pathname === REVVED_HOME || pathname.startsWith(`${REVVED_HOME}/`);
+/** The RevvedUp page that stands in for a standard one, where there is one. */
+const revved = (href: string) => (href === "/" ? REVVED_HOME : href.startsWith("/services/") ? REVVED_HOME + href : href);
+/** And back. The property report only exists in the RevvedUp version. */
+const standard = (pathname: string) => (pathname.startsWith(`${REVVED_HOME}/services/`) ? pathname.slice(REVVED_HOME.length) : "/");
+
+export function useRevved() {
   const pathname = usePathname();
   const saved = useSyncExternalStore(subscribe, read, () => false);
-  return saved || pathname === REVVED_HOME ? REVVED_HOME : "/";
+  return saved || isRevved(pathname);
+}
+
+/** Home is the standard page, or the RevvedUp one while the switch is on. */
+export const useHomeHref = () => (useRevved() ? REVVED_HOME : "/");
+
+/** A link to a page that has a RevvedUp version: goes to that one while the switch is on. */
+export function RevvLink({ href, ...props }: Omit<ComponentProps<typeof Link>, "href"> & { href: string }) {
+  return <Link href={useRevved() ? revved(href) : href} {...props} />;
 }
 
 export function HomeLink(props: Omit<ComponentProps<typeof Link>, "href">) {
-  return <Link href={useHomeHref()} {...props} />;
+  return <RevvLink href="/" {...props} />;
 }
 
 /**
@@ -38,20 +51,20 @@ export function HomeLink(props: Omit<ComponentProps<typeof Link>, "href">) {
 export function RevvSwitch() {
   const pathname = usePathname();
   const router = useRouter();
-  const on = useHomeHref() === REVVED_HOME;
+  const on = useRevved();
+  const other = on ? (isRevved(pathname) ? standard(pathname) : null) : pathname.startsWith("/services/") ? revved(pathname) : REVVED_HOME;
 
-  useEffect(() => { if (pathname === REVVED_HOME) write(true); }, [pathname]); // opened from a shared link
+  useEffect(() => { if (isRevved(pathname)) write(true); }, [pathname]); // opened from a shared link
 
   if (pathname === "/consult") return null;
   const flip = () => {
     write(!on);
-    if (!on) router.push(REVVED_HOME);
-    else if (pathname === REVVED_HOME) router.push("/");
+    if (other) router.push(other);
   };
   return (
     <aside aria-label="Prototype version">
       <button type="button" role="switch" aria-checked={on} className="revv-switch" onClick={flip}
-        onPointerEnter={() => router.prefetch(on ? "/" : REVVED_HOME)}>
+        onPointerEnter={() => { if (other) router.prefetch(other); }}>
         <span className="revv-track" aria-hidden="true"><span /></span>
         RevvedUp
       </button>

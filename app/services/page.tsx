@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PageIntro } from "@/components/page-intro";
+import { RevvLink } from "@/components/revv-switch";
 import { business } from "@/data/business";
 import { services } from "@/data/services";
 
@@ -19,12 +20,12 @@ export default function ServicesPage() {
         <ul className="service-list">
           {services.map((s) => (
             <li key={s.slug}>
-              <Link href={`/services/${s.slug}`} className="service-row">
+              <RevvLink href={`/services/${s.slug}`} className="service-row">
                 <span className="num">{s.number}</span>
                 <h2 style={{ fontSize: "clamp(22px, 3.2vw, 38px)" }}>{s.title}</h2>
                 <ArrowRight size={24} aria-hidden="true" />
                 <p>{s.short}</p>
-              </Link>
+              </RevvLink>
             </li>
           ))}
         </ul>

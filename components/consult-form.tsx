@@ -3,11 +3,11 @@ import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowLeft, ArrowRight, Check, Phone, Send } from "lucide-react";
 import { business } from "@/data/business";
+import { orgTypes, places } from "@/data/report";
 import { services } from "@/data/services";
 import { readRequests, upsertContact, type Contact } from "@/lib/pipeline";
 import { Fact } from "./placeholder";
 
-const orgTypes = ["HOA board", "Condominium board", "Property manager or professional", "Business owner", "Something else"];
 const urgencies = ["This week", "This month", "Just exploring"];
 const steps = ["Who you are", "What you need", "Where", "How to reach you"];
 
@@ -18,16 +18,19 @@ const steps = ["Who you are", "What you need", "Where", "How to reach you"];
 export function ConsultForm() {
   // ?service=<slug> pre-ticks a service. Read on the client so the form itself is prerendered.
   const search = useSyncExternalStore(() => () => {}, () => window.location.search, () => "");
-  const preset = new URLSearchParams(search).get("service");
+  const query = new URLSearchParams(search);
+  const preset = query.get("service");
   const [step, setStep] = useState(0);
-  const [orgType, setOrgType] = useState("");
+  const [toldOrg, setOrgType] = useState<string | null>(null);
+  const orgType = toldOrg ?? orgTypes.find((x) => x === query.get("who")) ?? ""; // from the property report
   const [chosen, setChosen] = useState<string[] | null>(null);
   // The home property check sends several slugs, comma-separated.
   const presets = (preset ?? "").split(",").filter((slug) => services.some((s) => s.slug === slug));
   const picked = chosen ?? presets;
   const setPicked = (fn: (p: string[]) => string[]) => setChosen(fn(picked));
   const [urgency, setUrgency] = useState("");
-  const [county, setCounty] = useState("");
+  const [toldCounty, setCounty] = useState<string | null>(null);
+  const county = toldCounty ?? places.find((x) => x === query.get("county")) ?? "";
   const [size, setSize] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
