@@ -8,3 +8,4 @@ out/
 next-env.d.ts
 .cache/
 shots/
+__pycache__/

@@ -36,3 +36,12 @@ Matthew's standing rules: everything stretches the full screen, and sections rev
 Matthew asked for the questions to become an intro that fills the hero. The first screen is now navy and holds only the headline, a count that climbs to 25 and the questions popping in one on top of another (130 ms apart, pills in navy-ink, sage and paper, the last one in glow). The closing line and the call to action arrive when the pile is complete. The property check sits below and is revealed by scrolling. On phones the pile is a deck, 7 px per card, so the whole intro fits one screen.
 
 Later the same day Matthew asked for the questions to stack more and then clear away to what is underneath. The intro is now a fixed layer over the hero: pills overlap by 9 to 16 px and tilt up to 5 degrees, and on the first scroll each one flies off its own way (800 ms, 12 ms apart) while the layer fades out to the property check. Once per session.
+
+## RevvedUp version (2026-12-28)
+
+The standard home, same words and same property check, over one continuous film of a Gulf-coast property. Six scenes across one day: the tower, the pool, the board room, a rental home, its terrace at sunset, the lobby front after dark, and round again.
+
+- One idea: a well-kept building, and nobody in the picture minding it.
+- Look: architectural render. White stucco, timber soffits, clear balustrades, warm rooms. Navy and sage appear only in small things: towels, a cushion, binders.
+- Camera: always travelling forward at a steady speed, never settling. Scenes melt into each other over 1.25 s while both move. No cuts, zooms or spins.
+- The words never change with the film. They sit left on desktop and under the picture on phones, over a navy-ink shade; the gaps and card are dark glass.
