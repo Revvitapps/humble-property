@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { RevvLink } from "@/components/revv-switch";
 import { serviceMap } from "@/data/service-map";
 
 /** Where each county's name sits in the Gulf, outside the land, with a leader to its dot. */
@@ -15,7 +15,7 @@ const labels: Record<string, { dot: [number, number]; at: [number, number] }> = 
 export function FooterMap() {
   const names = serviceMap.counties.map((c) => c.name);
   return (
-    <Link href="/service-area" className="fmap" aria-label={`Service area map: ${names.join(", ")} counties`}>
+    <RevvLink href="/service-area" className="fmap" aria-label={`Service area map: ${names.join(", ")} counties`}>
       <svg viewBox={`0 0 ${serviceMap.width} ${serviceMap.height + 10}`} aria-hidden="true">
         <g className="fmap-context">{serviceMap.context.map((d, i) => <path key={i} d={d} />)}</g>
         <g className="fmap-land">{serviceMap.counties.map((c) => <path key={c.name} d={c.d} />)}</g>
@@ -25,6 +25,6 @@ export function FooterMap() {
         <g className="fmap-dots">{names.map((n) => <circle key={n} cx={labels[n].dot[0]} cy={labels[n].dot[1]} r={9} />)}</g>
         <g className="fmap-names">{names.map((n) => <text key={n} x={labels[n].at[0]} y={labels[n].at[1]}>{n}</text>)}</g>
       </svg>
-    </Link>
+    </RevvLink>
   );
 }

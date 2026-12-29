@@ -408,6 +408,28 @@ p { margin: 0; }
 }
 @keyframes smap-draw { from { stroke-dashoffset: 1; fill: transparent; } 60% { fill: transparent; } to { stroke-dashoffset: 0; } }
 @keyframes smap-fade { from { opacity: 0; } }
+/* RevvedUp: once drawn, the counties light up one by one, west to east, and stay lit. */
+.smap[data-tour] .smap-counties path[data-on="false"] { fill: rgba(208, 227, 154, 0.36); }
+@media (prefers-reduced-motion: no-preference) {
+  .smap[data-tour="on"][data-seen="false"] .smap-counties path { fill: transparent; }
+  .smap[data-tour="on"][data-seen="true"] .smap-counties path { --turn: calc(2000ms + var(--i) * 750ms); animation: smap-light 1200ms ease-in-out var(--turn) backwards, smap-draw 1100ms cubic-bezier(.2, .8, .2, 1) calc(var(--i) * 160ms) backwards; }
+  .smap[data-tour="on"][data-seen="true"] .smap-labels text { --turn: calc(2000ms + var(--i) * 750ms); animation: smap-name 1200ms ease-in-out var(--turn), smap-fade 600ms ease calc(700ms + var(--i) * 160ms) backwards; }
+  .smap[data-tour="on"][data-seen="true"] .smap-chips li { --turn: calc(2000ms + var(--i) * 750ms); }
+  .smap[data-tour="on"][data-seen="true"] .smap-chips button { animation: smap-chip 1200ms ease-in-out var(--turn); }
+}
+/* On a desktop the whole map is the first screen, with the words out on the Gulf, so no county lights up below the fold. */
+@media (min-width: 900px) {
+  .area-tour { position: relative; --map-h: min(100svh - 62px - var(--tab-h-desk) - 8px, 64.2vw); }
+  .area-tour .page-intro { position: absolute; z-index: 1; left: 0; top: calc(var(--map-h) * 0.56); padding-block: 0; background: none; text-align: left; pointer-events: none; width: auto; }
+  .area-tour .page-intro :is(h1, p) { margin-inline: 0; }
+  .area-tour .page-intro h1 { font-size: clamp(34px, min(4.2vw, 7svh), 92px); max-width: 13ch; }
+  .area-tour .page-intro p.lead { font-size: clamp(16px, 1.25vw, 24px); max-width: 38ch; }
+  .area-tour .smap svg { height: var(--map-h); max-height: none; }
+  .area-tour .smap-gulf { transform: translate(190px, 125px); }
+}
+@keyframes smap-light { from { fill: rgba(208, 227, 154, 0.1); } 35%, 60% { fill: var(--sage); filter: drop-shadow(0 0 22px rgba(233, 255, 174, 0.6)); } }
+@keyframes smap-name { 16% { fill: var(--white); stroke: var(--navy-ink); } 24%, 72% { fill: var(--navy); stroke: transparent; } 80% { fill: var(--white); stroke: var(--navy-ink); } }
+@keyframes smap-chip { 35%, 60% { background: var(--sage); color: var(--navy); border-color: var(--sage); } }
 
 /* Small footer map (components/footer-map.tsx) */
 .fmap { display: block; max-width: 340px; margin-top: 6px; border-radius: 12px; }
@@ -568,6 +590,19 @@ html .film-service .film-shade { background: linear-gradient(0deg, var(--navy-in
 @media (min-width: 900px) {
   .film-service .service-copy { min-height: 100svh; justify-content: center; padding-block: 96px calc(var(--tab-h-desk) + 72px); }
   html .film-service .film-shade { background: linear-gradient(90deg, rgba(12, 39, 53, 0.93) 0%, rgba(12, 39, 53, 0.84) 28%, rgba(12, 39, 53, 0.62) 44%, rgba(12, 39, 53, 0.1) 68%, transparent 78%), linear-gradient(0deg, rgba(12, 39, 53, 0.5) 0%, transparent 22%); }
+}
+
+/* RevvedUp Services page: a shallow film, so the list of services stays in view. */
+.film-shallow + .section { padding-top: clamp(16px, 2vw, 32px); }
+.film-shallow .service-copy { min-height: 0; gap: 14px; padding-block: calc(170px + env(safe-area-inset-top)) 28px; }
+.film-shallow .film { height: round(down, 100%, 2px); } /* whole pixels, so the video never paints larger than the still */
+.film-shallow h1 { font-size: clamp(34px, 4.4vw, 88px); }
+.film-shallow .tagline { font-size: clamp(16px, 1.25vw, 24px); max-width: 46ch; }
+@media (min-width: 900px) {
+  .film-shallow .service-copy { min-height: clamp(360px, 48svh, 760px); padding-block: 92px 32px; }
+  .film-shallow h1 { max-width: 19ch !important; }
+  .film-shallow .film :is(img, video) { object-position: 50% 42%; }
+  html .film-shallow .film-shade { background: linear-gradient(90deg, rgba(12, 39, 53, 0.93) 0%, rgba(12, 39, 53, 0.86) 34%, rgba(12, 39, 53, 0.68) 50%, rgba(12, 39, 53, 0.12) 72%, transparent 82%); }
 }
 
 /* The property report (components/property-report.tsx). */

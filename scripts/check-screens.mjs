@@ -103,7 +103,12 @@ for (const [name, viewport] of Object.entries(viewports)) {
   if (!(await page.getByRole("radio", { name: "Condominium board" }).isChecked())) failures.push(`${name} consult: answers from the report did not arrive`);
   // Every service page: its own scene playing, and the switch leads there and back.
   await page.getByRole("link", { name: "Services", exact: true }).click();
-  await page.waitForURL("**/services");
+  await page.waitForURL(`${base}/revvedup/services`);
+  await page.waitForSelector('.film video[data-live][src*="/overview-"]', { timeout: 15000 });
+  await page.waitForTimeout(700);
+  if ((await page.locator(".service-row").first().boundingBox()).y > page.viewportSize().height * 0.85) failures.push(`${name} /revvedup/services: the list starts too far down`);
+  await wider("services");
+  await page.screenshot({ path: `shots/${name}-revvedup-services.png` });
   await page.locator(".service-row").first().click();
   await page.waitForURL("**/revvedup/services/community-association-consulting");
   for (const [slug, scene] of [["community-association-consulting", "association"], ["remote-support", "remote"], ["interim-management", "interim"], ["business-operations", "business"], ["pool-property", "pool"], ["technology-systems", "technology"]]) {
@@ -116,6 +121,18 @@ for (const [name, viewport] of Object.entries(viewports)) {
   await page.waitForURL(`${base}/services/technology-systems`);
   await page.getByRole("switch", { name: "RevvedUp" }).click();
   await page.waitForURL("**/revvedup/services/technology-systems");
+  // Service area: no film, the counties light up in turn, and touching one takes over.
+  await page.locator("footer .fmap").click();
+  await page.waitForURL("**/revvedup/service-area");
+  await page.waitForSelector('.smap[data-seen="true"]');
+  const county = (n) => page.locator(".smap-counties path").nth(n).evaluate((el) => getComputedStyle(el).fill);
+  await page.waitForFunction(() => getComputedStyle(document.querySelectorAll(".smap-counties path")[3]).fill === "rgb(208, 227, 154)", null, { timeout: 9000 });
+  if ((await county(0)) === (await county(3))) failures.push(`${name} /revvedup/service-area: the counties are not lit one at a time`);
+  await wider("service-area");
+  await page.screenshot({ path: `shots/${name}-revvedup-area.png` });
+  await page.getByRole("button", { name: "Bay County" }).click();
+  if ((await page.locator(".smap").getAttribute("data-tour")) !== "done") failures.push(`${name} /revvedup/service-area: choosing a county did not end the tour`);
+  if (await page.locator(".film").count()) failures.push(`${name} /revvedup/service-area: should carry no film`);
   await page.getByRole("link", { name: "Team", exact: true }).click();
   await page.waitForURL("**/team");
   await page.getByRole("link", { name: "Home", exact: true }).click();

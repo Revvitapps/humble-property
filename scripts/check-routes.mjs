@@ -38,6 +38,7 @@ try {
   await page("/consult", ["Who are you?"]);
   await page("/software", ["One place to run the rentals.", "revv-stay-today", "revv-stay-demo.mp4", "Ask for a walkthrough", "TO CONFIRM"]);
   assert.equal((await fetch(base + "/video/revv-stay-demo.mp4")).headers.get("content-type"), "video/mp4", "demo video is served");
+  for (const p of ["/services", "/service-area"]) assert.ok(!(await page(p)).includes("/signature/"), `the standard ${p} never asks for the RevvedUp film`);
   await page("/service-area", ["Map of Northwest Florida showing the six counties served", "Gulf of Mexico", "Escambia"]);
   await page("/team", ["April Knight", "Phillip Tracy", "Hailey McCullough"]);
   await page("/audit", ["Today vs. the new site", "Try it"]);
@@ -64,6 +65,9 @@ try {
 
   // The property report emails: previews only until all three settings are present, and nothing typed gets in as markup.
   await page("/revvedup/report", ["Your property report", "noindex"]);
+  await page("/revvedup/services", ["Practical help, for boards and businesses", "overview-tall.jpg", "noindex"]);
+  const area = await page("/revvedup/service-area", ["Map of Northwest Florida showing the six counties served", "data-tour", "noindex"]);
+  assert.ok(!String(area).includes("/signature/"), "no film on the service area page");
   const report = (body) => fetch(base + "/api/report", { method: "POST", body: JSON.stringify(body) });
   const answers = { gaps: ["pool-property", "nope"], who: "Condominium board", place: "Bay County", open: ["Who watches the pool chemistry?", "<b>made up</b>"], name: "<i>Route</i> Check", property: "", email: "route@example.com" };
   const said = await (await report(answers)).json();

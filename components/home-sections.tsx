@@ -92,7 +92,7 @@ export function HomeSections() {
         </p>
         <div className="hero-actions" style={{ marginTop: 26 }}>
           <Link href="/consult" className="btn btn-sage">Request a free consultation <ArrowRight size={18} aria-hidden="true" /></Link>
-          <Link href="/service-area" className="btn btn-ghost">See the service area</Link>
+          <RevvLink href="/service-area" className="btn btn-ghost">See the service area</RevvLink>
         </div>
       </section>
     </>

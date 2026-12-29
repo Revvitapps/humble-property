@@ -20,9 +20,9 @@ const subscribe = (listener: () => void) => {
 
 const isRevved = (pathname: string) => pathname === REVVED_HOME || pathname.startsWith(`${REVVED_HOME}/`);
 /** The RevvedUp page that stands in for a standard one, where there is one. */
-const revved = (href: string) => (href === "/" ? REVVED_HOME : href.startsWith("/services/") ? REVVED_HOME + href : href);
+const revved = (href: string) => (href === "/" ? REVVED_HOME : /^\/(services|service-area)(\/|$)/.test(href) ? REVVED_HOME + href : href);
 /** And back. The property report only exists in the RevvedUp version. */
-const standard = (pathname: string) => (pathname.startsWith(`${REVVED_HOME}/services/`) ? pathname.slice(REVVED_HOME.length) : "/");
+const standard = (pathname: string) => (pathname.startsWith(`${REVVED_HOME}/service`) ? pathname.slice(REVVED_HOME.length) : "/");
 
 export function useRevved() {
   const pathname = usePathname();
@@ -52,7 +52,8 @@ export function RevvSwitch() {
   const pathname = usePathname();
   const router = useRouter();
   const on = useRevved();
-  const other = on ? (isRevved(pathname) ? standard(pathname) : null) : pathname.startsWith("/services/") ? revved(pathname) : REVVED_HOME;
+  const twin = revved(pathname);
+  const other = on ? (isRevved(pathname) ? standard(pathname) : null) : twin === pathname ? REVVED_HOME : twin;
 
   useEffect(() => { if (isRevved(pathname)) write(true); }, [pathname]); // opened from a shared link
 

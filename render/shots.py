@@ -6,10 +6,10 @@ from rooms import Z
 FPS = 24
 SECONDS = 6.5  # each shot, dissolves included
 MELT = 1.25    # how long two shots overlap, both still moving
-ALONE = 10.0   # a service page scene: the same path at a calmer pace, melting back into its own start
+ALONE = 10.0   # a scene for the Services page or a single service: the same path at a calmer pace, melting back into its own start
 
 FILM = ["overview", "pool", "association", "business", "remote", "interim"]  # home page, in order
-SERVICES = ["association", "remote", "interim", "business", "pool", "technology"]
+SERVICES = ["overview", "association", "remote", "interim", "business", "pool", "technology"]
 
 # eye and aim give two places on a straight path, 0 and 1. The camera runs along
 # it at a steady speed from the first to the last value in `at`, which are also
