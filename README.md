@@ -63,6 +63,7 @@ Revvit volt `#C6F94D` appears only in the footer credit.
 | `/revvedup` | The RevvedUp home: the same page as `/`, with one continuous film of a property behind the opening and the property check, which ends in the report |
 | `/revvedup/services` | The Services list under a shallow film, so the services stay in view |
 | `/revvedup/service-area` | The county map, the six counties lighting up one by one, once. No film here: an invented building could pass for a local one |
+| `/revvedup/software` | April's Cloud Workforce video (sound, captions, transcript) and its modules, then Revv Stay |
 | `/revvedup/services/[slug]` | The same service page over its own moving scene. Links and the switch lead here while RevvedUp is on |
 | `/revvedup/report` | The property report: who, where and which questions have no clear answer, then the report, the email form and the pre-filled consultation |
 | `/consult` | Centre tab. Four steps: who you are, what you need, county and size, contact (the same fields as their Wix form). Saved on the device, sent through the lead pipeline, works offline |

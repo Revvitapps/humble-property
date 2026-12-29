@@ -367,12 +367,12 @@ p { margin: 0; }
 /* Software funnel page (/software) */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .film-band { background: var(--navy); padding-bottom: clamp(36px, 6vw, 80px); }
-.film { margin-inline: auto; }
-.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: var(--radius); background: var(--navy-ink, #0C2735); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35); }
-.film figcaption { margin-top: 14px; color: var(--white); font-size: 15px; }
-.film summary { cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 3px; }
-.film ol { margin-top: 8px; padding-left: 22px; display: grid; gap: 6px; max-width: 70ch; }
-.film-note { margin: 14px auto 0; }
+.demo { margin-inline: auto; }
+.demo video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: var(--radius); background: var(--navy-ink, #0C2735); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35); }
+.demo figcaption { margin-top: 14px; color: var(--white); font-size: 15px; }
+.demo summary { cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 3px; }
+.demo ol { margin-top: 8px; padding-left: 22px; display: grid; gap: 6px; max-width: 70ch; }
+.demo-note { margin: 14px auto 0; }
 .funnel-h { font-size: clamp(30px, 4.6vw, 56px); margin: 12px 0 28px; max-width: 20ch; }
 .modules, .funnel-steps { list-style: none; padding: 0; display: grid; gap: 16px; }
 @media (min-width: 700px) { .modules { grid-template-columns: repeat(2, 1fr); } .funnel-steps { grid-template-columns: repeat(3, 1fr); } }
@@ -547,7 +547,7 @@ body:has(.film-hero) .site-header { padding-inline: var(--pad); }
 .film video { opacity: 0; transition: opacity 500ms linear; }
 .film video[data-live] { opacity: 1; }
 .film-shade { position: absolute; inset: 0; background: linear-gradient(0deg, var(--navy-ink) 0%, rgba(12, 39, 53, 0.9) 22%, rgba(12, 39, 53, 0.68) 46%, rgba(12, 39, 53, 0.4) 54%, transparent 72%); }
-.film-note { position: absolute; z-index: 2; top: calc(72px + env(safe-area-inset-top)); right: var(--pad); }
+.film-note { position: absolute; z-index: 2; top: calc(86px + env(safe-area-inset-top)); right: var(--pad); }
 .film-note button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.5); background: rgba(12, 39, 53, 0.72); color: var(--white); cursor: pointer; }
 
 .film-hero .check { background: none; color: var(--white); padding-inline: var(--pad); padding-top: calc(38svh + env(safe-area-inset-top)); }
@@ -604,6 +604,21 @@ html .film-service .film-shade { background: linear-gradient(0deg, var(--navy-in
   .film-shallow .film :is(img, video) { object-position: 50% 42%; }
   html .film-shallow .film-shade { background: linear-gradient(90deg, rgba(12, 39, 53, 0.93) 0%, rgba(12, 39, 53, 0.86) 34%, rgba(12, 39, 53, 0.68) 50%, rgba(12, 39, 53, 0.12) 72%, transparent 82%); }
 }
+
+/* RevvedUp software page: April's own video, a silent loop of it behind the words. */
+.film-software h1 { font-size: clamp(40px, 6vw, 112px); }
+/* Her screens are near white, so this shade is much heavier than on the other films. */
+html .film-software .film-shade { background: linear-gradient(0deg, var(--navy-ink) 0%, rgba(12, 39, 53, 0.92) 50%, rgba(12, 39, 53, 0.88) 84%, rgba(12, 39, 53, 0.5) 100%); }
+@media (min-width: 900px) { html .film-software .film-shade { background: linear-gradient(90deg, rgba(12, 39, 53, 0.96) 0%, rgba(12, 39, 53, 0.92) 36%, rgba(12, 39, 53, 0.66) 56%, rgba(12, 39, 53, 0.3) 100%); } }
+.film-software details { max-width: 62ch; }
+.film-software summary { cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 3px; }
+.film-software details p { margin-top: 10px; font-size: 16px; }
+.watch-len { font-weight: 400; opacity: 0.8; }
+.watch { width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 0; background: rgba(6, 20, 28, 0.96); }
+.watch[open] { display: grid; place-items: center; }
+.watch::backdrop { background: rgba(6, 20, 28, 0.96); }
+.watch video { width: min(100vw, calc((100dvh - 128px) * 16 / 9)); aspect-ratio: 16 / 9; background: #000; }
+.watch .icon-btn { background: rgba(255, 255, 255, 0.16); color: var(--white); position: absolute; top: calc(12px + env(safe-area-inset-top)); right: 16px; }
 
 /* The property report (components/property-report.tsx). */
 .film-report > section { min-height: 100svh; padding-inline: var(--pad); padding-block: calc(140px + env(safe-area-inset-top)) calc(var(--tab-h) + 96px); }

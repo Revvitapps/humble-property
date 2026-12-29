@@ -61,7 +61,7 @@ export function TabBar() {
             <ul className="sheet-links">
               <li><a href={business.phoneHref}><Phone aria-hidden="true" /> Call {business.phone}</a></li>
               <li><button type="button" onClick={() => { setMore(false); openAsk(); }}><MessageCircle aria-hidden="true" /> Ask a question</button></li>
-              <li><Link href="/software" onClick={() => setMore(false)}><MonitorPlay aria-hidden="true" /> Property software</Link></li>
+              <li><RevvLink href="/software" onClick={() => setMore(false)}><MonitorPlay aria-hidden="true" /> Property software</RevvLink></li>
               <li><Link href="/contact" onClick={() => setMore(false)}><Mail aria-hidden="true" /> Contact</Link></li>
               <li><RevvLink href="/service-area" onClick={() => setMore(false)}><MapPin aria-hidden="true" /> Service area</RevvLink></li>
               <li><Link href="/audit" onClick={() => setMore(false)}><FileSearch aria-hidden="true" /> Website audit for April</Link></li>

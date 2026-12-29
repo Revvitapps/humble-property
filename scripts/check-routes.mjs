@@ -65,6 +65,8 @@ try {
 
   // The property report emails: previews only until all three settings are present, and nothing typed gets in as markup.
   await page("/revvedup/report", ["Your property report", "noindex"]);
+  await page("/revvedup/software", ["The Cloud Workforce.", "Watch the video", "tcw-accounting", "One place to run the rentals.", "TO CONFIRM", "noindex"]);
+  for (const f of ["cloud-workforce.mp4", "cloud-workforce-small.mp4", "cloud-workforce.vtt"]) assert.equal((await fetch(`${base}/video/${f}`, { method: "HEAD" })).status, 200, `${f} is served`);
   await page("/revvedup/services", ["Practical help, for boards and businesses", "overview-tall.jpg", "noindex"]);
   const area = await page("/revvedup/service-area", ["Map of Northwest Florida showing the six counties served", "data-tour", "noindex"]);
   assert.ok(!String(area).includes("/signature/"), "no film on the service area page");

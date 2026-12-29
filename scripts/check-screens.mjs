@@ -39,6 +39,7 @@ for (const [name, viewport] of Object.entries(viewports)) {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     if (overflow > 0) failures.push(`${name} ${route}: horizontal overflow ${overflow}px`);
     if (!(await page.locator("nav.tab-bar").isVisible())) failures.push(`${name} ${route}: tab bar missing`);
+    if (route === "/software" && !(await page.locator(".demo video").evaluate((v) => v.getBoundingClientRect().height > 100 && getComputedStyle(v).opacity === "1" && getComputedStyle(v).position === "static"))) failures.push(`${name} /software: the demo video is not showing`);
     // Scroll through so lazy images load before the full-page capture.
     await page.evaluate(async () => {
       for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); }
@@ -121,6 +122,18 @@ for (const [name, viewport] of Object.entries(viewports)) {
   await page.waitForURL(`${base}/services/technology-systems`);
   await page.getByRole("switch", { name: "RevvedUp" }).click();
   await page.waitForURL("**/revvedup/services/technology-systems");
+  // Software page: April's video opens with its sound, and closing it stops it. Both videos are on the page.
+  await page.goto(`${base}/revvedup/software`);
+  await page.waitForSelector('.film video[data-live][src*="/software-"]', { timeout: 15000 });
+  await wider("software");
+  await page.screenshot({ path: `shots/${name}-revvedup-software.png` });
+  await page.getByRole("button", { name: /Watch the video/ }).click();
+  await page.waitForFunction(() => document.querySelector(".watch video")?.currentTime > 1, null, { timeout: 15000 });
+  if (await page.locator(".watch video").evaluate((v) => v.muted)) failures.push(`${name} /revvedup/software: the video opened muted`);
+  await page.screenshot({ path: `shots/${name}-revvedup-software-video.png` });
+  await page.getByRole("button", { name: "Close the video" }).click();
+  await page.locator(".watch video").waitFor({ state: "detached", timeout: 3000 }).catch(() => failures.push(`${name} /revvedup/software: closing did not stop the video`));
+  if ((await page.locator(".demo video").evaluate((v) => getComputedStyle(v).opacity)) !== "1") failures.push(`${name} /revvedup/software: the Revv Stay demo is not showing`);
   // Service area: no film, the counties light up in turn, and touching one takes over.
   await page.locator("footer .fmap").click();
   await page.waitForURL("**/revvedup/service-area");

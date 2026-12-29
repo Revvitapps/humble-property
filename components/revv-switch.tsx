@@ -20,9 +20,9 @@ const subscribe = (listener: () => void) => {
 
 const isRevved = (pathname: string) => pathname === REVVED_HOME || pathname.startsWith(`${REVVED_HOME}/`);
 /** The RevvedUp page that stands in for a standard one, where there is one. */
-const revved = (href: string) => (href === "/" ? REVVED_HOME : /^\/(services|service-area)(\/|$)/.test(href) ? REVVED_HOME + href : href);
+const revved = (href: string) => (href === "/" ? REVVED_HOME : /^\/(services|service-area|software)(\/|$)/.test(href) ? REVVED_HOME + href : href);
 /** And back. The property report only exists in the RevvedUp version. */
-const standard = (pathname: string) => (pathname.startsWith(`${REVVED_HOME}/service`) ? pathname.slice(REVVED_HOME.length) : "/");
+const standard = (pathname: string) => (/^\/revvedup\/(services|service-area|software)(\/|$)/.test(pathname) ? pathname.slice(REVVED_HOME.length) : "/");
 
 export function useRevved() {
   const pathname = usePathname();
